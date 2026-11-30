@@ -59,7 +59,7 @@ The vendors robot OEMs design in for functional safety, long supply life and rea
 
 | Brand | Software stack | Core architecture | Target environment | Flagship, perf (vendor) | Status (Nov 2026) |
 |---|---|---|---|---|---|
-| [NXP](nxp.md) | eIQ (Neutron NPU + Ara SDK) | Heterogeneous i.MX SoC + discrete dataflow DNPU | Industrial, robotics, automotive | Ara-2: 40 **eTOPS** (INT4/INT8/MSFP16; not comparable to dense INT8), <2 W typ | Available; NXP M.2 module pre-production |
+| [NXP](nxp.md) | eIQ (Neutron NPU + Ara SDK) | Heterogeneous i.MX SoC + discrete dataflow DNPU | Industrial, robotics, automotive | Ara240 (ex-Ara-2): 40 **eTOPS** (INT4/INT8/MSFP16; not comparable to dense INT8), 6–10 W typ | Available; NXP 16 GB M.2 module Active |
 | [Texas Instruments](texas-instruments.md) | Edge AI Studio / TIDL | C7x DSP + MMA ("C7 NPU") | AMRs, ADAS, cameras | AM69A 32 TOPS; TDA54-Q1 up to 400 TOPS/device (precision not stated for either) | AM6xA available; TDA54 sampling by end-2026 |
 | [Renesas](renesas.md) | DRP-AI TVM / AI SDK | Reconfigurable dataflow (DRP-AI3) | Cobots, AGVs, drones | RZ/V2H 8 dense / 80 sparse TOPS (INT8) | Available |
 | [AMD](amd.md) | Ryzen AI Software / Vitis AI | x86 + XDNA 2 AI Engine tiles + RDNA iGPU | Humanoids, industrial, automotive | P100: 50 NPU TOPS (precision not stated); 80 "system" TOPS on 8–12-core parts | 4–6-core launched Jan 2026; 8–12-core shipments expected Jul 2026 |

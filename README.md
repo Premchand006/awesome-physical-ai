@@ -189,7 +189,7 @@ All figures vendor-claimed; no independent hands-on benchmark existed for any of
 
 | Brand | Software stack | Core architecture | Target environment | Flagship (vendor) |
 |---|---|---|---|---|
-| [NXP](companies/nxp.md) | eIQ (+ Ara SDK) | i.MX SoC + Ara discrete NPU (ex-Kinara) | Industrial, robotics, automotive | Ara-2: 40 eTOPS (INT4/INT8/MSFP16), <2 W typ |
+| [NXP](companies/nxp.md) | eIQ (+ Ara SDK) | i.MX SoC + Ara discrete NPU (ex-Kinara) | Industrial, robotics, automotive | Ara240 (ex-Ara-2): 40 eTOPS (INT4/INT8/MSFP16), 6–10 W typ |
 | [Texas Instruments](companies/texas-instruments.md) | Edge AI Studio / TIDL | C7x DSP + MMA | AMRs, ADAS, cameras | TDA4VM in Amazon Proteus; TDA54-Q1 up to 400 TOPS (precision not stated) |
 | [Renesas](companies/renesas.md) | DRP-AI TVM | Reconfigurable DRP-AI3 | Cobots, AGVs, drones | RZ/V2H 8 dense / 80 sparse TOPS (INT8) |
 | [AMD](companies/amd.md) | Ryzen AI Software / Vitis AI | x86 + XDNA 2 NPU + iGPU | Humanoids, industrial, automotive | Ryzen AI Embedded P100: 50 NPU TOPS (precision not stated) |

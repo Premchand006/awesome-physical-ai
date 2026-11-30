@@ -21,7 +21,7 @@ Side-by-side flagship specs across the landscape (reviewed **2026-11-30**). **Re
 | [EnCharge](../companies/encharge.md) | EN100 (PCIe) | ~1 PetaOPS | analog (charge); precision not stated by vendor | 128 GB LPDDR | ~40 W | PCIe (4 NPUs) | early access; no GA found |
 | [Ambarella](../companies/ambarella.md) | N1-655 | 12× 1080p30 + VLM | mixed | — | <20 W | SoC | shipping |
 | [Qualcomm](../companies/qualcomm.md) | Snapdragon (Hexagon) | varies | INT2–16, FP8/16 | system | mobile | SoC | shipping |
-| [NXP](../companies/nxp.md) | Ara-2 DNPU (ex-Kinara) | 40 eTOPS | INT4 / INT8 / MSFP16 | up to 16 GB LPDDR4(X) | <2 W typ (chip); 12 W TDP on a Geniatech M.2 module | chip / M.2 2280 | available; NXP M.2 pre-production |
+| [NXP](../companies/nxp.md) | Ara240 DNPU (ex-Kinara Ara-2) | 40 eTOPS | INT4 / INT8 / MSFP16 | up to 16 GB LPDDR4 | 6–10 W typ, 2.5 W idle (NXP datasheet, Oct 2026) | chip / M.2 2280 | available; NXP 16 GB M.2 module Active |
 | [BrainChip](../companies/brainchip.md) | AKD1500 | ~0.8 TOPS (800 GOPS) | event-based; bit-width not stated | on-chip | <300 mW | M.2 2230 ($129) / PCIe ($149) | shipping (Jul–Sep 2026) |
 | [Rockchip](../companies/rockchip.md) | RK1828 | 20 TOPS | INT8 | 5 GB 3D-stacked DRAM | not published | SO-DIMM / M.2 | B2B; dev kit $1,029 incl. RK3588 SoM |
 

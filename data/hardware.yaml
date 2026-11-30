@@ -61,9 +61,8 @@
 # (precision not stated), Qualcomm IQ10 / AMD P100 / TI TDA5 / MediaTek
 # Genio Pro (precision not stated), Renesas RZ/V2H and Rockchip RK1828
 # (no watt figure), BrainChip AKD1500 (bit-width not stated), D-Robotics
-# RDK S100P (only a board supply envelope, not consumption), NXP Ara-2
-# (40 eTOPS is an "equivalent" figure and power mixes "<2 W typ" chip with a
-# 12 W third-party module TDP, which the min/max schema cannot express honestly). They are covered
+# RDK S100P (only a board supply envelope, not consumption), NXP Ara240 /
+# Ara-2 (40 eTOPS is an "equivalent" figure, not comparable to dense TOPS). They are covered
 # in hardware-comparison/README.md and the company profiles instead.
 - id: jetson-t4000
   name: NVIDIA Jetson T4000 (module)

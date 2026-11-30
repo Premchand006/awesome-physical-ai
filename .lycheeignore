@@ -14,3 +14,10 @@
 ^https?://(www\.)?mlcommons\.org/.*
 ^https?://(www\.)?therobotreport\.com/.*
 ^https?://docs\.ros\.org/.*
+
+# Valid pages that fail in CI (checked 2026-11-30): Business Wire and EE Times
+# break lychee's HTTP/2 connection; nxp.com returns 404 or 200 depending on
+# the client's headers.
+^https?://(www\.)?businesswire\.com/.*
+^https?://(www\.)?eetimes\.com/.*
+^https?://(www\.)?nxp\.com/.*
