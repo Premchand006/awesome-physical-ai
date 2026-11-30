@@ -6,3 +6,11 @@
 # ^https://twitter\.com/.*
 # ^https://x\.com/.*
 # ^https://www\.linkedin\.com/.*
+
+# Bot-blocked but valid in browsers (checked 2026-11-30): these return 403 or
+# an anti-bot challenge page (docs.ros.org uses Anubis) to automated clients.
+^https?://(www\.)?raspberrypi\.com/.*
+^https?://mitpress\.mit\.edu/.*
+^https?://(www\.)?mlcommons\.org/.*
+^https?://(www\.)?therobotreport\.com/.*
+^https?://docs\.ros\.org/.*

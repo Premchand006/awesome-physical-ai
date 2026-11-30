@@ -42,6 +42,27 @@
     "status": "available"
   },
   {
+    "id": "jetson-t4000",
+    "name": "NVIDIA Jetson T4000 (module)",
+    "vendor": "NVIDIA",
+    "category": "module",
+    "ai_perf": {
+      "value": 1200,
+      "unit": "TFLOPS",
+      "precision": "FP4"
+    },
+    "power_w": {
+      "min": 40,
+      "max": 75
+    },
+    "memory": "64 GB",
+    "genai_capable": true,
+    "price_usd": 1999,
+    "best_for": "Mid-size humanoids and AMRs needing Thor-class software",
+    "claim_type": "vendor",
+    "status": "available"
+  },
+  {
     "id": "rpi5-ai-hat-plus-2",
     "name": "Raspberry Pi 5 + AI HAT+ 2 (Hailo-10H)",
     "vendor": "Raspberry Pi",
@@ -55,17 +76,17 @@
       "min": 2,
       "max": 3
     },
-    "memory": "8 GB LPDDR4X on HAT + Pi RAM",
+    "memory": "8 GB on HAT (LPDDR4X or LPDDR5; sources conflict) + Pi RAM",
     "genai_capable": true,
     "price_usd": 130,
-    "best_for": "GenAI-at-edge on a budget; local LLM/VLM on a Pi",
+    "best_for": "GenAI-at-edge on a budget; local LLM/VLM on a Pi (Hailo is part of Microchip since 2026-09-21)",
     "claim_type": "independent",
     "status": "available"
   },
   {
     "id": "hailo-10h",
     "name": "Hailo-10H (discrete M.2)",
-    "vendor": "Hailo",
+    "vendor": "Hailo (Microchip)",
     "category": "module",
     "ai_perf": {
       "value": 40,
@@ -86,7 +107,7 @@
   {
     "id": "hailo-8",
     "name": "Hailo-8 (discrete M.2)",
-    "vendor": "Hailo",
+    "vendor": "Hailo (Microchip)",
     "category": "module",
     "ai_perf": {
       "value": 26,
@@ -160,12 +181,12 @@
       "min": 45,
       "max": 45
     },
-    "memory": "128 MB on-chip L2 SRAM",
+    "memory": "64 GB per AIPU + 128 MB on-chip L2 SRAM",
     "genai_capable": true,
     "price_usd": null,
-    "best_for": "Enterprise-edge GenAI + vision — SAMPLES H1 2026, not shipping",
+    "best_for": "Enterprise-edge / data-center GenAI + vision; shipping since 2026-09-15 (Dell XE5, Supermicro 111AD)",
     "claim_type": "vendor",
-    "status": "samples"
+    "status": "available"
   },
   {
     "id": "blaize-gsp-elcano",
@@ -259,7 +280,7 @@
     "ai_perf": {
       "value": 200,
       "unit": "TOPS",
-      "precision": "analog-charge"
+      "precision": "analog-charge; bit-precision not stated by vendor"
     },
     "power_w": {
       "min": 8,
@@ -280,7 +301,7 @@
     "ai_perf": {
       "value": 1,
       "unit": "PetaOPS",
-      "precision": "analog-charge"
+      "precision": "analog-charge; bit-precision not stated by vendor"
     },
     "power_w": {
       "min": 40,

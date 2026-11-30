@@ -56,26 +56,55 @@
   last_verified: 2026-07-09
   independent_benchmark: null
 
+# Added 2026-11-30. Held OUT of this file until power AND precision are both
+# published: Jetson T3000/T2000 (power unconfirmed), Jetson Orin Nano 2
+# (precision not stated), Qualcomm IQ10 / AMD P100 / TI TDA5 / MediaTek
+# Genio Pro (precision not stated), Renesas RZ/V2H and Rockchip RK1828
+# (no watt figure), BrainChip AKD1500 (bit-width not stated), D-Robotics
+# RDK S100P (only a board supply envelope, not consumption), NXP Ara-2
+# (40 eTOPS is an "equivalent" figure and power mixes "<2 W typ" chip with a
+# 12 W third-party module TDP, which the min/max schema cannot express honestly). They are covered
+# in hardware-comparison/README.md and the company profiles instead.
+- id: jetson-t4000
+  name: NVIDIA Jetson T4000 (module)
+  vendor: NVIDIA
+  category: module
+  ai_perf: { value: 1200, unit: TFLOPS, precision: FP4 }
+  power_w: { min: 40, max: 75 }
+  memory: "64 GB"
+  genai_capable: true
+  price_usd: 1999            # 1k-unit price
+  best_for: "Mid-size humanoids and AMRs needing Thor-class software"
+  claim_type: vendor
+  status: available
+  source_url: https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Releases-New-Physical-AI-Models-as-Global-Partners-Unveil-Next-Generation-Robots/default.aspx
+  source_date: 2026-01-05
+  last_verified: 2026-11-30
+  independent_benchmark: null
+
 - id: rpi5-ai-hat-plus-2
   name: Raspberry Pi 5 + AI HAT+ 2 (Hailo-10H)
   vendor: Raspberry Pi
   category: platform
   ai_perf: { value: 40, unit: TOPS, precision: INT4 }
   power_w: { min: 2, max: 3 }
-  memory: "8 GB LPDDR4X on HAT + Pi RAM"
+  # Memory type conflicts: LPDDR4X (Elektor/Heise) vs LPDDR5 (Geerling PCIe database).
+  memory: "8 GB on HAT (LPDDR4X or LPDDR5; sources conflict) + Pi RAM"
   genai_capable: true
+  # $130 = launch price (CNX Software, 2026-01-15). One later summary reports
+  # $200 on the product page (unverified) — see hardware-comparison/README.md.
   price_usd: 130
-  best_for: "GenAI-at-edge on a budget; local LLM/VLM on a Pi"
+  best_for: "GenAI-at-edge on a budget; local LLM/VLM on a Pi (Hailo is part of Microchip since 2026-09-21)"
   claim_type: independent
   status: available
   source_url: https://www.raspberrypi.com/documentation/computers/ai.html
   source_date: 2026-01-15
-  last_verified: 2026-07-09
+  last_verified: 2026-11-30
   independent_benchmark: "CNX Software hands-on (Hailo-10H)"
 
 - id: hailo-10h
   name: Hailo-10H (discrete M.2)
-  vendor: Hailo
+  vendor: Hailo (Microchip)
   category: module
   ai_perf: { value: 40, unit: TOPS, precision: INT4 }
   power_w: { min: 2, max: 3 }
@@ -87,12 +116,12 @@
   status: available
   source_url: https://hailo.ai/products/ai-accelerators/hailo-10h-m2-generative-ai-acceleration-module/
   source_date: 2025-07-22  # Hailo-10H general availability (per companies/hailo.md); the earlier 2025-01-06 was a pre-GA announcement date
-  last_verified: 2026-07-09
+  last_verified: 2026-11-30
   independent_benchmark: "CNX Software"
 
 - id: hailo-8
   name: Hailo-8 (discrete M.2)
-  vendor: Hailo
+  vendor: Hailo (Microchip)
   category: module
   ai_perf: { value: 26, unit: TOPS, precision: INT8 }
   power_w: { min: 2, max: 3 }
@@ -104,7 +133,7 @@
   status: available
   source_url: https://hailo.ai/products/ai-accelerators/hailo-8-ai-accelerator/
   source_date: 2024-01-01
-  last_verified: 2026-07-09
+  last_verified: 2026-11-30
   independent_benchmark: "widely third-party benchmarked"
 
 - id: sima-modalix
@@ -138,8 +167,8 @@
   status: available
   source_url: https://www.axelera.ai/metis-aipu
   source_date: 2024-06-01
-  last_verified: 2026-07-09
-  independent_benchmark: "Hackster Edge AI Power series (M.2 hit 2,050 FPS ResNet-50)"
+  last_verified: 2026-11-30
+  independent_benchmark: "Hackster Edge AI Power 4 (M. Bergeron, hobbyist): ~2,050 FPS ResNet-50 vs 3,200 marketed; ~270 FPS/W vs 614 claimed"
 
 - id: axelera-europa
   name: Axelera Europa (PCIe)
@@ -147,15 +176,15 @@
   category: card
   ai_perf: { value: 629, unit: TOPS, precision: INT8 }
   power_w: { min: 45, max: 45 }
-  memory: "128 MB on-chip L2 SRAM"
+  memory: "64 GB per AIPU + 128 MB on-chip L2 SRAM"
   genai_capable: true
   price_usd: null
-  best_for: "Enterprise-edge GenAI + vision — SAMPLES H1 2026, not shipping"
+  best_for: "Enterprise-edge / data-center GenAI + vision; shipping since 2026-09-15 (Dell XE5, Supermicro 111AD)"
   claim_type: vendor
-  status: samples
-  source_url: https://www.axelera.ai/europa
-  source_date: 2025-01-01
-  last_verified: 2026-07-09
+  status: available
+  source_url: https://www.storagereview.com/news/axelera-europa-ships-629-tops-at-45w-per-aipu-in-validated-dell-xe5-and-supermicro-servers
+  source_date: 2026-09-15
+  last_verified: 2026-11-30
   independent_benchmark: null
 
 - id: blaize-gsp-elcano
@@ -230,7 +259,7 @@
   name: EnCharge EN100 (M.2)
   vendor: EnCharge
   category: module
-  ai_perf: { value: 200, unit: TOPS, precision: analog-charge }
+  ai_perf: { value: 200, unit: TOPS, precision: "analog-charge; bit-precision not stated by vendor" }
   power_w: { min: 8, max: 9 }
   memory: "32 GB LPDDR (272 GB/s)"
   genai_capable: true
@@ -240,14 +269,14 @@
   status: samples
   source_url: https://www.enchargeai.com/
   source_date: 2025-05-29
-  last_verified: 2026-07-09
+  last_verified: 2026-11-30
   independent_benchmark: null
 
 - id: encharge-en100-pcie
   name: EnCharge EN100 (PCIe, 4 NPUs)
   vendor: EnCharge
   category: card
-  ai_perf: { value: 1, unit: PetaOPS, precision: analog-charge }
+  ai_perf: { value: 1, unit: PetaOPS, precision: "analog-charge; bit-precision not stated by vendor" }
   power_w: { min: 40, max: 40 }
   memory: "128 GB LPDDR"
   genai_capable: true
@@ -257,7 +286,7 @@
   status: samples
   source_url: https://www.enchargeai.com/
   source_date: 2025-05-29
-  last_verified: 2026-07-09
+  last_verified: 2026-11-30
   independent_benchmark: null
 
 - id: ambarella-n1-655

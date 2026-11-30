@@ -3,14 +3,36 @@
 All notable changes to this repository are documented here (dates `YYYY-MM-DD`). Follows [Keep a Changelog](https://keepachangelog.com/) loosely.
 
 ## [Unreleased]
-### Changed
-- Linked the Intel (OpenVINO) profile from the company index and the architecture taxonomy.
-- Gave the README banner descriptive alt text and its true aspect ratio; added a "last reviewed" date and a "How to Cite" section.
-- Added `CITATION.cff`, `llms.txt`, and a GitHub Pages `_config.yml` (SEO tags + sitemap).
-
 ### Planned
-- Add independent third-party benchmarks for Axelera, SiMa, DeepX, and EnCharge as they are published.
-- Expand applications with more named deployments per vertical.
+- Add independent third-party benchmarks for Axelera, SiMa, DeepX, and EnCharge as they are published. *(As of 2026-11-30 the only one is a hobbyist power study of Axelera Metis on Hackster; no MLPerf edge submissions from these vendors were found.)*
+- Add independent benchmarks for the new embedded-SoC incumbents (NXP, TI, Renesas, AMD, Horizon/D-Robotics, Rockchip, MediaTek, Coral NPU, BrainChip, Black Sesame) — none existed as of 2026-11-30.
+- Expand applications with more named deployments per vertical (smart cities/security and retail were not re-assessed in 0.2.0).
+- Re-check held-back items once primary sources appear (see the 0.2.0 notes below).
+
+## [0.2.0] - 2026-11-30
+### Changed
+- **Corporate-status corrections:** Hailo is now a Microchip business (acquisition closed 2026-09-21); Blaize profile rewritten for its Q3 2026 revenue collapse, guidance cuts, DOJ subpoenas/SEC requests and two class actions; Groq recast as an inference cloud ("neocloud") with its LPU IP licensed to NVIDIA (deal reported at $17–20B, DOJ probe reported 2026-09-09, Delaware shareholder suit); Ambarella updated for the FT-reported NXP talks (no deal announced) and Q3 FY2027 results; Tenstorrent gains its Series E (amount conflicts across sources: $1.5B vs ~$1.29B), Blackhole GA and pricing.
+- **Every existing profile** gained a dated 2026 news block: NVIDIA (T4000/T3000/T2000, Orin Nano 2, JetPack 7.2.1, Cosmos 3, GR00T N1.7/2, MLPerf v6.1), Qualcomm (Dragonwing IQ10, Q-2390/IQ-2390; removed the "doesn't chase industrial sockets" line), Intel (Panther Lake NPU 5, OpenVINO 2026.4, Robotics AI Suite 2026.2, DeepX MOU), Axelera (Europa moved to **shipping** since 2026-09-15; hobbyist Metis power study), SiMa.ai ($150M Series C at $1.45B, Palette Neat), DeepX (DX-M2 design complete, Intel Korea OpenVINO MOU; IPO line softened), Mythic (Honda JDA, videantis, Bengaluru CoE), MemryX (MX4 roadmap).
+- **EnCharge precision fix:** EN100 TOPS now say "precision not stated by vendor"; no GA found.
+- **Intel deprecations:** Open Model Zoo reworded — removed from the OpenVINO docs, but the GitHub repo is still maintained (checked 2026-11-30).
+- **Renames table** in the root README: added Hailo→Microchip, Groq neocloud, Coral NPU, NVIDIA Model Optimizer, LiteRT Torch, Cosmos 3, GR00T N1.7 in LeRobot, ROS 2 Lyrical Luth, Foxglove SDK, EDGE AI Foundation; each with a source.
+- **Removed unsourced claims:** the Goldman Sachs ">$50B cumulative humanoid investment by 2030" line (root README and future-and-market), the "China targets 10,000+ humanoids in 2025" milestone, and the DeepX "2026 IPO at ~KRW 1T" figure.
+- Fixed the duplicate Intel link in `companies/README.md`; corrected the "6-way" taxonomy count (the table already had seven rows; now ten).
+- `data/hardware.yaml`: Axelera Europa → `available` (64 GB per AIPU), Hailo rows → "Hailo (Microchip)", AI HAT+ 2 memory/price conflicts annotated, EnCharge precision note, Metis independent-benchmark note; regenerated the table and picker JSON.
+- Folded in the previously unreleased items: Intel profile linked from the company index and taxonomy; README banner alt text, "last reviewed" date and "How to Cite"; `CITATION.cff`, `llms.txt`, and GitHub Pages `_config.yml`.
+
+### Added
+- **10 new company profiles** for embedded-SoC incumbents: NXP, Texas Instruments, Renesas, AMD, Horizon Robotics / D-Robotics, Rockchip, MediaTek, Google Coral NPU, BrainChip, Black Sesame — plus an "Embedded SoC incumbents (robot-grade)" landscape table and a Tesla AI5 context box.
+- **Three taxonomy categories:** reconfigurable dataflow (Renesas DRP-AI), event-based neuromorphic (BrainChip), open RISC-V NPU IP (Coral NPU).
+- **Hardware comparison:** Status column on every curated table; Jetson T4000/T3000/T2000/Orin Nano 2, Qualcomm IQ10, D-Robotics RDK S100P, NXP Ara-2, BrainChip AKD1500, Rockchip RK1828 rows; an embedded-SoC table; Tenstorrent Blackhole and Europa server-card rows; MLPerf v6.0/v6.1 coverage and a new 🧾 "audited, vendor-submitted" badge. Jetson T4000 added to `data/hardware.yaml`.
+- **VLA and world models:** License/access column, three-style framing (single-network, dual-system, world-action model), Cosmos 3, GR00T N1.6/N1.7/2, Gemini Robotics 1.5–2.5, Helix 2.5, π0.6/π0.7 and the Pi API, OpenVLA-OFT, X-VLA, MolmoAct 2, LeRobot v0.6.0, LIBERO saturation and newer benchmarks, Genie 4, a "Data and simulation" subsection (GR00T 2 data mix, Newton in Isaac Lab 3.0 beta).
+- **Applications:** deployment-status table with named, dated anchors per vertical (Waymo, Amazon, IFR, Walmart/Zipline, Intuitive, Carbon Robotics) and a humanoid deployed-vs-pilot-vs-announced table.
+- **Future and market:** IFR 2025 actuals, Crunchbase H1 2026 funding record and largest rounds, M&A (SoftBank–ABB, Skild–Zebra, Microchip–Hailo), 2026 milestones.
+- **Awesome list:** eight new sections (edge inference and compilers, model optimization, robotics software, visualization, low-cost hardware, courses and books, communities, other awesome lists) and additions to existing ones — 73 new entries.
+- `.lycheeignore` exclusions for bot-blocked but valid domains (raspberrypi.com, mitpress.mit.edu, mlcommons.org, therobotreport.com, docs.ros.org).
+
+### Held back (pending primary sources)
+- Rumors of additional Ambarella bidders/"exclusive talks", a Groq "$650M raise after the collapse", a Blaize Nasdaq deficiency notice/reverse split, Figure "350+ units", a "commercial fleet" at BMW, Prometheus "$12B Series B", Mythic's SST memBrain license and Defense Advisory Board, a Tenstorrent p150 core-count cut, an AMI Labs $1.03B raise, unofficial π0.6 re-implementations, and funding figures for Field AI, Dyna and The Bot Company.
 
 ## [0.1.0] - 2026-06-03
 ### Added
@@ -22,4 +44,5 @@ All notable changes to this repository are documented here (dates `YYYY-MM-DD`).
 - Curated awesome list, renames-and-deprecations page, CI (awesome-lint + lychee), and contribution scaffolding.
 
 [Unreleased]: https://github.com/Premchand006/awesome-physical-ai/commits/main
+[0.2.0]: https://github.com/Premchand006/awesome-physical-ai/releases
 [0.1.0]: https://github.com/Premchand006/awesome-physical-ai/releases

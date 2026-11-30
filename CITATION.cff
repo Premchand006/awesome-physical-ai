@@ -8,9 +8,11 @@ repository-code: "https://github.com/Premchand006/awesome-physical-ai"
 url: "https://github.com/Premchand006/awesome-physical-ai"
 abstract: >-
   A curated, vendor-neutral reference to the Physical-AI landscape: deep
-  profiles of edge-AI and datacenter chip companies (NVIDIA, Intel, Qualcomm,
-  Hailo, SiMa.ai, Axelera, Blaize, DeepX, MemryX, Mythic, EnCharge, Ambarella,
-  Groq, Tenstorrent), an architecture-philosophy taxonomy, precision-labeled
+  profiles of edge-AI, embedded-SoC and datacenter chip companies (NVIDIA,
+  Intel, Qualcomm, Hailo/Microchip, SiMa.ai, Axelera, Blaize, DeepX, MemryX,
+  Mythic, EnCharge, Ambarella, NXP, Texas Instruments, Renesas, AMD, Horizon
+  Robotics/D-Robotics, Rockchip, MediaTek, Google Coral NPU, BrainChip, Black
+  Sesame, Groq, Tenstorrent), an architecture-philosophy taxonomy, precision-labeled
   hardware comparison tables, coverage of vision-language-action (VLA) and
   world foundation models, applications by vertical, and sourced market data.
 keywords:
@@ -23,5 +25,5 @@ keywords:
   - vision-language-action models
   - world models
 license: CC-BY-4.0
-version: 0.1.0
-date-released: "2026-06-03"
+version: 0.2.0
+date-released: "2026-11-30"
