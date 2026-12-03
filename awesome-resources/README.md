@@ -137,6 +137,7 @@ Only authoritative or genuinely useful, currently-maintained resources are liste
 - [Embodied AI Paper List](https://github.com/HCPLab-SYSU/Embodied_AI_Paper_List) - Paper list accompanying the HCPLab embodied AI survey.
 - [Awesome LLM Robotics](https://github.com/GT-RIPL/Awesome-LLM-Robotics) - Papers using large language and multimodal models for robotics and RL.
 - [Embodied-AI-Guide](https://github.com/TianxingChen/Embodied-AI-Guide) - Large community-maintained embodied AI study guide (mostly Chinese).
+- [Awesome Embodied AI](https://github.com/fendouai/awesome-embodied-ai) - Bilingual reference list for robot-learning models, simulation tools, datasets, and benchmarks.
 
 ---
 
