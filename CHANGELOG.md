@@ -3,6 +3,12 @@
 All notable changes to this repository are documented here (dates `YYYY-MM-DD`). Follows [Keep a Changelog](https://keepachangelog.com/) loosely.
 
 ## [Unreleased]
+### Added
+- **Future and market:** a sourced table of the 21 largest confirmed physical-AI rounds of 2026 (Jan 1 – Dec 13, ~$29B combined), with valuations, dates and caveats (NEURA's milestone-based "up to", Generalist's two tranches, Cornerstone's strategic Medtronic investment, Atoms' equity/debt mix). Physical Intelligence (~$1B, close unconfirmed) and FieldAI (~$700M term sheet) are listed separately as reported but not confirmed. Prometheus's $12B Series B and AMI Labs' $1.03B round, both held back in 0.2.0, now have sources and are included. The AMD–World Labs acquisition is added to M&A.
+
+### Changed
+- `data` workflow: the rolling "Stale data check" issue is now opened only when something is stale, and closed automatically when nothing is. `scripts/staleness.py` writes `stale_count` to `GITHUB_OUTPUT`.
+
 ### Planned
 - Add independent third-party benchmarks for Axelera, SiMa, DeepX, and EnCharge as they are published. *(As of 2026-11-30 the only one is a hobbyist power study of Axelera Metis on Hackster; no MLPerf edge submissions from these vendors were found.)*
 - Add independent benchmarks for the new embedded-SoC incumbents (NXP, TI, Renesas, AMD, Horizon/D-Robotics, Rockchip, MediaTek, Coral NPU, BrainChip, Black Sesame) — none existed as of 2026-11-30.

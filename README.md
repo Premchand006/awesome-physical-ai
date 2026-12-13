@@ -263,7 +263,7 @@ Why this is widely seen as the next frontier — with honest caveats — in [fut
 
 - The thesis: foundation models + simulation + edge compute matured at once, opening a path to general-purpose robots ("the ChatGPT moment for robotics," per NVIDIA's CES 2025 keynote).
 - **Market size estimates diverge by 10×+** by definition — from ~$0.89B to ~$81B in 2025 across analysts. Use the **range**, cite scope + source + year — and anchor it to measured data: IFR counted **603,307** industrial robots installed in 2025 and **5.08M** in operation ([IFR, Sep 24, 2026](https://ifr.org/ifr-press-releases/five-million-robots-now-operate-in-factories-globally)).
-- Robotics venture funding hit a record **$18.8B in H1 2026**, above the **$15B** of all 2025 ([Crunchbase News, Jun 22, 2026](https://news.crunchbase.com/robotics/startup-venture-funding-surges-2026-data/)), with money shifting toward robot-foundation-model companies.
+- Robotics venture funding hit a record **$18.8B in H1 2026**, above the **$15B** of all 2025 ([Crunchbase News, Jun 22, 2026](https://news.crunchbase.com/robotics/startup-venture-funding-surges-2026-data/)), with money shifting toward robot-foundation-model companies. The largest confirmed rounds of 2026, from Prometheus ($12B) and Atoms ($1.7B) down to Rhoda AI ($450M), add up to about $29B. The sourced table is in [future-and-market](future-and-market/README.md#largest-physical-ai-rounds-of-2026-jan-1--dec-13).
 
 ---
 
