@@ -16,6 +16,7 @@ omitted it falls back to the system date for local convenience.
 
 import argparse
 import datetime
+import os
 import pathlib
 
 import yaml
@@ -70,6 +71,13 @@ def main():
 
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Wrote {OUT.relative_to(ROOT)} — {len(stale)} stale ent(y/ies).")
+
+    # In GitHub Actions, expose the count so the workflow only opens/refreshes
+    # the rolling issue when something is actually stale.
+    gh_out = os.environ.get("GITHUB_OUTPUT")
+    if gh_out:
+        with open(gh_out, "a", encoding="utf-8") as fh:
+            fh.write(f"stale_count={len(stale)}\n")
 
 
 if __name__ == "__main__":

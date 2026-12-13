@@ -72,6 +72,7 @@ jobs:
       - run: pip install -r scripts/requirements.txt
 
       - name: Build the staleness roll-up
+        id: stale
         # Deterministic reference date so reruns are reproducible.
         run: python scripts/staleness.py --today "$(date -u +%Y-%m-%d)" --days 180
 
@@ -91,9 +92,30 @@ jobs:
             core.setOutput('number', existing ? String(existing.number) : '');
 
       - name: Open or refresh the single roll-up issue
+        if: steps.stale.outputs.stale_count != '0'
         uses: peter-evans/create-issue-from-file@v5
         with:
           title: "🕒 Stale data check"
           content-filepath: ./stale.md
           labels: staleness, automated
           issue-number: ${{ steps.find_issue.outputs.number }}
+
+      - name: Close the roll-up issue when nothing is stale
+        if: steps.stale.outputs.stale_count == '0' && steps.find_issue.outputs.number != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue_number = Number('${{ steps.find_issue.outputs.number }}');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number,
+              body: 'Nothing stale as of this run: every tracked part was verified within the window. Closing.',
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number,
+              state: 'closed',
+              state_reason: 'completed',
+            });
