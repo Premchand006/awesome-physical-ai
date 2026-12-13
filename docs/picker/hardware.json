@@ -226,7 +226,7 @@
     "memory": "4 GB LPDDR5",
     "genai_capable": false,
     "price_usd": null,
-    "best_for": "Robotics, IP cameras, AI PCs — strong TOPS/watt",
+    "best_for": "Robotics, IP cameras, AI PCs; strong TOPS/watt",
     "claim_type": "independent",
     "status": "available"
   },

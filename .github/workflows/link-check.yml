@@ -61,7 +61,7 @@ jobs:
         if: steps.lychee.outputs.exit_code != 0 && github.event_name == 'schedule'
         uses: peter-evans/create-issue-from-file@v5
         with:
-          title: "🔗 Broken links detected by lychee"
+          title: "Broken links detected by lychee"
           content-filepath: ./lychee-report.md
           labels: broken-link, automated
           issue-number: ${{ steps.find_issue.outputs.number }}

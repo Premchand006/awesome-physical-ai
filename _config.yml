@@ -1,4 +1,4 @@
-# GitHub Pages config. Enable Pages under Settings → Pages → "Deploy from a branch" → main / (root).
+# GitHub Pages config. Enable Pages under Settings > Pages > "Deploy from a branch" > main / (root).
 # The site is then served at https://premchand006.github.io/awesome-physical-ai/ and gets
 # its own indexable titles, meta descriptions, canonical URLs, and sitemap.xml.
 title: Physical AI Field Guide

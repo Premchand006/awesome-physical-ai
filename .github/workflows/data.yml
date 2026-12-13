@@ -95,7 +95,7 @@ jobs:
         if: steps.stale.outputs.stale_count != '0'
         uses: peter-evans/create-issue-from-file@v5
         with:
-          title: "🕒 Stale data check"
+          title: "Stale data check"
           content-filepath: ./stale.md
           labels: staleness, automated
           issue-number: ${{ steps.find_issue.outputs.number }}

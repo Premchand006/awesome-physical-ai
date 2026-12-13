@@ -6,7 +6,7 @@
   "MD041": false,   // first line need not be a top-level heading (badges block)
   "MD024": { "siblings_only": true }, // allow repeated headings across sections
   // High-volume formatting rules disabled to match the repo's actual style.
-  // NOTE: MD051 (broken-link-fragment) is deliberately left ENABLED — it catches real dead anchors.
+  // NOTE: MD051 (broken-link-fragment) is deliberately left ENABLED because it catches real dead anchors.
   "MD060": false,   // table column style / pipe spacing
   "MD022": false,   // headings need not be surrounded by blank lines
   "MD032": false,   // lists need not be surrounded by blank lines

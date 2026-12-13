@@ -1,22 +1,22 @@
-# Concepts — What Physical AI Actually Is
+# Concepts: what Physical AI is
 
-Physical AI is the branch of artificial intelligence concerned with machines that **perceive, reason about, and act in the physical world**: humanoid and mobile robots, autonomous vehicles, drones, and industrial automation. What separates it from ordinary "edge inference" is that the system **closes a loop with its environment** — sense, decide, actuate, observe the result, repeat.
+Physical AI is the branch of artificial intelligence concerned with machines that perceive, reason about, and act in the physical world: humanoid and mobile robots, autonomous vehicles, drones, and industrial automation. What separates it from ordinary "edge inference" is that the system closes a loop with its environment. It senses, decides, acts, observes the result, and repeats.
 
-## The defining shift: from software AI to embodied AI
-The first wave of modern AI lived entirely in software — text, images, code. Physical AI is the second wave: the same large-model techniques (transformers, diffusion, vision-language models) are now driving **actuators and wheels and grippers**, under hard real-time and safety constraints. The intelligence has to run *on the machine*, because a robot cannot wait on a network round-trip to avoid a collision.
+## From software AI to embodied AI
+The first wave of modern AI lived entirely in software (text, images, code). Physical AI is the second wave. The same large-model techniques (transformers, diffusion, vision-language models) now drive actuators, wheels and grippers under hard real-time and safety constraints. The model has to run on the machine, because a robot cannot wait on a network round-trip to avoid a collision.
 
-## Cloud vs Edge vs Embedded (the constraint envelope)
+## Cloud vs edge vs embedded
 | | Cloud AI | Edge AI | Embedded AI |
 |---|---|---|---|
-| **Where inference runs** | Datacenter | On/near the device | Microcontroller/DSP |
-| **Latency** | 10s–100s ms | single-digit–low-tens ms | deterministic, often <1 ms |
-| **Data** | leaves device | stays local | stays local |
-| **Power** | unlimited | Watts | milliwatts |
+| Where inference runs | Datacenter | On or near the device | Microcontroller or DSP |
+| Latency | 10s to 100s of ms | single-digit to low tens of ms | deterministic, often <1 ms |
+| Data | leaves the device | stays local | stays local |
+| Power | effectively unlimited | watts | milliwatts |
 
-Physical AI spans all three: a robot is **trained** in the cloud, **simulated** in the cloud, and **deployed** at the edge.
+Physical AI spans all three: a robot is trained and simulated in the cloud and deployed at the edge.
 
 ## The "three-computer" workflow
-Vendors — most explicitly NVIDIA — frame building an intelligent machine as three cooperating computers:
+Vendors, NVIDIA most explicitly, describe building an intelligent machine as a job for three cooperating computers:
 
 ```mermaid
 flowchart LR
@@ -25,15 +25,15 @@ flowchart LR
     DEPLOY -. "real-world data" .-> TRAIN
 ```
 
-1. **Train** large models on cloud GPUs.
-2. **Simulate** in a physics-accurate world and generate **synthetic data** to cover rare or dangerous situations — increasingly using **world foundation models** ([Cosmos](../vla-and-world-models/README.md)).
-3. **Deploy** the runtime policy on edge silicon inside the robot.
+1. Train large models on cloud GPUs.
+2. Simulate in a physics-accurate world and generate synthetic data for rare or dangerous situations. World foundation models such as [Cosmos](../vla-and-world-models/README.md) are now used for this.
+3. Deploy the runtime policy on edge silicon inside the robot.
 
 ## Why latency and on-device inference matter
-- **Real-time control loops** need bounded, deterministic latency (high-end platforms target multi-sensor fusion well under ~10 ms).
-- **Privacy** — camera and sensor data never has to leave the machine.
-- **Bandwidth & cost** — send decisions, not raw video.
-- **Availability** — the robot keeps working without connectivity.
+- Control loops need bounded, deterministic latency. High-end platforms target multi-sensor fusion well under ~10 ms.
+- Camera and sensor data never has to leave the machine, which helps with privacy.
+- Sending decisions instead of raw video saves bandwidth and cost.
+- The robot keeps working without a network connection.
 
 ## The robotics stack
 ```mermaid
@@ -45,4 +45,4 @@ flowchart LR
     A -.observe.-> S
 ```
 
-➡️ See [architecture-philosophies](../architecture-philosophies/README.md) for how the silicon differs, or [vla-and-world-models](../vla-and-world-models/README.md) for the models that now drive the "decide" step.
+Next: [architecture-philosophies](../architecture-philosophies/README.md) explains how the silicon differs, and [vla-and-world-models](../vla-and-world-models/README.md) covers the models that now handle the "decide" step.

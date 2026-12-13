@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Edge-AI Hardware &amp; Runtime Picker</title>
-<meta name="description" content="Pick an edge-AI accelerator or runtime by budget, use case, power, and ecosystem — driven by the awesome-physical-ai hardware dataset." />
+<meta name="description" content="Pick an edge-AI accelerator or runtime by budget, use case, power and ecosystem, using the awesome-physical-ai hardware dataset." />
 <style>
   :root {
     --bg: #ffffff; --fg: #1b1f24; --muted: #5b6572; --card: #f6f8fa;
@@ -52,10 +52,10 @@
 <body>
 <div class="wrap">
   <h1>Edge-AI Hardware &amp; Runtime Picker</h1>
-  <p class="lede">Answer four questions → get a ranked short-list. Data comes straight from
+  <p class="lede">Answer four questions to get a ranked short-list. Data comes straight from
     <a href="https://github.com/Premchand006/awesome-physical-ai/blob/main/data/hardware.yaml"><code>data/hardware.yaml</code></a>, so it never drifts from the
-    <a href="https://github.com/Premchand006/awesome-physical-ai/blob/main/hardware-comparison/README.md">comparison tables</a>. Vendor TOPS are peak — a
-    <span class="src-indep">🔬 independent</span> benchmark beats a <span class="src-vendor">© vendor claim</span>.</p>
+    <a href="https://github.com/Premchand006/awesome-physical-ai/blob/main/hardware-comparison/README.md">comparison tables</a>. Vendor TOPS are peak figures, so trust an
+    <span class="src-indep">independent</span> benchmark over a <span class="src-vendor">vendor claim</span>.</p>
 
   <div class="tabs">
     <button class="tab active" data-tab="hw">Which board?</button>
@@ -69,8 +69,8 @@
         <label for="budget">Budget</label>
         <select id="budget">
           <option value="100">Under $100</option>
-          <option value="300" selected>$100–300</option>
-          <option value="1000">$300–1000</option>
+          <option value="300" selected>$100-300</option>
+          <option value="1000">$300-1000</option>
           <option value="100000">Over $1000</option>
         </select>
       </div>
@@ -86,7 +86,7 @@
         <label for="power">Power envelope</label>
         <select id="power">
           <option value="5">Under 5 W</option>
-          <option value="25" selected>5–25 W</option>
+          <option value="25" selected>5-25 W</option>
           <option value="999">Over 25 W</option>
         </select>
       </div>
@@ -110,12 +110,12 @@
       <thead><tr><th>If your target is…</th><th>Reach for</th><th>Why</th></tr></thead>
       <tbody>
         <tr><td>NVIDIA GPU / Jetson</td><td><strong>TensorRT</strong> (+ DeepStream for video)</td><td>Max NVIDIA throughput; DeepStream builds on GStreamer</td></tr>
-        <tr><td>Intel CPU / iGPU / NPU / Arc</td><td><strong>OpenVINO</strong></td><td>Model Optimizer &amp; Open Model Zoo are deprecated → use OVC + optimum-intel</td></tr>
-        <tr><td>Qualcomm Snapdragon (Hexagon)</td><td><strong>Qualcomm AI Hub</strong> → LiteRT / ONNX RT / QNN</td><td>Free cloud device farm to compile/profile</td></tr>
+        <tr><td>Intel CPU / iGPU / NPU / Arc</td><td><strong>OpenVINO</strong></td><td>Model Optimizer &amp; Open Model Zoo are deprecated; use OVC + optimum-intel</td></tr>
+        <tr><td>Qualcomm Snapdragon (Hexagon)</td><td><strong>Qualcomm AI Hub</strong>, then LiteRT / ONNX RT / QNN</td><td>Free cloud device farm to compile/profile</td></tr>
         <tr><td>Phones / mixed on-device</td><td><strong>LiteRT</strong> (was TensorFlow Lite)</td><td><code>.tflite</code> format unchanged</td></tr>
-        <tr><td>Microcontrollers (ESP32, Cortex-M)</td><td><strong>LiteRT for Microcontrollers</strong></td><td>kilobytes–megabytes of RAM</td></tr>
+        <tr><td>Microcontrollers (ESP32, Cortex-M)</td><td><strong>LiteRT for Microcontrollers</strong></td><td>kilobytes to megabytes of RAM</td></tr>
         <tr><td>Rockchip RK3588 NPU</td><td><strong>RKNN-Toolkit2</strong> / rkllm</td><td>Convert from ONNX/PyTorch</td></tr>
-        <tr><td>Unsure / many targets</td><td><strong>ONNX Runtime</strong> (pick an Execution Provider)</td><td>CPU, CUDA, TensorRT, OpenVINO, QNN, CoreML, WebGPU…</td></tr>
+        <tr><td>Unsure / many targets</td><td><strong>ONNX Runtime</strong> (pick an Execution Provider)</td><td>CPU, CUDA, TensorRT, OpenVINO, QNN, CoreML, WebGPU, etc.</td></tr>
       </tbody>
     </table>
   </section>
@@ -146,17 +146,17 @@ var controls = ['budget', 'usecase', 'power', 'eco'];
 function specChips(x) {
   var p = x.ai_perf || {};
   var pw = x.power_w || {};
-  var power = (pw.min === pw.max) ? (pw.min + ' W') : (pw.min + '–' + pw.max + ' W');
+  var power = (pw.min === pw.max) ? (pw.min + ' W') : (pw.min + '-' + pw.max + ' W');
   var price = x.price_usd ? ('$' + x.price_usd) : 'price N/A';
   var src = x.claim_type === 'independent'
-    ? '<span class="src-indep">🔬 independent</span>'
-    : '<span class="src-vendor">© vendor claim</span>';
+    ? '<span class="src-indep">independent benchmark</span>'
+    : '<span class="src-vendor">vendor claim</span>';
   return [
     '<span class="chip">' + p.value + ' ' + p.unit + ' ' + (p.precision || '') + '</span>',
     '<span class="chip">' + power + '</span>',
     '<span class="chip">' + (x.memory || 'memory N/A') + '</span>',
     '<span class="chip">' + price + '</span>',
-    '<span class="chip">' + (x.genai_capable ? 'GenAI ✅' : 'CV-focused') + '</span>',
+    '<span class="chip">' + (x.genai_capable ? 'GenAI' : 'CV-focused') + '</span>',
     '<span class="chip">' + src + '</span>'
   ].join('');
 }
@@ -180,9 +180,9 @@ function rank(budget, usecase, powerCap, eco) {
       if (usecase === 'genai' && x.genai_capable) score += 1;
       if (x.status === 'available') score += 1;          // prefer shipping parts
       var caveats = [];
-      if (x.status === 'samples') caveats.push('Not generally shipping — sampling/announced only.');
+      if (x.status === 'samples') caveats.push('Not generally shipping; sampling or announced only.');
       if (x.claim_type === 'vendor') caveats.push('Performance is a vendor claim; no independent benchmark yet.');
-      if (price == null) caveats.push('No public price — contact vendor / eval board.');
+      if (price == null) caveats.push('No public price; contact the vendor or look for an eval board.');
       return { x: x, pass: pass, score: score, caveats: caveats };
     })
     .filter(function (r) { return r.pass; })
@@ -199,12 +199,12 @@ function render() {
   var top = rank(budget, usecase, powerCap, eco);
 
   if (!top.length) {
-    resultsEl.innerHTML = '<div class="empty">No parts match those constraints. Try a higher budget or power envelope — GenAI needs more headroom than classic CV.</div>';
+    resultsEl.innerHTML = '<div class="empty">No parts match those constraints. Try a higher budget or power envelope. GenAI needs more headroom than classic CV.</div>';
     return;
   }
   resultsEl.innerHTML = top.map(function (r, i) {
     var x = r.x;
-    var caveat = r.caveats.length ? '<div class="caveat">⚠️ ' + r.caveats.join(' ') + '</div>' : '';
+    var caveat = r.caveats.length ? '<div class="caveat">Note: ' + r.caveats.join(' ') + '</div>' : '';
     return '<div class="card">' +
       '<h3><span class="rank">' + (i + 1) + '</span>' + x.name + '</h3>' +
       '<div class="specs">' + specChips(x) + '</div>' +

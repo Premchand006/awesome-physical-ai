@@ -6,7 +6,7 @@
 
 - [Overview](https://github.com/Premchand006/awesome-physical-ai/blob/main/README.md): what Physical AI is, the market groups (edge specialists, embedded-SoC incumbents, datacenter giants), and summary tables
 - [Concepts](https://github.com/Premchand006/awesome-physical-ai/blob/main/concepts/README.md): definition of Physical AI, cloud vs edge vs embedded, the three-computer workflow
-- [Architecture philosophies](https://github.com/Premchand006/awesome-physical-ai/blob/main/architecture-philosophies/README.md): ten categories — SIMT GPU, heterogeneous NPU SoC, structural dataflow, reconfigurable dataflow, digital and analog in-memory compute, event-based neuromorphic, deterministic LPU, RISC-V tensor grid, open RISC-V NPU IP
+- [Architecture philosophies](https://github.com/Premchand006/awesome-physical-ai/blob/main/architecture-philosophies/README.md): ten categories: SIMT GPU, heterogeneous NPU SoC, structural dataflow, reconfigurable dataflow, digital and analog in-memory compute, event-based neuromorphic, deterministic LPU, RISC-V tensor grid, open RISC-V NPU IP
 - [Hardware comparison](https://github.com/Premchand006/awesome-physical-ai/blob/main/hardware-comparison/README.md): precision- and status-labeled flagship specs; vendor vs independent vs audited (MLPerf) benchmarks
 - [VLA and world models](https://github.com/Premchand006/awesome-physical-ai/blob/main/vla-and-world-models/README.md): VLAs with license/access (pi0/pi0.5 Apache-2.0, GR00T N1.7 commercial, Gemini Robotics and Helix closed), NVIDIA Cosmos 3, world-action models (GR00T 2), LeRobot v0.6.0
 - [Applications](https://github.com/Premchand006/awesome-physical-ai/blob/main/applications/README.md): deployment status by vertical with named anchors (Waymo, Amazon, IFR, Intuitive, Walmart drones) and humanoid pilots vs announcements
@@ -17,7 +17,7 @@
 
 ## Company profiles
 
-- [Company index](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/README.md): master landscape comparison tables
+- [Company index](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/README.md): comparison tables for all profiled companies
 - [NVIDIA](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/nvidia.md): CUDA + Jetson (SIMT GPU)
 - [Intel](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/intel.md): OpenVINO (CPU / NPU / GPU)
 - [Qualcomm](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/qualcomm.md): AI Hub (Hexagon NPU), Dragonwing IQ10 robotics

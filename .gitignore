@@ -1,4 +1,4 @@
-# Internal / maintainer-only — not for the public repo
+# Internal, maintainer-only files (not for the public repo)
 MANUAL-STEPS.md
 reports/
 research_notes/
@@ -33,4 +33,4 @@ _site/
 .cache/
 dist/
 
-# NOTE: docs/picker/hardware.json IS committed on purpose — GitHub Pages serves it.
+# NOTE: docs/picker/hardware.json IS committed on purpose because GitHub Pages serves it.

@@ -1,8 +1,8 @@
 # Awesome Physical AI Resources [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> A curated, vendor-neutral list of high-signal resources for Physical AI - company docs, SDKs, edge runtimes, robotics software, robot-learning libraries, world models, courses, papers, and benchmarks.
+> A curated, vendor-neutral list of resources for Physical AI: company docs, SDKs, edge runtimes, robotics software, robot-learning libraries, world models, courses, papers and benchmarks.
 
-Only authoritative or genuinely useful, currently-maintained resources are listed (links checked 2026-11-30). See the [contribution guide](../CONTRIBUTING.md) for the quality bar.
+Only authoritative, useful and maintained resources are listed (links checked 2026-11-30). See the [contribution guide](../CONTRIBUTING.md) for the quality bar.
 
 ## Contents
 - [Company SDKs and docs](#company-sdks-and-docs)

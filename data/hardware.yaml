@@ -1,4 +1,4 @@
-# Machine-readable hardware landscape — the single source of truth.
+# Machine-readable hardware list. This file is the single source of truth.
 #
 # Edit THIS file, then run `python scripts/generate_tables.py` to regenerate:
 #   - the auto-generated table block in hardware-comparison/README.md
@@ -91,7 +91,7 @@
   memory: "8 GB on HAT (LPDDR4X or LPDDR5; sources conflict) + Pi RAM"
   genai_capable: true
   # $130 = launch price (CNX Software, 2026-01-15). One later summary reports
-  # $200 on the product page (unverified) — see hardware-comparison/README.md.
+  # $200 on the product page (unverified); see hardware-comparison/README.md.
   price_usd: 130
   best_for: "GenAI-at-edge on a budget; local LLM/VLM on a Pi (Hailo is part of Microchip since 2026-09-21)"
   claim_type: independent
@@ -212,7 +212,7 @@
   memory: "4 GB LPDDR5"
   genai_capable: false
   price_usd: null
-  best_for: "Robotics, IP cameras, AI PCs — strong TOPS/watt"
+  best_for: "Robotics, IP cameras, AI PCs; strong TOPS/watt"
   claim_type: independent
   status: available
   source_url: https://deepx.ai/product/dx-m1/

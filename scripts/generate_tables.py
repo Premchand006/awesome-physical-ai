@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-generate_tables.py — turn data/hardware.yaml into (a) a Markdown table injected
+generate_tables.py: turn data/hardware.yaml into (a) a Markdown table injected
 into hardware-comparison/README.md and (b) docs/picker/hardware.json for the
 interactive picker.
 
@@ -39,7 +39,7 @@ START = "<!-- HW-TABLE:START -->"
 END = "<!-- HW-TABLE:END -->"
 
 # claim_type -> marker used in the "Src" column
-CLAIM_MARK = {"independent": "🔬", "vendor": "©"}
+CLAIM_MARK = {"independent": "independent", "vendor": "vendor"}
 
 
 def load_items():
@@ -62,12 +62,12 @@ def perf_str(i):
 
 def power_str(i):
     lo, hi = i["power_w"]["min"], i["power_w"]["max"]
-    return f"{lo} W" if lo == hi else f"{lo}–{hi} W"
+    return f"{lo} W" if lo == hi else f"{lo}-{hi} W"
 
 
 def price_str(i):
     p = i.get("price_usd")
-    return f"${p}" if p else "—"
+    return f"${p}" if p else "n/a"
 
 
 def rows(items):
@@ -77,8 +77,8 @@ def rows(items):
             f'| {i["vendor"]} '
             f'| {perf_str(i)} '
             f'| {power_str(i)} '
-            f'| {i.get("memory", "—")} '
-            f'| {"✅" if i.get("genai_capable") else "❌"} '
+            f'| {i.get("memory", "n/a")} '
+            f'| {"yes" if i.get("genai_capable") else "no"} '
             f'| {price_str(i)} '
             f'| {i["status"]} '
             f'| {CLAIM_MARK.get(i["claim_type"], "?")} |'
@@ -91,12 +91,13 @@ def build_table(items):
     )
     sep = "|" + "---|" * 9
     legend = (
-        "\n\n> **Src:** 🔬 = independent third-party benchmark · © = vendor claim. "
-        "**AI perf** is a peak figure at the stated precision; INT4/INT8/FP4 are not comparable. "
-        "`status: samples` = announced/sampling, not generally shipping."
+        "\n\n> Src: \"independent\" means a third party benchmarked the part; \"vendor\" means the "
+        "figure is the vendor's own claim. AI perf is a peak figure at the stated precision, and "
+        "INT4, INT8 and FP4 are not comparable. `samples` means announced or sampling, not "
+        "generally shipping."
     )
     body = "\n".join(rows(items))
-    note = "<!-- AUTO-GENERATED from data/hardware.yaml by scripts/generate_tables.py — do not edit by hand -->"
+    note = "<!-- AUTO-GENERATED from data/hardware.yaml by scripts/generate_tables.py. Do not edit by hand. -->"
     return f"{note}\n\n{header}\n{sep}\n{body}{legend}"
 
 
