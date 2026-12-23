@@ -48,6 +48,7 @@ Only authoritative, useful and maintained resources are listed (links checked 20
 - [Qualcomm AI Hub Models](https://github.com/qualcomm/ai-hub-models) - Open-source export and profiling recipes for models optimized for Snapdragon.
 - [OpenVINO Notebooks](https://github.com/openvinotoolkit/openvino_notebooks) - Runnable Jupyter tutorials for optimizing and deploying models with OpenVINO.
 - [PINTO Model Zoo](https://github.com/PINTO0309/PINTO_model_zoo) - Community repository of models converted to TFLite, ONNX, OpenVINO, and other edge formats.
+- [AX Engine SGLang](https://github.com/defai-digital/ax-engine-sglang) - CUDA add-on for SGLang with DFlash2 recurrent-state replay, benchmarked on NVIDIA Jetson AGX Thor with Qwen3.8-27B NVFP4.
 
 ## Model optimization and quantization
 - [NVIDIA Model Optimizer](https://github.com/NVIDIA/Model-Optimizer) - Quantization, pruning, distillation, and sparsity for TensorRT and TensorRT-LLM deployment (formerly TensorRT Model Optimizer).
