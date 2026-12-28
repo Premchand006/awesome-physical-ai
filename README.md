@@ -20,6 +20,8 @@
 
 </div>
 
+Choosing a board? The [hardware picker](https://premchand006.github.io/awesome-physical-ai/docs/picker/) short-lists three parts by budget, use case, power and ecosystem, and shows which of them have an independent benchmark.
+
 ---
 
 > [!NOTE]
@@ -29,7 +31,7 @@
 
 - [What this guide covers](#what-this-guide-covers)
 - [What is Physical AI?](#what-is-physical-ai)
-- [Two market groups](#two-market-groups)
+- [Three market groups](#three-market-groups)
 - [Architecture philosophies](#architecture-philosophies)
 - [Companies](#companies)
 - [Hardware comparison](#hardware-comparison)
@@ -43,7 +45,7 @@
 - [How to cite](#how-to-cite)
 - [License](#license)
 
-If you want to know who builds Physical-AI silicon, how the chips differ and which models run on them, start with the [two market groups](#two-market-groups) and the [companies](#companies).
+If you want to know who builds Physical-AI silicon, how the chips differ and which models run on them, start with the [three market groups](#three-market-groups) and the [companies](#companies).
 
 ---
 
@@ -51,20 +53,19 @@ If you want to know who builds Physical-AI silicon, how the chips differ and whi
 
 Vendors in this space quote large TOPS numbers and describe themselves in nearly identical terms. This guide tries to answer the questions a buyer, builder or analyst would ask, with sources:
 
-- How do these chips differ if they all claim huge TOPS? Mostly in architecture, not headline numbers. See [architecture philosophies](architecture-philosophies/README.md) and the precision-labeled specs in the [hardware comparison](hardware-comparison/README.md).
-- Which companies matter? Twenty-two [profiles](companies/README.md) cover each company's history, software stack, status and main advantage, split into edge specialists, embedded-SoC makers and datacenter companies.
-- What is hype and what changed recently? Every vendor figure is labeled and independent benchmarks are called out. A separate [renames and deprecations page](https://github.com/Premchand006/awesome-embedded-ai-stack/blob/main/renames-and-deprecations.md) tracks changes such as Hailo moving to Microchip, Groq becoming a cloud provider and Coral becoming open NPU IP.
-- Which models run on this hardware? The [VLA and world models](vla-and-world-models/README.md) page covers the policies and world models that drive robots today.
+- How do these chips differ if they all claim huge TOPS (trillions of operations per second)? Mostly in architecture, meaning how each chip moves data between memory and compute. TOPS figures at different precisions (INT4, INT8, FP4) cannot be compared directly. See [architecture philosophies](architecture-philosophies/README.md) and the precision-labeled specs in the [hardware comparison](hardware-comparison/README.md).
+- Which companies make Physical-AI chips? Edge specialists such as Hailo, Axelera and SiMa.ai, embedded-SoC makers such as NXP, Texas Instruments and Renesas, and datacenter companies such as NVIDIA, which also sells the Jetson robot modules. Twenty-two [profiles](companies/README.md) cover each company's history, software stack, status and main advantage.
+- Which numbers have been checked by someone other than the vendor? Very few. As of Nov 2026, MemryX, Hailo, Axelera Metis, DeepX DX-M1 and Groq have third-party results, listed under [hardware comparison](#hardware-comparison). Everything else is labeled as a vendor claim.
+- What changed recently? A separate [renames and deprecations page](https://github.com/Premchand006/awesome-embedded-ai-stack/blob/main/renames-and-deprecations.md) tracks changes such as Hailo moving to Microchip, Groq becoming a cloud provider and Coral becoming open NPU IP.
+- Which models run on this hardware? Vision-language-action (VLA) models such as π0.5 and GR00T N1.7 turn camera images and instructions into robot actions, and world models such as NVIDIA Cosmos 3 generate training data for them. See [VLA and world models](vla-and-world-models/README.md).
 
 ---
 
 ## What is Physical AI?
 
-The short version; the full one is in [concepts](concepts/README.md).
+Physical AI is AI built into machines that perceive, reason about and act in the physical world: robots, autonomous vehicles, drones and industrial automation. Unlike software-only AI, it closes a loop with its environment under real-time, safety-critical constraints, so the model has to run on the machine. The [concepts](concepts/README.md) page has the longer explanation and a [table of key terms](concepts/README.md#key-terms).
 
-Physical AI is AI built into machines that perceive, reason about and act in the physical world: robots, autonomous vehicles, drones and industrial automation. Unlike software-only AI, it closes a loop with its environment under real-time, safety-critical constraints, so the model has to run on the machine.
-
-Vendors describe building such a machine as a "three-computer" workflow:
+Vendors describe building a Physical-AI machine as a "three-computer" workflow:
 
 ```mermaid
 flowchart LR
@@ -77,9 +78,9 @@ Large models are trained in the cloud, then [world models](vla-and-world-models/
 
 ---
 
-## Two market groups
+## Three market groups
 
-The market splits into groups with different goals, power budgets and architectures:
+Physical-AI chip companies fall into three groups with different goals, power budgets and architectures: on-device edge AI specialists, embedded-SoC incumbents and datacenter companies.
 
 ```mermaid
 flowchart LR
@@ -259,7 +260,7 @@ Names and products that changed in 2024-2026, so you don't act on old informatio
 
 | If a source says... | Today it is... | Source |
 |---|---|---|
-| "Hailo (independent)" | Microchip's Hailo (acquisition closed Sep 21, 2026) | [Nasdaq](https://www.nasdaq.com/articles/microchip-technology-completes-acquisition-hailo) |
+| "Hailo (independent)" | Microchip's Hailo (acquisition closed Sep 21, 2026) | [Microchip](https://ir.microchip.com/news-events/press-releases/detail/1415/microchip-technology-completes-acquisition-of-hailo) |
 | "Groq (independent)" / "NVIDIA Groq" | Groq Inc. is an inference cloud; NVIDIA licensed the LPU IP and hired the team (Dec 2025; reported $17-20B; DOJ probe reported Sep 2026; how to describe the deal is disputed) | [Bloomberg](https://www.bloomberg.com/news/articles/2026-11-06/neocloud-groq-aims-to-double-value-to-8-billion-amid-ai-selloff) |
 | "Blaize, the startup" | public company (NASDAQ: BZAI), under DOJ/SEC inquiry since mid-2026 | [SEC 8-K](https://www.sec.gov/Archives/edgar/data/0001871638/000187163826000063/blz-20261005.htm) |
 | "buy a Coral / Edge TPU" | the status of legacy Edge TPU boards is unclear; the Coral name now refers to Coral NPU, open RISC-V NPU IP (Oct 2025). For a drop-in accelerator, Hailo (now Microchip) is the usual substitute. | [Google Developers Blog](https://developers.googleblog.com/introducing-coral-npu-a-full-stack-platform-for-edge-ai/) |

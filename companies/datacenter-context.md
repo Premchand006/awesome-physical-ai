@@ -1,6 +1,6 @@
 # Datacenter Context: Groq & Tenstorrent
 
-These two aren't edge-device companies, but they define the *other* end of the Physical-AI compute spectrum (training and large-model inference) and illustrate two more architecture philosophies. We include them for context in the [landscape comparison](README.md).
+Groq and Tenstorrent build datacenter AI chips, not edge devices. They cover the training and large-model inference end of Physical AI and use two more architectures: Groq's deterministic LPU (language processing unit) and Tenstorrent's RISC-V core grid. They are here for context next to the [company comparison](README.md).
 
 ## Groq: deterministic LPU (now an inference cloud)
 | | |

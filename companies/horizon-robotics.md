@@ -1,6 +1,6 @@
 # Horizon Robotics / D-Robotics: OpenExplorer + TogetherROS.Bot (Nash BPU)
 
-> This is the closest Chinese alternative to Jetson. Horizon's robotics spin-off D-Robotics sells RDK boards that put a Nash BPU and a Cortex-R52+ real-time safety domain on one SoC, so compute and motor control sit together for humanoids and quadrupeds.
+> D-Robotics, the robotics spin-off of Horizon Robotics, makes the closest Chinese alternative to NVIDIA Jetson. It sells RDK boards that put a Nash BPU and a Cortex-R52+ real-time safety domain on one SoC, so compute and motor control sit together for humanoids and quadrupeds.
 
 | | |
 |---|---|

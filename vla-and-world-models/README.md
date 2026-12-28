@@ -1,6 +1,6 @@
 # VLA models and world foundation models
 
-If the silicon in [companies](../companies/README.md) is the body, these models are the brain. Through 2025 two model families set the pace in Physical AI. Vision-Language-Action (VLA) models turn perception and instructions into robot actions. World foundation models (WFMs) simulate physical reality to train and test those policies. In 2026 a third family appeared that combines the two: world-action models (WAMs), which predict future video and robot actions together.
+Three families of models drive robots in Physical AI, running on the silicon covered in [companies](../companies/README.md). Vision-Language-Action (VLA) models turn perception and instructions into robot actions. World foundation models (WFMs) simulate physical reality to train and test those policies. World-action models (WAMs), which appeared as a family in 2026, combine the two and predict future video and robot actions together.
 
 ## Vision-Language-Action (VLA) models
 A VLA takes camera images and a natural-language instruction and outputs robot actions. It combines a vision-language model's understanding of the scene with a control policy's motor skill: perceive, reason, act. Most pair a VLM for semantics with a diffusion or transformer policy for precise, continuous motion. LearnOpenCV's [Vision Language Action Models (VLA) & Policies for Robots](https://learnopencv.com/vision-language-action-models-lerobot-policy/) is a good introduction.

@@ -18,6 +18,9 @@
 # Valid pages that fail in CI (checked 2026-11-30): Business Wire and EE Times
 # break lychee's HTTP/2 connection; nxp.com returns 404 or 200 depending on
 # the client's headers.
+# nasdaq.com fails with HTTP/2 or connection errors for automated clients
+# (added 2026-12-28; check these links by hand).
+^https?://(www\.)?nasdaq\.com/.*
 ^https?://(www\.)?businesswire\.com/.*
 ^https?://(www\.)?eetimes\.com/.*
 ^https?://(www\.)?nxp\.com/.*

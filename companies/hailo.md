@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Founded / HQ | 2017 · Tel Aviv, Israel (Orr Danon, Avi Baum) · a Microchip Technology business since Sep 21, 2026 (price undisclosed; [Nasdaq](https://www.nasdaq.com/articles/microchip-technology-completes-acquisition-hailo)) |
+| Founded / HQ | 2017 · Tel Aviv, Israel (Orr Danon, Avi Baum) · a Microchip Technology business since Sep 21, 2026 (price undisclosed; [Microchip](https://ir.microchip.com/news-events/press-releases/detail/1415/microchip-technology-completes-acquisition-of-hailo)) |
 | Architecture | Hardwired structural dataflow NPU |
 | Edge flagship | Hailo-10H (GenAI-capable) |
 | Software stack | Hailo AI Software Suite (HailoRT, TAPPAS, Dataflow Compiler, Model Zoo) |
@@ -37,7 +37,7 @@ Hailo AI Software Suite: HailoRT (runtime), TAPPAS (GStreamer pipelines), Hailo 
 - Jan 2026: laid off ~10% of staff to refocus on robotics and Physical AI. *([Calcalist](https://www.calcalistech.com/ctechnews/article/hyzk11etvwx).)*
 - Apr 3, 2026: Calcalist, citing Delek Automotive's financial statements, reported Hailo's valuation had fallen from the ~$1.2B peak to under $500M while it pursued a SPAC merger (non-binding MOU signed Mar 2026). *([Calcalist](https://www.calcalistech.com/ctechnews/article/rj000qzaowx).)*
 - Jul 24, 2026: Microchip Technology agreed to acquire Hailo. EE Times reported that ~80% of Hailo's developer community works on Raspberry Pi hardware. *([EE Times](https://www.eetimes.com/microchip-acquires-edge-ai-chip-startup-hailo/).)*
-- Sep 21, 2026: acquisition closed (price undisclosed). Microchip said it "plans to continue supporting Hailo's existing product portfolio, software environment and customer engagements." *([Nasdaq](https://www.nasdaq.com/articles/microchip-technology-completes-acquisition-hailo).)*
+- Sep 21, 2026: acquisition closed (price undisclosed). Microchip said it "plans to continue supporting Hailo's existing product portfolio, software environment and customer engagements." *([Microchip](https://ir.microchip.com/news-events/press-releases/detail/1415/microchip-technology-completes-acquisition-of-hailo).)*
 - Integrations with HP (M.2 AI Accelerator card) and Fujitsu.
 
 Ownership caveat: product continuity is *stated by Microchip*, not guaranteed. The post-acquisition roadmap (Hailo-10H successors) and the terms of the Raspberry Pi partnership had not been publicly stated as of Nov 2026. Analysts note that software investment will decide whether the line thrives ([Jon Peddie Research](https://www.jonpeddie.com/news/microchip-acquires-edge-ai-leader-hailo/)).

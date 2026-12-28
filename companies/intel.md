@@ -1,6 +1,6 @@
 # Intel: OpenVINO (heterogeneous CPU / NPU / GPU)
 
-> Intel's pitch is to use the silicon you already have. OpenVINO runs accelerated inference on Intel CPUs, integrated GPUs, the Core Ultra NPU and Arc GPUs, and it now handles on-device generative AI as well.
+> OpenVINO is Intel's inference toolkit, and its pitch is to use the silicon you already have. It runs accelerated inference on Intel CPUs, integrated GPUs, the Core Ultra NPU and Arc GPUs, and it now handles on-device generative AI as well.
 
 | | |
 |---|---|
