@@ -22,11 +22,11 @@ All figures are vendor-claimed.
 
 | Product | AI perf | Precision | Memory | Power | Price | Status |
 |---|---|---|---|---|---|---|
-| Jetson AGX Thor / T5000 | up to 2,070 TFLOPS (sparse) | FP4 | 128 GB LPDDR5X | 40-130 W | $3,499 dev kit (~$2,999 module) | shipping (GA Aug 2025) |
-| Jetson T4000 (module) | ~1,200 TFLOPS | FP4 | 64 GB | 40-75 W | $1,999 at 1k units ([NVIDIA IR, CES 2026](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Releases-New-Physical-AI-Models-as-Global-Partners-Unveil-Next-Generation-Robots/default.aspx)) | available (Jan 2026) |
+| Jetson AGX Thor / T5000 | up to 2,070 TFLOPS (sparse) | FP4 | 128 GB LPDDR5X | 40-130 W | $5,499 dev kit; T5000 module $4,999 at 1k units ([NVIDIA Jetson FAQ](https://developer.nvidia.com/embedded/faq)) | shipping (GA Aug 2025) |
+| Jetson T4000 (module) | ~1,200 TFLOPS | FP4 | 64 GB | 40-70 W ([NVIDIA blog](https://developer.nvidia.com/blog/accelerate-ai-inference-for-edge-and-robotics-with-nvidia-jetson-t4000-and-nvidia-jetpack-7-1/)) | $2,999 at 1k units ([NVIDIA Jetson FAQ](https://developer.nvidia.com/embedded/faq)) | available (Jan 2026) |
 | Jetson T3000 (module) | 865 TFLOPS (sparse) | FP4 | 32 GB LPDDR5X, 273 GB/s | not confirmed (CNX: ~half of T5000) | not announced | announced Jul 15, 2026; ships Q1 2027 |
 | Jetson T2000 (module) | 400 TFLOPS (sparse) | FP4 | 16 GB, 137 GB/s | not specified | not announced | announced Jul 15, 2026; ships Q1 2027 |
-| Jetson Orin Nano Super | 67 TOPS | INT8 (sparse) | 8 GB | 7-25 W | $249 | shipping |
+| Jetson Orin Nano Super | 67 TOPS | INT8 (sparse) | 8 GB | 7-25 W | $399 | shipping |
 | Jetson Orin Nano 2 | 78 TOPS | precision not stated | 8 GB | ~9 W claimed for Super-level performance | not announced | announced Aug 25, 2026; H1 2027 |
 | Jetson AGX Orin | up to 275 TOPS | INT8 | 32/64 GB | 15-60 W | $$$ | shipping |
 
@@ -38,11 +38,12 @@ The T3000 (1,536-core Blackwell GPU, 8-core Neoverse-V3AE, 25 GbE) and T2000 (1,
 CUDA (parallel compute), TensorRT (inference optimization), DeepStream (GStreamer-based video analytics), Isaac ROS (GPU-accelerated ROS 2 via NITROS), Holoscan (low-latency sensor AI), and Cosmos world foundation models. JetPack 7.2.1 is current and adds T3000 support (per [CNX Software](https://www.cnx-software.com/2026/07/16/nvidia-jetson-t2000-and-t3000-modules-for-edge-ai-and-robotics-applications/)). Docs: [developer.nvidia.com/embedded/jetson-modules](https://developer.nvidia.com/embedded/jetson-modules) · [Jetson AI Lab](https://www.jetson-ai-lab.com/).
 
 ## News (2025-2026)
-- Aug 2025: Jetson AGX Thor reached general availability at $3,499; Boston Dynamics' all-electric Atlas runs Thor. *(NVIDIA Newsroom, Aug 2025.)*
+- Aug 2025: Jetson AGX Thor reached general availability at $3,499 (now $5,499); Boston Dynamics' all-electric Atlas runs Thor. *(NVIDIA Newsroom, Aug 2025.)*
 - Dec 2025: NVIDIA struck a deal to license Groq's LPU architecture and acqui-hire its team, reported at $17B (Reuters/NYT) to $20B (other outlets) (see [datacenter-context.md](datacenter-context.md)). Framing is contested; after a U.S. Senate inquiry (~Mar 2026), a DOJ probe was reported on Sep 9, 2026 ([The Star/Reuters](https://www.thestar.com.my/tech/tech-news/2026/09/10/us-doj-probes-nvidia039s-licensing-deal-with-ai-startup-groq-nyt-reports)).
 - Jan 2026 (CES): Jetson T4000 available at $1,999 (1k units) alongside new Physical-AI models. *([NVIDIA IR](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Releases-New-Physical-AI-Models-as-Global-Partners-Unveil-Next-Generation-Robots/default.aspx).)*
 - Apr 2026: Isaac GR00T N1.7 (3B, Cosmos-Reason2-2B backbone), the first GR00T release with a commercial-use license. *([GitHub releases](https://github.com/NVIDIA/Isaac-GR00T/releases).)*
 - Jun 1, 2026: Cosmos 3, a single open "omnimodel" for reasoning, world generation and action prediction, under OpenMDW 1.1. *([NVIDIA Newsroom](https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai).)*
+- Jul 2026: NVIDIA raised prices across the Jetson line without an announcement. The AGX Thor dev kit went from $3,499 to $5,499, the T4000 module from $1,999 to $2,999 (1k units) and the Orin Nano Super kit from $249 to $399. *([CNX Software, Jul 22, 2026](https://www.cnx-software.com/2026/07/22/nvidia-increases-the-price-of-jetson-modules-and-devkits-by-up-to-101/).)*
 - Jul 15, 2026: Jetson T3000 / T2000 announced for Q1 2027. *([CNX Software](https://www.cnx-software.com/2026/07/16/nvidia-jetson-t2000-and-t3000-modules-for-edge-ai-and-robotics-applications/).)*
 - Aug 25, 2026: Jetson Orin Nano 2 announced for H1 2027. *([HPCwire](https://www.hpcwire.com/off-the-wire/nvidia-unveils-jetson-orin-nano-2-for-robotics-and-edge-ai/).)*
 - Sep 16, 2026: Jetson AGX Thor posted the first MLPerf Inference v6.1 Edge Agentic result (audited, vendor-submitted): 52.33 output tok/s, 247 ms median TTFT, 87.94% BFCL accuracy on Qwen3.6-27B (NVFP4) with TensorRT Edge-LLM. The workload finished 6.4× faster than a llama.cpp reference run on the same hardware. *([NVIDIA Technical Blog](https://developer.nvidia.com/blog/tensorrt-edge-llm-completes-the-mlperf-edge-agentic-benchmark-6-4x-faster-on-jetson-agx-thor/).)*

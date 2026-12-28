@@ -42,15 +42,17 @@ All figures are vendor-claimed; none had an independent hands-on benchmark as of
 ## Edge platforms (host + accelerator)
 | Platform | AI perf (vendor) | Precision | Memory | Power | Price | Status (Nov 2026) |
 |---|---|---|---|---|---|---|
-| [NVIDIA](../companies/nvidia.md) Jetson AGX Thor | up to 2,070 TFLOPS (sparse) | FP4 | 128 GB | 40-130 W | $3,499 dev kit | shipping |
-| [NVIDIA](../companies/nvidia.md) Jetson T4000 (module) | ~1,200 TFLOPS | FP4 | 64 GB | 40-75 W | $1,999 at 1k units | available (Jan 2026) |
+| [NVIDIA](../companies/nvidia.md) Jetson AGX Thor | up to 2,070 TFLOPS (sparse) | FP4 | 128 GB | 40-130 W | $5,499 dev kit | shipping |
+| [NVIDIA](../companies/nvidia.md) Jetson T4000 (module) | ~1,200 TFLOPS | FP4 | 64 GB | 40-70 W | $2,999 at 1k units | available (Jan 2026) |
 | [NVIDIA](../companies/nvidia.md) Jetson T3000 (module) | 865 TFLOPS (sparse) | FP4 | 32 GB LPDDR5X | not confirmed | not announced | announced; ships Q1 2027 |
 | [NVIDIA](../companies/nvidia.md) Jetson T2000 (module) | 400 TFLOPS (sparse) | FP4 | 16 GB | not specified | not announced | announced; ships Q1 2027 |
-| [NVIDIA](../companies/nvidia.md) Jetson Orin Nano Super | 67 TOPS | INT8 (sparse) | 8 GB | 7-25 W | $249 | shipping |
+| [NVIDIA](../companies/nvidia.md) Jetson Orin Nano Super | 67 TOPS | INT8 (sparse) | 8 GB | 7-25 W | $399 | shipping |
 | [NVIDIA](../companies/nvidia.md) Jetson Orin Nano 2 | 78 TOPS | precision not stated | 8 GB | ~9 W claimed (Super-level perf) | not announced | announced; H1 2027 |
 | [Qualcomm](../companies/qualcomm.md) Dragonwing IQ10 reference design | 700 TOPS | precision not stated | n/a | not published | n/a | commercially available Sep 2026 |
 | [Horizon / D-Robotics](../companies/horizon-robotics.md) RDK S100P | 128 TOPS | INT8-equivalent | 24 GB LPDDR5 | board supply up to 150 W (not SoC power) | $899 | available (China focus) |
-| Raspberry Pi 5 + AI HAT+ 2 (Hailo-10H) | 40 TOPS | INT4 | 8 GB on HAT (LPDDR4X or LPDDR5; sources conflict) | ~2.5 W (NPU) | $130 at launch + Pi (one later report says $200; unverified) | shipping |
+| Raspberry Pi 5 + AI HAT+ 2 (Hailo-10H) | 40 TOPS | INT4 | 8 GB on HAT (LPDDR4X or LPDDR5; sources conflict) | ~2.5 W (NPU) | $200 + Pi ($130 at launch) | shipping |
+
+Prices were checked on 2026-12-28 for Jetson and the AI HAT+ 2. NVIDIA raised Jetson prices in July 2026 ([CNX Software, Jul 22, 2026](https://www.cnx-software.com/2026/07/22/nvidia-increases-the-price-of-jetson-modules-and-devkits-by-up-to-101/); current list: [NVIDIA Jetson FAQ](https://developer.nvidia.com/embedded/faq)). The AI HAT+ 2 went up in April 2026 ([The Register](https://www.theregister.com/on-prem/2026/04/01/prices-hiked-on-most-raspberry-pi-4-and-5-variants/5222785)) and is listed at $200 by [PiShop.us](https://www.pishop.us/product/raspberry-pi-ai-hat-2).
 
 Sources for the new 2026 rows: [CNX Software (T3000/T2000)](https://www.cnx-software.com/2026/07/16/nvidia-jetson-t2000-and-t3000-modules-for-edge-ai-and-robotics-applications/); [HPCwire (Orin Nano 2)](https://www.hpcwire.com/off-the-wire/nvidia-unveils-jetson-orin-nano-2-for-robotics-and-edge-ai/); [NVIDIA IR (T4000)](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Releases-New-Physical-AI-Models-as-Global-Partners-Unveil-Next-Generation-Robots/default.aspx); [HotHardware (IQ10)](https://hothardware.com/news/qualcomm-unveils-dragonwing-iq10); [CNX Software (RDK S100P)](https://www.cnx-software.com/?p=176441); [CNX Software (AI HAT+ 2)](https://www.cnx-software.com/2026/01/15/raspberry-pi-ai-hat-2-targets-generative-ai-llm-vlm-with-hailo-10h-accelerator/).
 
@@ -74,21 +76,21 @@ Edit the YAML, not this block. Parts enter the YAML only when both a power figur
 
 | Part | Vendor | AI perf (peak) | Power | Memory | GenAI | Price | Status | Src |
 |---|---|---|---|---|---|---|---|---|
-| NVIDIA Jetson AGX Thor (Dev Kit) | NVIDIA | 2070 TFLOPS (FP4) | 40-130 W | 128 GB LPDDR5X | yes | $3499 | available | vendor |
-| NVIDIA Jetson Orin Nano Super (Dev Kit) | NVIDIA | 67 TOPS (INT8-sparse) | 7-25 W | 8 GB LPDDR5, 102 GB/s | yes | $249 | available | vendor |
-| NVIDIA Jetson T4000 (module) | NVIDIA | 1200 TFLOPS (FP4) | 40-75 W | 64 GB | yes | $1999 | available | vendor |
-| Raspberry Pi 5 + AI HAT+ 2 (Hailo-10H) | Raspberry Pi | 40 TOPS (INT4) | 2-3 W | 8 GB on HAT (LPDDR4X or LPDDR5; sources conflict) + Pi RAM | yes | $130 | available | independent |
-| Hailo-10H (discrete M.2) | Hailo (Microchip) | 40 TOPS (INT4) | 2-3 W | 4-8 GB on-module LPDDR4X | yes | n/a | available | independent |
-| Hailo-8 (discrete M.2) | Hailo (Microchip) | 26 TOPS (INT8) | 2-3 W | on-chip (no external DRAM) | no | $110 | available | independent |
-| SiMa.ai Modalix (MLSoC) | SiMa.ai | 50 TOPS (BF16+INT8/16) | 5-10 W | 8-32 GB LPDDR5 on module | yes | $349 | available | vendor |
-| Axelera Metis (M.2 / PCIe) | Axelera | 214 TOPS (INT8) | 8-40 W | on-card | no | n/a | available | independent |
+| NVIDIA Jetson AGX Thor (Dev Kit) | NVIDIA | 2070 TFLOPS (FP4) | 40-130 W | 128 GB LPDDR5X | yes | $5,499 | available | vendor |
+| NVIDIA Jetson Orin Nano Super (Dev Kit) | NVIDIA | 67 TOPS (INT8-sparse) | 7-25 W | 8 GB LPDDR5, 102 GB/s | yes | $399 | available | vendor |
+| NVIDIA Jetson T4000 (module) | NVIDIA | 1200 TFLOPS (FP4) | 40-70 W | 64 GB | yes | $2,999 (1k units) | available | vendor |
+| Raspberry Pi 5 + AI HAT+ 2 (Hailo-10H) | Raspberry Pi | 40 TOPS (INT4) | 2-3 W | 8 GB on HAT (LPDDR4X or LPDDR5; sources conflict) + Pi RAM | yes | $200 (HAT only) | available | independent |
+| Hailo-10H (discrete M.2) | Hailo (Microchip) | 40 TOPS (INT4) | 2-3 W | 4-8 GB on-module LPDDR4X | yes | $229 (8 GB) | available | independent |
+| Hailo-8 (discrete M.2) | Hailo (Microchip) | 26 TOPS (INT8) | 2-3 W | on-chip (no external DRAM) | no | $169 | available | independent |
+| SiMa.ai Modalix (MLSoC) | SiMa.ai | 50 TOPS (BF16+INT8/16) | 5-10 W | 8-32 GB LPDDR5 on module | yes | $349 (8 GB SoM, 1k units) | available | vendor |
+| Axelera Metis (M.2 / PCIe) | Axelera | 214 TOPS (INT8) | 8-40 W | on-card | no | from €264.95 (M.2) or €348.95 (PCIe) | available | independent |
 | Axelera Europa (PCIe) | Axelera | 629 TOPS (INT8) | 45 W | 64 GB per AIPU + 128 MB on-chip L2 SRAM | yes | n/a | available | vendor |
 | Blaize GSP (El Cano) | Blaize | 16 TOPS (INT8) | 7 W | on-module | no | n/a | available | vendor |
-| DeepX DX-M1 | DeepX | 25 TOPS (INT8) | 3-5 W | 4 GB LPDDR5 | no | n/a | available | independent |
+| DeepX DX-M1 | DeepX | 25 TOPS (INT8) | 3-5 W | 4 GB LPDDR5 | no | $139 | available | independent |
 | MemryX MX3 (4-chip M.2) | MemryX | 24 TOPS (4/8/16-bit+BF16) | 6-8 W | on-chip (~42M params, no external DRAM) | no | $149 | available | independent |
 | Mythic M1076 AMP (analog) | Mythic | 25 TOPS (analog) | 3 W | up to 80M weights on-chip | no | n/a | available | vendor |
-| EnCharge EN100 (M.2) | EnCharge | 200 TOPS (analog-charge; bit-precision not stated by vendor) | 8-9 W | 32 GB LPDDR (272 GB/s) | yes | n/a | samples | vendor |
-| EnCharge EN100 (PCIe, 4 NPUs) | EnCharge | 1 PetaOPS (analog-charge; bit-precision not stated by vendor) | 40 W | 128 GB LPDDR | yes | n/a | samples | vendor |
+| EnCharge EN100 (M.2) | EnCharge | 200 TOPS (analog-charge; bit-precision not stated by vendor) | 8-9 W | 32 GB LPDDR (up to 68 GB/s) | yes | n/a | samples | vendor |
+| EnCharge EN100 (PCIe, 4 NPUs) | EnCharge | 1 PetaOPS (analog-charge; bit-precision not stated by vendor) | 40 W | 128 GB LPDDR (272 GB/s total) | yes | n/a | samples | vendor |
 | Ambarella N1-655 (CVflow SoC) | Ambarella | 12 streams (VLM-mixed) | 15-20 W | system | yes | n/a | available | vendor |
 
 > Src: "independent" means a third party benchmarked the part; "vendor" means the figure is the vendor's own claim. AI perf is a peak figure at the stated precision, and INT4, INT8 and FP4 are not comparable. `samples` means announced or sampling, not generally shipping.

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Edge-AI Hardware &amp; Runtime Picker</title>
+<title>Edge-AI Hardware &amp; Runtime Picker | Awesome Physical AI Field Guide</title>
+<link rel="canonical" href="https://premchand006.github.io/awesome-physical-ai/docs/picker/" />
 <meta name="description" content="Pick an edge-AI accelerator or runtime by budget, use case, power and ecosystem, using the awesome-physical-ai hardware dataset." />
 <style>
   :root {
@@ -147,7 +148,9 @@ function specChips(x) {
   var p = x.ai_perf || {};
   var pw = x.power_w || {};
   var power = (pw.min === pw.max) ? (pw.min + ' W') : (pw.min + '-' + pw.max + ' W');
-  var price = x.price_usd ? ('$' + x.price_usd) : 'price N/A';
+  var price = x.price_usd
+    ? ('$' + x.price_usd.toLocaleString('en-US') + (x.price_note ? ' (' + x.price_note + ')' : ''))
+    : (x.price_note || 'price N/A');
   var src = x.claim_type === 'independent'
     ? '<span class="src-indep">independent benchmark</span>'
     : '<span class="src-vendor">vendor claim</span>';
@@ -182,7 +185,9 @@ function rank(budget, usecase, powerCap, eco) {
       var caveats = [];
       if (x.status === 'samples') caveats.push('Not generally shipping; sampling or announced only.');
       if (x.claim_type === 'vendor') caveats.push('Performance is a vendor claim; no independent benchmark yet.');
-      if (price == null) caveats.push('No public price; contact the vendor or look for an eval board.');
+      if (price == null) caveats.push(x.price_note
+        ? 'No USD price listed, so check it against your budget.'
+        : 'No public price; contact the vendor or look for an eval board.');
       return { x: x, pass: pass, score: score, caveats: caveats };
     })
     .filter(function (r) { return r.pass; })

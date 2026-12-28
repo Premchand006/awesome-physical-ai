@@ -20,8 +20,8 @@ EnCharge's IMC uses metal-wire switched-capacitor (charge-based) compute rather 
 ## Flagship products (verified)
 | Product | AI perf | Precision | Power | Memory | Notes |
 |---|---|---|---|---|---|
-| EN100 (M.2) | 200+ TOPS | precision not stated by vendor (analog charge-domain) | 8.25 W | 32 GB LPDDR (272 GB/s) | for laptops; single chip |
-| EN100 (PCIe) | ~1 PetaOPS | precision not stated by vendor | higher | n/a | 4 NPUs; workstation |
+| EN100 (M.2) | 200+ TOPS | precision not stated by vendor (analog charge-domain) | 8.25 W | 32 GB LPDDR (up to 68 GB/s) ([EN100 product page](https://en100.enchargeai.com)) | for laptops; single chip |
+| EN100 (PCIe) | ~1 PetaOPS | precision not stated by vendor | up to 40 W | 128 GB LPDDR (272 GB/s total) | 4 NPUs; workstation |
 
 ~30 TOPS/mm² density (vendor figure). The launch materials do not state the bit-precision behind the TOPS figure ([Business Wire, May 29, 2025](https://www.businesswire.com/news/home/20250529108055/en/EnCharge-AI-Announces-EN100-First-of-its-Kind-AI-Accelerator-for-On-Device-Computing)); treat it as not comparable to INT8 or INT4 figures from digital parts.
 

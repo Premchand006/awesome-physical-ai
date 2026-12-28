@@ -15,7 +15,8 @@
     },
     "memory": "128 GB LPDDR5X",
     "genai_capable": true,
-    "price_usd": 3499,
+    "price_usd": 5499,
+    "price_note": null,
     "best_for": "Humanoids, multi-sensor fusion, on-robot VLA/LLM",
     "claim_type": "vendor",
     "status": "available"
@@ -36,7 +37,8 @@
     },
     "memory": "8 GB LPDDR5, 102 GB/s",
     "genai_capable": true,
-    "price_usd": 249,
+    "price_usd": 399,
+    "price_note": null,
     "best_for": "Prototyping, robotics entry, small GenAI",
     "claim_type": "vendor",
     "status": "available"
@@ -53,11 +55,12 @@
     },
     "power_w": {
       "min": 40,
-      "max": 75
+      "max": 70
     },
     "memory": "64 GB",
     "genai_capable": true,
-    "price_usd": 1999,
+    "price_usd": 2999,
+    "price_note": "1k units",
     "best_for": "Mid-size humanoids and AMRs needing Thor-class software",
     "claim_type": "vendor",
     "status": "available"
@@ -78,7 +81,8 @@
     },
     "memory": "8 GB on HAT (LPDDR4X or LPDDR5; sources conflict) + Pi RAM",
     "genai_capable": true,
-    "price_usd": 130,
+    "price_usd": 200,
+    "price_note": "HAT only",
     "best_for": "GenAI-at-edge on a budget; local LLM/VLM on a Pi (Hailo is part of Microchip since 2026-09-21)",
     "claim_type": "independent",
     "status": "available"
@@ -99,7 +103,8 @@
     },
     "memory": "4-8 GB on-module LPDDR4X",
     "genai_capable": true,
-    "price_usd": null,
+    "price_usd": 229,
+    "price_note": "8 GB",
     "best_for": "Add local GenAI to an x86/ARM host",
     "claim_type": "independent",
     "status": "available"
@@ -120,7 +125,8 @@
     },
     "memory": "on-chip (no external DRAM)",
     "genai_capable": false,
-    "price_usd": 110,
+    "price_usd": 169,
+    "price_note": null,
     "best_for": "High-perf/watt classic computer vision",
     "claim_type": "independent",
     "status": "available"
@@ -142,6 +148,7 @@
     "memory": "8-32 GB LPDDR5 on module",
     "genai_capable": true,
     "price_usd": 349,
+    "price_note": "8 GB SoM, 1k units",
     "best_for": "Robotics, industrial, multimodal edge (legacy C/C++ + AI on one SoC)",
     "claim_type": "vendor",
     "status": "available"
@@ -163,6 +170,7 @@
     "memory": "on-card",
     "genai_capable": false,
     "price_usd": null,
+    "price_note": "from €264.95 (M.2) or €348.95 (PCIe)",
     "best_for": "High-FPS multi-stream computer vision (INT8-only)",
     "claim_type": "independent",
     "status": "available"
@@ -184,6 +192,7 @@
     "memory": "64 GB per AIPU + 128 MB on-chip L2 SRAM",
     "genai_capable": true,
     "price_usd": null,
+    "price_note": null,
     "best_for": "Enterprise-edge / data-center GenAI + vision; shipping since 2026-09-15 (Dell XE5, Supermicro 111AD)",
     "claim_type": "vendor",
     "status": "available"
@@ -205,6 +214,7 @@
     "memory": "on-module",
     "genai_capable": false,
     "price_usd": null,
+    "price_note": null,
     "best_for": "Programmable graph-native dataflow for automotive/security/smart-city",
     "claim_type": "vendor",
     "status": "available"
@@ -225,7 +235,8 @@
     },
     "memory": "4 GB LPDDR5",
     "genai_capable": false,
-    "price_usd": null,
+    "price_usd": 139,
+    "price_note": null,
     "best_for": "Robotics, IP cameras, AI PCs; strong TOPS/watt",
     "claim_type": "independent",
     "status": "available"
@@ -247,6 +258,7 @@
     "memory": "on-chip (~42M params, no external DRAM)",
     "genai_capable": false,
     "price_usd": 149,
+    "price_note": null,
     "best_for": "Easy-to-adopt CV dataflow accelerator with an open SDK",
     "claim_type": "independent",
     "status": "available"
@@ -268,6 +280,7 @@
     "memory": "up to 80M weights on-chip",
     "genai_capable": false,
     "price_usd": null,
+    "price_note": null,
     "best_for": "Analog efficiency for edge vision/defense; all weights on-chip",
     "claim_type": "vendor",
     "status": "available"
@@ -286,9 +299,10 @@
       "min": 8,
       "max": 9
     },
-    "memory": "32 GB LPDDR (272 GB/s)",
+    "memory": "32 GB LPDDR (up to 68 GB/s)",
     "genai_capable": true,
     "price_usd": null,
+    "price_note": null,
     "best_for": "On-device GenAI for AI PCs and laptops",
     "claim_type": "vendor",
     "status": "samples"
@@ -307,9 +321,10 @@
       "min": 40,
       "max": 40
     },
-    "memory": "128 GB LPDDR",
+    "memory": "128 GB LPDDR (272 GB/s total)",
     "genai_capable": true,
     "price_usd": null,
+    "price_note": null,
     "best_for": "Workstation on-device GenAI (4 EN100 NPUs)",
     "claim_type": "vendor",
     "status": "samples"
@@ -331,6 +346,7 @@
     "memory": "system",
     "genai_capable": true,
     "price_usd": null,
+    "price_note": null,
     "best_for": "Video + AI in one low-power SoC (security cameras, AMRs)",
     "claim_type": "vendor",
     "status": "available"

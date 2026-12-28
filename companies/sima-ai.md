@@ -24,7 +24,7 @@ The MLSoC integrates a Machine Learning Accelerator (MLA), Arm application cores
 | Modalix M50/M100/M200 | 50 TOPS (M50) | BF16 + INT8/INT16 | <10 W | multimodal/GenAI; in production (TSMC 6 nm) |
 | Next-gen Modalix (roadmap) | 1,000 TOPS target | precision not stated | n/a | vendor roadmap; new hardware H1 2028 |
 
-A system-on-module (with Enclustra) was announced March 10, 2025. SiMa claims "2× the performance at one-fifth the power" of Jetson Orin, a vendor claim with no independent verification ([SiliconANGLE](https://siliconangle.com/2026/09/28/physical-ai-custom-chip-producer-sima-ai-raises-150m-at-1-45b-valuation/)).
+A system-on-module (with Enclustra) was announced March 10, 2025. At launch in Aug 2025 the Modalix module cost $349 (8 GB) or $599 (32 GB) at 1k units, and the DevKit $1,499 ([SiMa.ai](https://sima.ai/press-release/sima-ai-next-gen-platform-for-physical-ai-in-production)). No later price change was found. SiMa claims "2× the performance at one-fifth the power" of Jetson Orin, a vendor claim with no independent verification ([SiliconANGLE](https://siliconangle.com/2026/09/28/physical-ai-custom-chip-producer-sima-ai-raises-150m-at-1-45b-valuation/)).
 
 ## Software stack
 Palette (full SDK) plus Edgematic, a no-code/low-code builder, on the unified SiMa.ai ONE platform; emphasizes "push-button" porting of existing pipelines. Palette Neat (2026) is what the vendor calls an "industry-first agentic development environment for Physical AI." GitHub: [github.com/sima-ai](https://github.com/sima-ai).

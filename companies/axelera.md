@@ -23,6 +23,8 @@ Digital In-Memory Computing performs multiply-accumulate operations within SRAM 
 | Metis AIPU | up to 214 TOPS (1-chip) / 856 TOPS (4-chip) | INT8 (~15 TOPS/W claimed) | n/a | card-level | M.2 / PCIe |
 | Europa AIPU | 629 TOPS per AIPU | INT8 | 64 GB per AIPU + 128 MB L2 SRAM | 45 W TDP per AIPU | 8 cores + 16 RISC-V vector cores; shipping since Sep 15, 2026 as the half-height Edge 232p PCIe card and a 4-AIPU server card, validated in Dell XE5 and Supermicro 111AD ([StorageReview](https://www.storagereview.com/news/axelera-europa-ships-629-tops-at-45w-per-aipu-in-validated-dell-xe5-and-supermicro-servers); [Network World](https://www.networkworld.com/article/4222841/axelera-europa-targets-enterprise-data-centers-with-far-more-efficient-ai.html)) |
 
+On 2026-12-28 the [Axelera store](https://store.axelera.ai) listed Metis from €264.95 (M.2) and €348.95 (PCIe), and the 4-chip PCIe card from €1,649.95.
+
 All figures are vendor-claimed. One outlet's "shipping in volume" description has no published volumes behind it.
 
 ## Software stack

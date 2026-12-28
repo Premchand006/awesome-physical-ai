@@ -26,7 +26,7 @@ A heterogeneous NPU paired with IQ8 "intelligent quantization", which DeepX clai
 | DX-H1 | server-class | higher | card | data-center edge |
 | DX-M2 | no TOPS or precision published | ~5 W target (LLM/VLM workloads) | n/a | design complete Nov 2026; Samsung 2 nm; first silicon Mar 2027 |
 
-Vendor Model Zoo cites 3,523 FPS MobileNetV2, 1,186 FPS ResNet50, 366 FPS YOLOv8L. The Radxa AICore DX-M1 module is listed at ~$187.
+Vendor Model Zoo cites 3,523 FPS MobileNetV2, 1,186 FPS ResNet50, 366 FPS YOLOv8L. The 4 GB DX-M1 M.2 module was $139 at [DFRobot](https://www.dfrobot.com/product-3018.html) on 2026-12-28. The Radxa AICore DX-M1 module is listed at ~$187.
 
 DX-M2 timing (sources conflict): Bloomberg (Nov 13, 2026) reports a >$100M program with first silicon by Mar 2027 and customer evaluations and mass manufacturing in 2028 ([Bloomberg](https://www.bloomberg.com/news/articles/2026-11-13/deepx-bets-100-million-on-new-ai-chip-using-samsung-technology)); a BigGo summary gives samples in Q2 2027 and initial volume in Q4 2027, with full mass production in 2028 ([BigGo Finance](https://finance.biggo.com/news/cf11447e-b8d0-4c0a-810d-c179b0f7bbc9)). Plan for a late-2027-to-2028 window.
 

@@ -14,6 +14,8 @@
 #   memory         : free-text memory description
 #   genai_capable  : true if it can host small LLM/VLM workloads
 #   price_usd      : integer USD, or null if not publicly priced
+#   price_note     : optional text shown with the price (or alone if there is no USD price)
+#   price_checked  : optional YYYY-MM-DD the price was last checked
 #   best_for       : one-line positioning
 #   claim_type     : vendor | independent   (independent = third-party benchmarked)
 #   status         : available | samples | eol
@@ -30,7 +32,8 @@
   power_w: { min: 40, max: 130 }
   memory: "128 GB LPDDR5X"
   genai_capable: true
-  price_usd: 3499
+  price_usd: 5499            # was $3,499 until July 2026; NVIDIA Jetson FAQ
+  price_checked: 2026-12-28
   best_for: "Humanoids, multi-sensor fusion, on-robot VLA/LLM"
   claim_type: vendor
   status: available
@@ -47,7 +50,8 @@
   power_w: { min: 7, max: 25 }
   memory: "8 GB LPDDR5, 102 GB/s"
   genai_capable: true
-  price_usd: 249
+  price_usd: 399             # was $249 until July 2026; NVIDIA Jetson FAQ
+  price_checked: 2026-12-28
   best_for: "Prototyping, robotics entry, small GenAI"
   claim_type: vendor
   status: available
@@ -69,10 +73,12 @@
   vendor: NVIDIA
   category: module
   ai_perf: { value: 1200, unit: TFLOPS, precision: FP4 }
-  power_w: { min: 40, max: 75 }
+  power_w: { min: 40, max: 70 }
   memory: "64 GB"
   genai_capable: true
-  price_usd: 1999            # 1k-unit price
+  price_usd: 2999            # was $1,999 until July 2026; NVIDIA Jetson FAQ
+  price_note: "1k units"
+  price_checked: 2026-12-28
   best_for: "Mid-size humanoids and AMRs needing Thor-class software"
   claim_type: vendor
   status: available
@@ -90,9 +96,11 @@
   # Memory type conflicts: LPDDR4X (Elektor/Heise) vs LPDDR5 (Geerling PCIe database).
   memory: "8 GB on HAT (LPDDR4X or LPDDR5; sources conflict) + Pi RAM"
   genai_capable: true
-  # $130 = launch price (CNX Software, 2026-01-15). One later summary reports
-  # $200 on the product page (unverified); see hardware-comparison/README.md.
-  price_usd: 130
+  # $130 at launch (CNX Software, 2026-01-15), raised in April 2026 (The Register).
+  # $200 is the listed price at PiShop.us.
+  price_usd: 200
+  price_note: "HAT only"
+  price_checked: 2026-12-28
   best_for: "GenAI-at-edge on a budget; local LLM/VLM on a Pi (Hailo is part of Microchip since 2026-09-21)"
   claim_type: independent
   status: available
@@ -109,7 +117,9 @@
   power_w: { min: 2, max: 3 }
   memory: "4-8 GB on-module LPDDR4X"
   genai_capable: true
-  price_usd: null
+  price_usd: 229             # 8 GB module without heatsink, AAEON UP Shop
+  price_note: "8 GB"
+  price_checked: 2026-12-28
   best_for: "Add local GenAI to an x86/ARM host"
   claim_type: independent
   status: available
@@ -126,7 +136,10 @@
   power_w: { min: 2, max: 3 }
   memory: "on-chip (no external DRAM)"
   genai_capable: false
-  price_usd: 110
+  # Bare M.2 module at Electromaker. The $110 listed here before was the
+  # Raspberry Pi AI HAT+ 26 TOPS, a different product.
+  price_usd: 169
+  price_checked: 2026-12-28
   best_for: "High-perf/watt classic computer vision"
   claim_type: independent
   status: available
@@ -143,7 +156,9 @@
   power_w: { min: 5, max: 10 }
   memory: "8-32 GB LPDDR5 on module"
   genai_capable: true
-  price_usd: 349
+  price_usd: 349             # 8 GB SoM; 32 GB is $599, DevKit $1,499 (SiMa.ai, Aug 2025)
+  price_note: "8 GB SoM, 1k units"
+  price_checked: 2026-12-28
   best_for: "Robotics, industrial, multimodal edge (legacy C/C++ + AI on one SoC)"
   claim_type: vendor
   status: available
@@ -160,7 +175,9 @@
   power_w: { min: 8, max: 40 }
   memory: "on-card"
   genai_capable: false
-  price_usd: null
+  price_usd: null            # sold in euros at store.axelera.ai
+  price_note: "from €264.95 (M.2) or €348.95 (PCIe)"
+  price_checked: 2026-12-28
   best_for: "High-FPS multi-stream computer vision (INT8-only)"
   claim_type: independent
   status: available
@@ -211,7 +228,8 @@
   power_w: { min: 3, max: 5 }
   memory: "4 GB LPDDR5"
   genai_capable: false
-  price_usd: null
+  price_usd: 139             # DFRobot
+  price_checked: 2026-12-28
   best_for: "Robotics, IP cameras, AI PCs; strong TOPS/watt"
   claim_type: independent
   status: available
@@ -260,7 +278,7 @@
   category: module
   ai_perf: { value: 200, unit: TOPS, precision: "analog-charge; bit-precision not stated by vendor" }
   power_w: { min: 8, max: 9 }
-  memory: "32 GB LPDDR (272 GB/s)"
+  memory: "32 GB LPDDR (up to 68 GB/s)"
   genai_capable: true
   price_usd: null
   best_for: "On-device GenAI for AI PCs and laptops"
@@ -277,7 +295,7 @@
   category: card
   ai_perf: { value: 1, unit: PetaOPS, precision: "analog-charge; bit-precision not stated by vendor" }
   power_w: { min: 40, max: 40 }
-  memory: "128 GB LPDDR"
+  memory: "128 GB LPDDR (272 GB/s total)"
   genai_capable: true
   price_usd: null
   best_for: "Workstation on-device GenAI (4 EN100 NPUs)"

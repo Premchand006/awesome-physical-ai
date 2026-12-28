@@ -67,7 +67,10 @@ def power_str(i):
 
 def price_str(i):
     p = i.get("price_usd")
-    return f"${p}" if p else "n/a"
+    note = i.get("price_note")
+    if not p:
+        return note or "n/a"
+    return f"${p:,} ({note})" if note else f"${p:,}"
 
 
 def rows(items):
@@ -116,7 +119,7 @@ def picker_payload(items):
     """Trim each entry to the fields the picker needs (keeps hardware.json small)."""
     keep = (
         "id", "name", "vendor", "category", "ai_perf", "power_w", "memory",
-        "genai_capable", "price_usd", "best_for", "claim_type", "status",
+        "genai_capable", "price_usd", "price_note", "best_for", "claim_type", "status",
     )
     return [{k: i.get(k) for k in keep} for i in items]
 
