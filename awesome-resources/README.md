@@ -40,6 +40,7 @@ Only authoritative, useful and maintained resources are listed (links checked 20
 - [Apache TVM](https://github.com/apache/tvm) - Open machine-learning compiler framework for CPUs, GPUs, and accelerators.
 - [IREE](https://github.com/iree-org/iree) - MLIR-based compiler and runtime that lowers ML models to edge and datacenter targets.
 - [llama.cpp](https://github.com/ggml-org/llama.cpp) - C/C++ LLM inference with GGUF quantization that runs on Jetson, Raspberry Pi, and laptops.
+- [AX Engine SGLang](https://github.com/defai-digital/ax-engine-sglang) - Open-source SGLang add-on for speculative decoding on NVIDIA GPUs, including Jetson Thor.
 - [MLC LLM](https://github.com/mlc-ai/mlc-llm) - Compiler-based LLM deployment engine for phones, browsers, and edge GPUs.
 - [TensorFlow Lite Micro](https://github.com/tensorflow/tflite-micro) - Inference runtime for microcontrollers and other resource-constrained devices.
 - [Jetson Containers](https://github.com/dusty-nv/jetson-containers) - Prebuilt ML and robotics containers for Jetson and JetPack.
