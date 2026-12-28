@@ -82,7 +82,7 @@ Adding these two (~$1.7B) gives the ~$30.8B figure that circulates on social med
 - Jun 1, 2026: NVIDIA Cosmos 3 combines world generation, reasoning and action prediction in one open model ([NVIDIA Newsroom](https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai)).
 - Jul 30, 2026: Google DeepMind's Gemini Robotics 2 adds whole-body humanoid control ([DeepMind](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots)).
 - Aug 19, 2026: Unitree lists on the STAR Market.
-- Sep 21, 2026: Microchip completes its acquisition of Hailo ([Nasdaq](https://www.nasdaq.com/articles/microchip-technology-completes-acquisition-hailo)).
+- Sep 21, 2026: Microchip completes its acquisition of Hailo ([Microchip](https://ir.microchip.com/news-events/press-releases/detail/1415/microchip-technology-completes-acquisition-of-hailo)).
 - Sep 24, 2026: IFR reports more than 5 million industrial robots in operation.
 - Nov 2026: NVIDIA announces GR00T 2, a world-action model ([project page](https://research.nvidia.com/labs/gear/gr00t-2)).
 

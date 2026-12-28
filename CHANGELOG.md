@@ -4,9 +4,15 @@ All notable changes to this repository are documented here (dates `YYYY-MM-DD`).
 
 ## [Unreleased]
 ### Added
-- Future and market: a sourced table of the 21 largest confirmed physical-AI rounds of 2026 (Jan 1 to Dec 13, about $29B combined), with valuations, dates and caveats (NEURA's milestone-based "up to", Generalist's two tranches, Cornerstone's strategic Medtronic investment, Atoms' equity/debt mix). Physical Intelligence (~$1B, close unconfirmed) and FieldAI (~$700M term sheet) are listed separately as reported but not confirmed. Prometheus's $12B Series B and AMI Labs' $1.03B round, both held back in 0.2.0, now have sources and are included. The AMD-World Labs acquisition is added to M&A.
+- Future and market: a sourced table of the 21 largest confirmed physical-AI rounds of 2026 (Jan 1 to Dec 13, about $29B combined), with valuations, dates and caveats (NEURA's milestone-based "up to", Generalist's two tranches, Cornerstone's strategic Medtronic investment, Atoms' equity/debt mix). Physical Intelligence (~$1B, close unconfirmed) and FieldAI (~$700M term sheet) are listed separately as reported but not confirmed. Prometheus's $12B Series B and AMI Labs' $1.03B round, both held back in 0.2.0, now have sources and The AMD-World Labs acquisition is added to M&A.
+- `llms-full.txt`: the text of the 31 main pages in one file, built from the `llms.txt` index by `scripts/generate_llms_full.py` (`--check` reports when it is stale).
+- Concepts: a table of key terms (TOPS, number formats, NPU, IMC, VLA and others).
 
 ### Changed
+- `llms.txt` now links to the GitHub Pages site instead of GitHub file views, with shorter descriptions and a note on quoting TOPS figures.
+- Root README: "Two market groups" is now "Three market groups", matching the diagram and the company index, and the opening questions are answered directly. Reworded the openings of the VLA page and five company pages so they make sense on their own.
+- Hailo acquisition: cites Microchip's own press release instead of the Nasdaq copy.
+- The README links to the hardware picker above the first section.
 - Rewrote the prose across the repo in plainer language: removed em dashes, emoji headings and badges, heavy bold, and promotional phrasing. The generated hardware table now labels sources as "independent" or "vendor" and GenAI support as "yes" or "no".
 - `data` workflow: the rolling "Stale data check" issue is now opened only when something is stale, and closed automatically when nothing is. `scripts/staleness.py` writes `stale_count` to `GITHUB_OUTPUT`.
 

@@ -1,6 +1,6 @@
 # MediaTek: NeuroPilot / Genio SDK (NPU in Arm SoC)
 
-> MediaTek brings phone-class SoCs to robots and drones. Its Genio IoT line brings its smartphone NPUs to embedded boards, and Genio Pro (2026) targets robotics directly with ROS 2 support.
+> MediaTek sells phone-class SoCs for robots and drones. Its Genio IoT line puts its smartphone NPUs on embedded boards, and Genio Pro (2026) targets robotics directly with ROS 2 support.
 
 | | |
 |---|---|

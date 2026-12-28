@@ -1,6 +1,21 @@
 # Concepts: what Physical AI is
 
-Physical AI is the branch of artificial intelligence concerned with machines that perceive, reason about, and act in the physical world: humanoid and mobile robots, autonomous vehicles, drones, and industrial automation. What separates it from ordinary "edge inference" is that the system closes a loop with its environment. It senses, decides, acts, observes the result, and repeats.
+Physical AI is the branch of artificial intelligence concerned with machines that perceive, reason about, and act in the physical world: humanoid and mobile robots, autonomous vehicles, drones, and industrial automation. Physical AI differs from ordinary "edge inference" because the system closes a loop with its environment: it senses, decides, acts, observes the result, and repeats.
+
+## Key terms
+| Term | Meaning |
+|---|---|
+| TOPS | Trillions of operations per second, the usual headline figure for AI chips. It is a peak number and only means something at a stated precision. |
+| INT4, INT8, FP4, BF16 | Number formats used for model weights and math. Lower-precision formats give higher TOPS on the same chip, so figures at different precisions are not comparable. |
+| NPU | Neural processing unit: a processor block built for the matrix math in neural networks. |
+| SoC | System on chip: CPU, accelerator and I/O on one die. |
+| IMC | In-memory computing: doing the math inside the memory array, in digital or analog form, to avoid moving data. |
+| Memory wall | The time and energy cost of moving data between memory and compute. |
+| VLA | Vision-language-action model: takes camera images and an instruction, and outputs robot actions. |
+| World model (WFM) | A model that predicts how a physical scene evolves, used to simulate situations and generate training data. |
+| World-action model (WAM) | A model that predicts future video and robot actions together. |
+| Policy | The model that decides a robot's next action from what it senses. |
+| AMR | Autonomous mobile robot, such as a warehouse robot that plans its own route. |
 
 ## From software AI to embodied AI
 The first wave of modern AI lived entirely in software (text, images, code). Physical AI is the second wave. The same large-model techniques (transformers, diffusion, vision-language models) now drive actuators, wheels and grippers under hard real-time and safety constraints. The model has to run on the machine, because a robot cannot wait on a network round-trip to avoid a collision.

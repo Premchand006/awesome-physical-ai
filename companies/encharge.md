@@ -1,6 +1,6 @@
 # EnCharge AI: analog charge-domain in-memory computing
 
-> EnCharge is a Princeton spin-out. Its bet is that charge-domain analog compute, which avoids the noise of current-based analog, can deliver ~20× the performance-per-watt of digital accelerators for on-device AI, including generative AI on laptops.
+> EnCharge AI is a Princeton spin-out that makes analog in-memory accelerators for on-device AI, including generative AI on laptops. It claims ~20× the performance-per-watt of digital accelerators (vendor figure), using charge-domain compute to avoid the noise of current-based analog.
 
 | | |
 |---|---|

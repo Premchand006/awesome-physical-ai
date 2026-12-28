@@ -1,48 +1,53 @@
 # Physical AI Field Guide
 
-> A vendor-neutral field guide to Physical AI: the companies, chips, and models building machines that perceive, reason, and act in the physical world. Every TOPS figure is a peak vendor claim at a stated precision (INT4, INT8, and FP4 are not comparable); independent benchmarks are flagged. Content last reviewed 2026-11-30. Licensed CC BY 4.0.
+> A vendor-neutral field guide to Physical AI: the companies, chips, and models building machines that perceive, reason, and act in the physical world. It has 22 company profiles, ten chip architecture categories, hardware comparison tables, and coverage of vision-language-action (VLA) and world models. Content last reviewed 2026-11-30; funding rounds updated 2026-12-13. Licensed CC BY 4.0.
+
+TOPS figures are peak vendor claims at the stated precision unless a page marks them as independent or audited. INT4, INT8, and FP4 figures are not comparable. When quoting a number, keep its precision and its vendor or independent label.
+
+The full text of the pages below is in [llms-full.txt](https://premchand006.github.io/awesome-physical-ai/llms-full.txt). Source and issue tracker: [GitHub](https://github.com/Premchand006/awesome-physical-ai).
 
 ## Core pages
 
-- [Overview](https://github.com/Premchand006/awesome-physical-ai/blob/main/README.md): what Physical AI is, the market groups (edge specialists, embedded-SoC incumbents, datacenter giants), and summary tables
-- [Concepts](https://github.com/Premchand006/awesome-physical-ai/blob/main/concepts/README.md): definition of Physical AI, cloud vs edge vs embedded, the three-computer workflow
-- [Architecture philosophies](https://github.com/Premchand006/awesome-physical-ai/blob/main/architecture-philosophies/README.md): ten categories: SIMT GPU, heterogeneous NPU SoC, structural dataflow, reconfigurable dataflow, digital and analog in-memory compute, event-based neuromorphic, deterministic LPU, RISC-V tensor grid, open RISC-V NPU IP
-- [Hardware comparison](https://github.com/Premchand006/awesome-physical-ai/blob/main/hardware-comparison/README.md): precision- and status-labeled flagship specs; vendor vs independent vs audited (MLPerf) benchmarks
-- [VLA and world models](https://github.com/Premchand006/awesome-physical-ai/blob/main/vla-and-world-models/README.md): VLAs with license/access (pi0/pi0.5 Apache-2.0, GR00T N1.7 commercial, Gemini Robotics and Helix closed), NVIDIA Cosmos 3, world-action models (GR00T 2), LeRobot v0.6.0
-- [Applications](https://github.com/Premchand006/awesome-physical-ai/blob/main/applications/README.md): deployment status by vertical with named anchors (Waymo, Amazon, IFR, Intuitive, Walmart drones) and humanoid pilots vs announcements
-- [Future and market](https://github.com/Premchand006/awesome-physical-ai/blob/main/future-and-market/README.md): growth thesis, IFR actuals, 2026 funding record, sourced market-size ranges
-- [Renames and deprecations](https://github.com/Premchand006/awesome-embedded-ai-stack/blob/main/renames-and-deprecations.md): Hailo to Microchip, Groq to inference cloud (LPU IP licensed to NVIDIA), Coral reborn as open RISC-V NPU IP, TensorFlow Lite to LiteRT, Cosmos 3, ROS 2 Lyrical Luth, and other 2024-2026 changes (the root README carries the 2026-11-30 rows)
-
-- [Hardware and runtime picker](https://premchand006.github.io/awesome-physical-ai/docs/picker/): interactive tool to choose an edge-AI accelerator or runtime by budget, use case, power, and ecosystem
+- [Overview](https://premchand006.github.io/awesome-physical-ai/): what Physical AI is, the three market groups, summary tables, renamed products
+- [Concepts](https://premchand006.github.io/awesome-physical-ai/concepts/): definition, key terms, cloud vs edge vs embedded, three-computer workflow
+- [Architecture philosophies](https://premchand006.github.io/awesome-physical-ai/architecture-philosophies/): ten chip designs, from SIMT GPU to in-memory compute, and their trade-offs
+- [Hardware comparison](https://premchand006.github.io/awesome-physical-ai/hardware-comparison/): specs by precision and shipping status; vendor vs independent vs MLPerf results
+- [VLA and world models](https://premchand006.github.io/awesome-physical-ai/vla-and-world-models/): robot models with licenses: pi0.5, GR00T, Gemini Robotics, Helix, Cosmos 3, LeRobot
+- [Applications](https://premchand006.github.io/awesome-physical-ai/applications/): deployment status by vertical with named, dated sources; humanoid pilots
+- [Future and market](https://premchand006.github.io/awesome-physical-ai/future-and-market/): IFR robot counts, market-size ranges, 2026 funding rounds and M&A
+- [Hardware and runtime picker](https://premchand006.github.io/awesome-physical-ai/docs/picker/): interactive short-list by budget, use case, power, and ecosystem
+- [Renames and deprecations](https://github.com/Premchand006/awesome-embedded-ai-stack/blob/main/renames-and-deprecations.md): 2024-2026 name and ownership changes (Hailo, Groq, Coral, LiteRT)
 
 ## Company profiles
 
-- [Company index](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/README.md): comparison tables for all profiled companies
-- [NVIDIA](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/nvidia.md): CUDA + Jetson (SIMT GPU)
-- [Intel](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/intel.md): OpenVINO (CPU / NPU / GPU)
-- [Qualcomm](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/qualcomm.md): AI Hub (Hexagon NPU), Dragonwing IQ10 robotics
-- [Hailo (Microchip)](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/hailo.md): structural dataflow NPU
-- [SiMa.ai](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/sima-ai.md): Palette (MLSoC)
-- [Axelera](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/axelera.md): Voyager SDK (digital in-memory compute)
-- [Blaize](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/blaize.md): Graph Streaming Processor
-- [DeepX](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/deepx.md): DXNN (heterogeneous NPU)
-- [MemryX](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/memryx.md): at-memory dataflow, open SDK
-- [Mythic](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/mythic.md): analog compute-in-memory
-- [EnCharge](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/encharge.md): analog charge-domain in-memory compute
-- [Ambarella](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/ambarella.md): CVflow vision SoC
-- [NXP](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/nxp.md): eIQ (i.MX SoC + Ara discrete NPU)
-- [Texas Instruments](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/texas-instruments.md): Edge AI Studio / TIDL (C7x DSP + MMA)
-- [Renesas](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/renesas.md): DRP-AI (reconfigurable processor)
-- [AMD](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/amd.md): Ryzen AI Embedded (x86 + XDNA 2 NPU)
-- [Horizon Robotics / D-Robotics](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/horizon-robotics.md): Nash BPU robot SoCs
-- [Rockchip](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/rockchip.md): RKNPU SoCs and LLM co-processors
-- [MediaTek](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/mediatek.md): Genio (NPU in Arm SoC)
-- [Google Coral NPU](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/google-coral.md): open RISC-V NPU IP
-- [BrainChip](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/brainchip.md): Akida event-based neuromorphic
-- [Black Sesame](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/black-sesame.md): SesameX robot modules
-- [Groq and Tenstorrent](https://github.com/Premchand006/awesome-physical-ai/blob/main/companies/datacenter-context.md): datacenter context
+- [Company index](https://premchand006.github.io/awesome-physical-ai/companies/): comparison tables for all profiled companies
+- [NVIDIA](https://premchand006.github.io/awesome-physical-ai/companies/nvidia.html): CUDA + Jetson (SIMT GPU)
+- [Intel](https://premchand006.github.io/awesome-physical-ai/companies/intel.html): OpenVINO (CPU / NPU / GPU)
+- [Qualcomm](https://premchand006.github.io/awesome-physical-ai/companies/qualcomm.html): AI Hub (Hexagon NPU), Dragonwing IQ10 robotics
+- [Hailo (Microchip)](https://premchand006.github.io/awesome-physical-ai/companies/hailo.html): structural dataflow NPU
+- [SiMa.ai](https://premchand006.github.io/awesome-physical-ai/companies/sima-ai.html): Palette (MLSoC)
+- [Axelera](https://premchand006.github.io/awesome-physical-ai/companies/axelera.html): Voyager SDK (digital in-memory compute)
+- [Blaize](https://premchand006.github.io/awesome-physical-ai/companies/blaize.html): Graph Streaming Processor
+- [DeepX](https://premchand006.github.io/awesome-physical-ai/companies/deepx.html): DXNN (heterogeneous NPU)
+- [MemryX](https://premchand006.github.io/awesome-physical-ai/companies/memryx.html): at-memory dataflow, open SDK
+- [Mythic](https://premchand006.github.io/awesome-physical-ai/companies/mythic.html): analog compute-in-memory
+- [EnCharge](https://premchand006.github.io/awesome-physical-ai/companies/encharge.html): analog charge-domain in-memory compute
+- [Ambarella](https://premchand006.github.io/awesome-physical-ai/companies/ambarella.html): CVflow vision SoC
+- [NXP](https://premchand006.github.io/awesome-physical-ai/companies/nxp.html): eIQ (i.MX SoC + Ara discrete NPU)
+- [Texas Instruments](https://premchand006.github.io/awesome-physical-ai/companies/texas-instruments.html): Edge AI Studio / TIDL (C7x DSP + MMA)
+- [Renesas](https://premchand006.github.io/awesome-physical-ai/companies/renesas.html): DRP-AI (reconfigurable processor)
+- [AMD](https://premchand006.github.io/awesome-physical-ai/companies/amd.html): Ryzen AI Embedded (x86 + XDNA 2 NPU)
+- [Horizon Robotics / D-Robotics](https://premchand006.github.io/awesome-physical-ai/companies/horizon-robotics.html): Nash BPU robot SoCs
+- [Rockchip](https://premchand006.github.io/awesome-physical-ai/companies/rockchip.html): RKNPU SoCs and LLM co-processors
+- [MediaTek](https://premchand006.github.io/awesome-physical-ai/companies/mediatek.html): Genio (NPU in Arm SoC)
+- [Google Coral NPU](https://premchand006.github.io/awesome-physical-ai/companies/google-coral.html): open RISC-V NPU IP
+- [BrainChip](https://premchand006.github.io/awesome-physical-ai/companies/brainchip.html): Akida event-based neuromorphic
+- [Black Sesame](https://premchand006.github.io/awesome-physical-ai/companies/black-sesame.html): SesameX robot modules
+- [Groq and Tenstorrent](https://premchand006.github.io/awesome-physical-ai/companies/datacenter-context.html): deterministic LPU inference cloud and RISC-V tensor grid, for datacenter context
 
 ## Optional
 
-- [Awesome resources](https://github.com/Premchand006/awesome-physical-ai/blob/main/awesome-resources/README.md): curated SDKs, edge runtimes, robotics software, courses, papers, benchmarks, and communities
+- [Awesome resources](https://premchand006.github.io/awesome-physical-ai/awesome-resources/): SDKs, edge runtimes, robotics software, courses, papers, benchmarks
+- [Hardware data (JSON)](https://premchand006.github.io/awesome-physical-ai/docs/picker/hardware.json): machine-readable specs behind the picker
+- [Changelog](https://premchand006.github.io/awesome-physical-ai/CHANGELOG.html): dated corrections and additions
 - [Contributing](https://github.com/Premchand006/awesome-physical-ai/blob/main/CONTRIBUTING.md): sourcing and labeling standards

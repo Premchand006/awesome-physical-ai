@@ -24,7 +24,7 @@ TI's accelerator is a C7x DSP with a matrix-multiply accelerator, sitting beside
 | AM68A | up to 8 TOPS | precision not stated in source | multi-camera | available |
 | AM69A | 32 TOPS | precision not stated in source (verify against datasheet) | 1-12 cameras; robotics | available |
 | TDA4VM / TDA4 family | up to ~32 TOPS (top part) | precision not stated in source | used in Amazon Proteus | available ([TDA4VM](https://www.ti.com/product/TDA4VM)) |
-| TDA5 family (TDA54-Q1 first) | 10 to 1,200 TOPS across the family; up to 400 TOPS per device | precision not stated | 5 nm automotive process; up to 4× C7 NPUs; >24 TOPS/W claimed; C7 NPU claimed up to 12× prior-gen AI compute at similar power | TDA54-Q1 sampling to select automotive customers by end-2026; datasheet "advance information" ([TDA54-Q1](https://www.ti.com/product/TDA54-Q1)) |
+| TDA5 family (TDA54-Q1 first) | 10 to 1,200 TOPS across the family; up to 400 TOPS per device | precision not stated | 5 nm automotive process; up to 4× C7 NPUs; >24 TOPS/W claimed; C7 NPU claimed up to 12× prior-gen AI compute at similar power | TDA54-Q1 sampling to select automotive customers by end-2026 ([EE Power](https://eepower.com/news/texas-instruments-intros-new-soc-family-at-ces-to-scale-automotive-ai/)) |
 
 ## Software stack
 TI's Edge AI Studio and the TIDL compiler/runtime ship within the Processor SDK; a TDA54 SDK is available for the new family ([TI via Nasdaq](https://www.nasdaq.com/press-release/ti-accelerates-shift-toward-autonomous-vehicles-expanded-automotive-portfolio-2026-01)).
