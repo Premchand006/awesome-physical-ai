@@ -71,6 +71,9 @@ Genie 4 (Oct 27, 2026) is a real-time interactive world model with simulated phy
 - The LeRobot dataset format in v0.6.0 added 12-bit depth video, built-in language annotations (`lerobot-annotate`) and about 2× faster loading ([HF blog](https://huggingface.co/blog/lerobot-release-v060)).
 - Newton physics. Newton is an open-source GPU physics engine built on NVIDIA Warp and run by the Linux Foundation, with MuJoCo Warp as its main rigid-body backend. It ships as an experimental backend in the Isaac Lab 3.0 beta, which can run Newton without Isaac Sim ([Isaac Lab docs](https://isaac-sim.github.io/IsaacLab/main/source/experimental-features/newton-physics-integration); Isaac Lab paper [arXiv 2511.04831](https://arxiv.org/abs/2511.04831)).
 
+## Papers
+The research behind these models, from RT-1 to the 2026 conference award winners, is listed in [papers by scenario](../papers/README.md).
+
 ## How it fits the three-computer workflow
 WFMs drive the simulate stage (synthetic data and validation). VLAs are the policies trained there and then deployed on edge silicon in the deploy stage. World-action models fold both into one network that can run on robot-class hardware (GR00T 2 Turbo on Jetson AGX Thor). See [concepts](../concepts/README.md) and [applications](../applications/README.md).
 

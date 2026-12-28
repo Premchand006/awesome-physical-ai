@@ -13,6 +13,7 @@ The full text of the pages below is in [llms-full.txt](https://premchand006.gith
 - [Architecture philosophies](https://premchand006.github.io/awesome-physical-ai/architecture-philosophies/): ten chip designs, from SIMT GPU to in-memory compute, and their trade-offs
 - [Hardware comparison](https://premchand006.github.io/awesome-physical-ai/hardware-comparison/): specs by precision and shipping status; vendor vs independent vs MLPerf results
 - [VLA and world models](https://premchand006.github.io/awesome-physical-ai/vla-and-world-models/): robot models with licenses: pi0.5, GR00T, Gemini Robotics, Helix, Cosmos 3, LeRobot
+- [Papers by scenario](https://premchand006.github.io/awesome-physical-ai/papers/): 215 research papers by use case with venue, award, citation count and code
 - [Applications](https://premchand006.github.io/awesome-physical-ai/applications/): deployment status by vertical with named, dated sources; humanoid pilots
 - [Future and market](https://premchand006.github.io/awesome-physical-ai/future-and-market/): IFR robot counts, market-size ranges, 2026 funding rounds and M&A
 - [Hardware and runtime picker](https://premchand006.github.io/awesome-physical-ai/docs/picker/): interactive short-list by budget, use case, power, and ecosystem

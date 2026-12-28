@@ -35,6 +35,7 @@ Choosing a board? The [hardware picker](https://premchand006.github.io/awesome-p
 - [Companies](#companies)
 - [Hardware comparison](#hardware-comparison)
 - [VLA and world models](#vla-and-world-models)
+- [Research papers](#research-papers)
 - [Applications](#applications)
 - [Future and market](#future-and-market)
 - [Renames and deprecations](#renames-and-deprecations)
@@ -227,6 +228,22 @@ The software "brain" of Physical AI, covered in full in [vla-and-world-models/](
 
 ---
 
+## Research papers
+
+[papers/](papers/README.md) lists 215 papers by scenario, 100 of them from 2026. Each entry shows the venue or award, citation count, a one-line summary and a link to the code if there is any.
+
+| If you work on | Go to |
+|---|---|
+| Robot arms and hands | [general-purpose manipulation](papers/README.md#general-purpose-manipulation), [dexterous hands and touch](papers/README.md#dexterous-hands-and-touch) |
+| Factories and warehouses | [factory, assembly and warehouse](papers/README.md#factory-assembly-and-warehouse) |
+| Humanoids and legged robots | [humanoids](papers/README.md#humanoids), [legged robots](papers/README.md#legged-robots-and-rough-terrain) |
+| Vehicles, drones and mobile robots | [driving](papers/README.md#autonomous-driving), [drones](papers/README.md#drones), [navigation](papers/README.md#indoor-and-outdoor-navigation) |
+| Surgery, care and farming | [surgery and care](papers/README.md#surgery-and-care), [agriculture](papers/README.md#agriculture) |
+| Fitting a model on a Jetson or other edge chip | [running models on the robot](papers/README.md#running-models-on-the-robot) |
+| Choosing or testing a policy | [evaluation](papers/README.md#evaluation-and-benchmarks), [safety](papers/README.md#safety-security-and-failure-modes) |
+
+---
+
 ## Applications
 
 The full table is in [applications/](applications/README.md).
@@ -285,6 +302,7 @@ awesome-physical-ai/
 ├── companies/                 # 22 profiles + Groq/Tenstorrent context + master tables
 ├── hardware-comparison/       # side-by-side specs with status, vendor vs independent benchmarks
 ├── vla-and-world-models/      # VLAs with licenses, Cosmos 3, world-action models, LeRobot
+├── papers/                    # 215 papers by scenario, with venue, citations and code
 ├── applications/              # use cases by vertical with deployment status
 ├── future-and-market/         # growth case; sourced market ranges; funding; milestones
 └── awesome-resources/         # curated links (SDKs, papers, robot learning, benchmarks)
@@ -298,6 +316,7 @@ The renames and deprecations page is kept in one place, in the companion repo: [
 - [Companies](companies/README.md): 22 profiles and the comparison tables.
 - [Hardware comparison](hardware-comparison/README.md): precision-labeled spec tables.
 - [VLA and world models](vla-and-world-models/README.md): the models that drive robots.
+- [Papers](papers/README.md): research papers by scenario.
 - [Applications](applications/README.md): deployments by vertical.
 - [Future and market](future-and-market/README.md): the growth case and the numbers.
 - [Awesome resources](awesome-resources/README.md): the curated link list.

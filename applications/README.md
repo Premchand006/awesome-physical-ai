@@ -35,6 +35,9 @@ Unitree's revenue split is the clearest evidence that unit volume and productive
 - Surgical robotics: Intuitive (12,094 da Vinci systems, Sep 2026), CMR Surgical and Medtronic platforms use edge AI for real-time guidance.
 - Logistics: Amazon (1M+ robots, DeepFleet) and others run large AMR fleets with on-device perception.
 
+## Research by application
+The papers page groups current research by use case: [humanoids](../papers/README.md#humanoids), [factory, assembly and warehouse](../papers/README.md#factory-assembly-and-warehouse), [driving](../papers/README.md#autonomous-driving), [drones](../papers/README.md#drones), [surgery and care](../papers/README.md#surgery-and-care) and [agriculture](../papers/README.md#agriculture). These are research results, not deployments.
+
 ## Why on-device, not cloud
 Each of these closes a real-time control loop and handles sensitive data (faces, patients, factory IP, road scenes). They need bounded latency, privacy, and the ability to keep working offline, which is the case for edge inference made in [concepts](../concepts/README.md).
 

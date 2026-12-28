@@ -1,0 +1,2447 @@
+# Curated papers, grouped by scenario. This file is the single source of truth
+# for papers/README.md.
+#
+# Edit THIS file, then run `python scripts/generate_papers.py`.
+# `python scripts/generate_papers.py --refresh` updates the citation counts.
+#
+# Field reference
+#   id        : arXiv ID without version
+#   name      : short name used in the paper or by its authors
+#   title     : full title, as on arXiv
+#   date      : first arXiv submission, YYYY-MM-DD
+#   group     : key of one entry in `groups`
+#   note      : one line on what it adds, taken from the paper (results are the authors' own)
+#   venue     : peer-reviewed venue and year, or null for a preprint
+#   award     : optional award or finalist status
+#   citations : Semantic Scholar count on `citations_date`
+#   code      : official repository, or null
+#   project   : project page, or null
+
+citations_date: '2026-12-28'
+groups:
+- key: general-manipulation
+  title: General-purpose manipulation
+  intro: 'One model, many tasks: tabletop and mobile arms that follow language instructions.'
+- key: world-models
+  title: World models and world-action models
+  intro: Predicting what happens next, for planning, synthetic data or direct control.
+- key: dexterous-tactile
+  title: Dexterous hands and touch
+  intro: Multi-finger hands, force feedback and contact-rich work.
+- key: factory-warehouse
+  title: Factory, assembly and warehouse
+  intro: Insertion, cable handling, multi-robot cells and fleets.
+- key: humanoids
+  title: Humanoids
+  intro: Whole-body tracking, teleoperation and moving while manipulating.
+- key: legged
+  title: Legged robots and rough terrain
+  intro: Quadrupeds and other walkers outdoors, plus the RL methods behind them.
+- key: navigation
+  title: Indoor and outdoor navigation
+  intro: Getting to a place from an image, a goal or an instruction.
+- key: driving
+  title: Autonomous driving
+  intro: End-to-end driving models that reason, and world models for simulation.
+- key: drones
+  title: Drones
+  intro: Racing, vision-language flight and control on very small computers.
+- key: medical
+  title: Surgery and care
+  intro: Autonomous surgical steps, imaging and assistive robots. Research results, not clinical approvals.
+- key: agriculture
+  title: Agriculture
+  intro: Few strong papers so far, so this list is short.
+- key: long-horizon
+  title: 'Long tasks: memory, reasoning and agents'
+  intro: Jobs with many steps, and language models that direct robot policies.
+- key: learning-on-robot
+  title: Learning from experience
+  intro: Reinforcement learning and rewards after imitation.
+- key: data-tools
+  title: Data collection and open tooling
+  intro: Datasets, collection rigs and training stacks to build on.
+- key: edge
+  title: Running models on the robot
+  intro: Latency, quantization and small models. Read this next to the [hardware comparison](../hardware-comparison/README.md).
+- key: safety
+  title: Safety, security and failure modes
+  intro: What breaks, and how to measure it.
+- key: evaluation
+  title: Evaluation and benchmarks
+  intro: How to tell whether a policy is actually better.
+- key: simulation
+  title: Simulation and sim-to-real
+  intro: Simulators, scene generation and co-training.
+- key: surveys
+  title: Surveys and tutorials
+  intro: Start here if the area is new to you.
+- key: foundations
+  title: Foundations (before 2025)
+  intro: Older papers that the ones above build on.
+papers:
+- id: '2504.16054'
+  name: pi0.5
+  title: 'π0.5: a Vision-Language-Action Model with Open-World Generalization'
+  date: '2025-04-22'
+  group: general-manipulation
+  note: Co-trains on robot, web and subtask data so one policy can work in homes it has not seen.
+  venue: CoRL 2025
+  award: CoRL 2025 award finalist
+  citations: 3873
+  code: https://github.com/Physical-Intelligence/openpi
+  project: https://www.pi.website/blog/pi05
+- id: '2604.15483'
+  name: pi0.7
+  title: 'π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities'
+  date: '2026-04-16'
+  group: general-manipulation
+  note: 'Steers one policy with rich prompts: language, subgoal images and task metadata.'
+  venue: null
+  award: null
+  citations: 286
+  code: null
+  project: https://www.pi.website/blog/pi07
+- id: '2511.14759'
+  name: pi*0.6 (RECAP)
+  title: 'π*0.6: a VLA That Learns From Experience'
+  date: '2025-11-18'
+  group: general-manipulation
+  note: Improves a VLA from its own rollouts and human corrections; tested on laundry, box assembly and espresso.
+  venue: null
+  award: null
+  citations: 536
+  code: null
+  project: https://www.pi.website/blog/pistar06
+- id: '2503.14734'
+  name: GR00T N1
+  title: 'GR00T N1: An Open Foundation Model for Generalist Humanoid Robots'
+  date: '2025-03-18'
+  group: general-manipulation
+  note: 'Open dual-system humanoid model: a VLM reasons and a diffusion transformer acts.'
+  venue: null
+  award: null
+  citations: 2355
+  code: https://github.com/NVIDIA/Isaac-GR00T
+  project: https://developer.nvidia.com/isaac/gr00t
+- id: '2502.19645'
+  name: OpenVLA-OFT
+  title: 'Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success'
+  date: '2025-02-27'
+  group: general-manipulation
+  note: Fine-tuning recipe with parallel decoding, action chunks and L1 regression that made OpenVLA faster and more accurate.
+  venue: RSS 2025
+  award: null
+  citations: 1621
+  code: https://github.com/moojink/openvla-oft
+  project: https://openvla-oft.github.io
+- id: '2501.09747'
+  name: FAST
+  title: 'FAST: Efficient Action Tokenization for Vision-Language-Action Models'
+  date: '2025-01-16'
+  group: general-manipulation
+  note: Compresses action sequences with a cosine transform so autoregressive VLAs can learn high-frequency skills.
+  venue: RSS 2025
+  award: RSS 2025 outstanding paper finalist
+  citations: 1078
+  code: https://github.com/Physical-Intelligence/openpi
+  project: https://www.pi.website/research/fast
+- id: '2510.10274'
+  name: X-VLA
+  title: 'X-VLA: Soft-Prompted Transformer as Scalable Cross-Embodiment Vision-Language-Action Model'
+  date: '2025-10-11'
+  group: general-manipulation
+  note: Handles different robots with learned soft prompts per data source, at 0.9B parameters.
+  venue: null
+  award: null
+  citations: 668
+  code: https://github.com/2toinf/X-VLA
+  project: https://thu-air-dream.github.io/X-VLA
+- id: '2508.07917'
+  name: MolmoAct
+  title: 'MolmoAct: Action Reasoning Models that can Reason in Space'
+  date: '2025-08-11'
+  group: general-manipulation
+  note: Plans in depth tokens and editable trajectory traces before it outputs actions.
+  venue: ICRA 2026
+  award: null
+  citations: 298
+  code: https://github.com/allenai/molmoact
+  project: https://allenai.org/blog/molmoact
+- id: '2605.02881'
+  name: MolmoAct2
+  title: 'MolmoAct2: Action Reasoning Models for Real-world Deployment'
+  date: '2026-05-04'
+  group: general-manipulation
+  note: Open weights and data for deployment, with 720 hours of bimanual teleoperation.
+  venue: null
+  award: null
+  citations: 169
+  code: https://github.com/allenai/molmoact2
+  project: https://allenai.org/blog/molmoact2
+- id: '2501.15830'
+  name: SpatialVLA
+  title: 'SpatialVLA: Exploring Spatial Representations for Visual-Language-Action Model'
+  date: '2025-01-27'
+  group: general-manipulation
+  note: Adds 3D position information and adaptive action grids; pre-trained on 1.1M real robot episodes.
+  venue: RSS 2025
+  award: null
+  citations: 824
+  code: https://github.com/SpatialVLA/SpatialVLA
+  project: https://spatialvla.github.io
+- id: '2503.20020'
+  name: Gemini Robotics
+  title: 'Gemini Robotics: Bringing AI into the Physical World'
+  date: '2025-03-25'
+  group: general-manipulation
+  note: Gemini-based VLA plus an embodied-reasoning model; learns new short tasks from as few as 100 demonstrations.
+  venue: null
+  award: null
+  citations: 630
+  code: null
+  project: null
+- id: '2510.03342'
+  name: Gemini Robotics 1.5
+  title: 'Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer'
+  date: '2025-10-02'
+  group: general-manipulation
+  note: Reasons in text between actions and transfers motion across robot types.
+  venue: null
+  award: null
+  citations: 151
+  code: null
+  project: null
+- id: '2601.18692'
+  name: LingBot-VLA
+  title: A Pragmatic VLA Foundation Model
+  date: '2026-01-26'
+  group: general-manipulation
+  note: Trained on about 20,000 hours from 9 dual-arm robots and tested on 100 tasks per platform.
+  venue: null
+  award: null
+  citations: 197
+  code: https://github.com/robbyant/lingbot-vla
+  project: https://technology.robbyant.com/lingbot-vla
+- id: '2607.15330'
+  name: Xiaomi-Robotics-1
+  title: 'Xiaomi-Robotics-1: Scaling Vision-Language-Action Models with over 100K Hours of Real-World Trajectories'
+  date: '2026-07-16'
+  group: general-manipulation
+  note: Pre-trained on over 100,000 hours of handheld-gripper data; reports steady gains with data and model size.
+  venue: null
+  award: null
+  citations: 135
+  code: https://github.com/XiaomiRobotics/Xiaomi-Robotics-1
+  project: null
+- id: '2606.17846'
+  name: Qwen-RobotManip
+  title: 'Qwen-RobotManip Technical Report: Alignment Unlocks Scale for Robotic Manipulation Foundation Models'
+  date: '2026-06-16'
+  group: general-manipulation
+  note: Aligns mixed open datasets and human video so they train one policy without conflicting.
+  venue: null
+  award: null
+  citations: 119
+  code: https://github.com/QwenLM/Qwen-RobotManip
+  project: https://qwen.ai/blog?id=qwen-robotmanip
+- id: '2605.30280'
+  name: Qwen-VLA
+  title: 'Qwen-VLA: Unifying Vision-Language-Action Modeling across Tasks, Environments, and Robot Embodiments'
+  date: '2026-05-28'
+  group: general-manipulation
+  note: Covers manipulation, navigation and trajectory prediction in one model with a prompt per robot.
+  venue: null
+  award: null
+  citations: 96
+  code: null
+  project: https://qwen.ai/blog?id=qwenvla
+- id: '2604.05014'
+  name: StarVLA
+  title: 'StarVLA: A Lego-like Codebase for Vision-Language-Action Model Developing'
+  date: '2026-04-06'
+  group: general-manipulation
+  note: Open codebase with swappable backbones, action heads and benchmarks.
+  venue: null
+  award: null
+  citations: 312
+  code: https://github.com/starVLA/starVLA
+  project: null
+- id: '2505.23705'
+  name: Knowledge Insulation
+  title: 'Knowledge Insulating Vision-Language-Action Models: Train Fast, Run Fast, Generalize Better'
+  date: '2025-05-29'
+  group: general-manipulation
+  note: Shows that naive action experts slow training and hurt knowledge transfer, and how to shield the VLM.
+  venue: NeurIPS 2025
+  award: null
+  citations: 242
+  code: null
+  project: https://www.pi.website/research/knowledge_insulation
+- id: '2602.10098'
+  name: VLA-JEPA
+  title: 'VLA-JEPA: Enhancing Vision-Language-Action Model with Latent World Model'
+  date: '2026-02-10'
+  group: general-manipulation
+  note: Pre-trains on predicted future latents instead of pixels, without leaking future frames to the policy.
+  venue: ECCV 2026
+  award: null
+  citations: 233
+  code: https://github.com/ginwind/VLA-JEPA
+  project: https://ginwind.github.io/VLA-JEPA
+- id: '2507.05331'
+  name: Large Behavior Models study
+  title: A Careful Examination of Large Behavior Models for Multitask Dexterous Manipulation
+  date: '2025-07-07'
+  group: general-manipulation
+  note: Blind, randomized trials with statistical confidence on what multitask pre-training buys.
+  venue: Science Robotics 2026
+  award: null
+  citations: 219
+  code: null
+  project: https://toyotaresearchinstitute.github.io/lbm1
+- id: '2503.08950'
+  name: FP3
+  title: 'FP3: A 3D Foundation Policy for Robotic Manipulation'
+  date: '2025-03-11'
+  group: general-manipulation
+  note: 3D point-cloud policy that learns a new task from 80 demonstrations.
+  venue: ICRA 2026
+  award: ICRA 2026 award finalist (robot learning)
+  citations: 51
+  code: null
+  project: https://3d-foundation-policy.github.io
+- id: '2602.04215'
+  name: OAT
+  title: 'OAT: Ordered Action Tokenization'
+  date: '2026-02-04'
+  group: general-manipulation
+  note: Learned action tokens in a fixed order, so a policy can stop decoding early.
+  venue: RSS 2026
+  award: RSS 2026 outstanding paper finalist
+  citations: 37
+  code: https://github.com/Chaoqi-LIU/oat
+  project: https://ordered-action-tokenization.github.io
+- id: '2510.02268'
+  name: Know Your Camera
+  title: Do You Know Where Your Camera Is? View-Invariant Policy Learning with Camera Conditioning
+  date: '2025-10-02'
+  group: general-manipulation
+  note: Feeding camera pose to the policy restores performance when the viewpoint moves.
+  venue: ICRA 2026
+  award: ICRA 2026 award finalist (robot learning)
+  citations: 46
+  code: null
+  project: https://ripl.github.io/know_your_camera
+- id: '2606.02800'
+  name: Cosmos 3
+  title: 'Cosmos 3: Omnimodal World Models for Physical AI'
+  date: '2026-06-01'
+  group: world-models
+  note: One open model for vision reasoning, video generation, simulation and action.
+  venue: null
+  award: null
+  citations: 427
+  code: https://github.com/NVIDIA/cosmos
+  project: https://research.nvidia.com/labs/cosmos-lab/cosmos3
+- id: '2501.03575'
+  name: Cosmos
+  title: Cosmos World Foundation Model Platform for Physical AI
+  date: '2025-01-07'
+  group: world-models
+  note: 'The original platform: video curation, tokenizers and pre-trained world models.'
+  venue: null
+  award: null
+  citations: 1259
+  code: https://github.com/nvidia-cosmos/cosmos-predict1
+  project: https://research.nvidia.com/labs/dir/cosmos1
+- id: '2511.00062'
+  name: Cosmos-Predict2.5
+  title: World Simulation with Video Foundation Models for Physical AI
+  date: '2025-10-28'
+  group: world-models
+  note: 2B and 14B video world models, plus a smaller Transfer2.5 for sim-to-real translation.
+  venue: null
+  award: null
+  citations: 351
+  code: https://github.com/nvidia-cosmos/cosmos-predict2.5
+  project: null
+- id: '2506.09985'
+  name: V-JEPA 2
+  title: 'V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning'
+  date: '2025-06-11'
+  group: world-models
+  note: Learns from over 1M hours of video, then plans robot actions in latent space.
+  venue: null
+  award: null
+  citations: 1568
+  code: https://github.com/facebookresearch/vjepa2
+  project: https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks
+- id: '2603.14482'
+  name: V-JEPA 2.1
+  title: 'V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning'
+  date: '2026-03-15'
+  group: world-models
+  note: Adds dense, spatially structured features to V-JEPA 2.
+  venue: ECCV 2026
+  award: null
+  citations: 307
+  code: null
+  project: null
+- id: '2602.15922'
+  name: DreamZero
+  title: World Action Models are Zero-shot Policies
+  date: '2026-02-17'
+  group: world-models
+  note: 14B video-action model running closed-loop at 7 Hz; reports over 2x better generalization than VLAs.
+  venue: null
+  award: null
+  citations: 984
+  code: https://github.com/dreamzero0/dreamzero
+  project: https://dreamzero0.github.io
+- id: '2603.16666'
+  name: Fast-WAM
+  title: 'Fast-WAM: Do World Action Models Need Test-time Future Imagination?'
+  date: '2026-03-17'
+  group: world-models
+  note: Finds the benefit comes mostly from video training, so it skips imagining the future and runs at 190 ms.
+  venue: null
+  award: null
+  citations: 833
+  code: null
+  project: https://yuantianyuan01.github.io/FastWAM
+- id: '2601.16163'
+  name: Cosmos Policy
+  title: 'Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning'
+  date: '2026-01-22'
+  group: world-models
+  note: Turns a video model into a policy with one post-training stage and no architecture change.
+  venue: ICLR 2026
+  award: null
+  citations: 725
+  code: null
+  project: https://research.nvidia.com/labs/dir/cosmos-policy
+- id: '2601.21998'
+  name: LingBot-VA
+  title: Causal World Modeling for Robot Control
+  date: '2026-01-29'
+  group: world-models
+  note: Autoregressive video-action model with real feedback in the loop and asynchronous execution.
+  venue: RSS 2026
+  award: null
+  citations: 684
+  code: https://github.com/robbyant/lingbot-va
+  project: https://technology.robbyant.com/lingbot-va
+- id: '2512.13030'
+  name: Motus
+  title: 'Motus: A Unified Latent Action World Model'
+  date: '2025-12-15'
+  group: world-models
+  note: One model that switches between world model, VLA, inverse dynamics and video generation.
+  venue: CVPR 2026
+  award: null
+  citations: 556
+  code: null
+  project: null
+- id: '2504.02792'
+  name: Unified World Models
+  title: 'Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets'
+  date: '2025-04-03'
+  group: world-models
+  note: Separate diffusion timesteps for video and action, so it can train on video without action labels.
+  venue: RSS 2025
+  award: null
+  citations: 506
+  code: https://github.com/WEIRDLabUW/unified-world-model
+  project: https://weirdlabuw.github.io/uwm
+- id: '2503.00200'
+  name: UVA
+  title: Unified Video Action Model
+  date: '2025-02-28'
+  group: world-models
+  note: Learns video and action jointly but decodes them separately, which keeps inference fast.
+  venue: RSS 2025
+  award: null
+  citations: 396
+  code: https://github.com/ShuangLI59/unified_video_action
+  project: https://unified-video-action-model.github.io
+- id: '2512.15692'
+  name: mimic-video
+  title: 'mimic-video: Video-Action Models for Generalizable Robot Control Beyond VLAs'
+  date: '2025-12-17'
+  group: world-models
+  note: Pairs a pre-trained video model with a flow-matching action decoder.
+  venue: RSS 2026
+  award: null
+  citations: 242
+  code: https://github.com/mimic-video/mimic-video
+  project: https://mimic-video.github.io
+- id: '2505.12705'
+  name: DreamGen
+  title: 'DreamGen: Unlocking Generalization in Robot Learning through Video World Models'
+  date: '2025-05-19'
+  group: world-models
+  note: Synthetic video taught a humanoid 22 new behaviors from teleoperation of a single task.
+  venue: CoRL 2025
+  award: null
+  citations: 313
+  code: https://github.com/nvidia/gr00t-dreams
+  project: https://research.nvidia.com/labs/gear/dreamgen
+- id: '2602.06949'
+  name: DreamDojo
+  title: 'DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos'
+  date: '2026-02-06'
+  group: world-models
+  note: World model trained on 44,000 hours of first-person human video; distilled to 10.8 FPS.
+  venue: null
+  award: null
+  citations: 259
+  code: null
+  project: https://dreamdojo-world.github.io
+- id: '2510.10125'
+  name: Ctrl-World
+  title: 'Ctrl-World: A Controllable Generative World Model for Robot Manipulation'
+  date: '2025-10-11'
+  group: world-models
+  note: Multi-view world model for testing and improving policies in imagination.
+  venue: ICLR 2026
+  award: null
+  citations: 328
+  code: null
+  project: null
+- id: '2601.03782'
+  name: PointWorld
+  title: 'PointWorld: Scaling 3D World Models for In-The-Wild Robotic Manipulation'
+  date: '2026-01-07'
+  group: world-models
+  note: Represents actions as 3D point flows, so different robots share one world model.
+  venue: CVPR 2026
+  award: null
+  citations: 176
+  code: https://github.com/huangwl18/PointWorld
+  project: https://point-world.github.io
+- id: '2609.07398'
+  name: OpenWAM
+  title: 'OpenWAM: An Open, Modular Exploration Towards Systematic World-Action Model Pretraining'
+  date: '2026-09-07'
+  group: world-models
+  note: Open modular codebase and controlled study of how to pre-train world-action models.
+  venue: null
+  award: null
+  citations: 175
+  code: https://github.com/OpenWAM-Official/OpenWAM
+  project: https://openwam-official.github.io
+- id: '2512.24497'
+  name: JEPA-WM study
+  title: What Drives Success in Physical Planning with Joint-Embedding Predictive World Models?
+  date: '2025-12-30'
+  group: world-models
+  note: Compares architectures, objectives and planners for latent-space planning.
+  venue: TMLR
+  award: null
+  citations: 123
+  code: https://github.com/facebookresearch/jepa-wms
+  project: null
+- id: '2603.22078'
+  name: WAM vs VLA robustness
+  title: Do World Action Models Generalize Better than VLAs? A Robustness Study
+  date: '2026-03-23'
+  group: world-models
+  note: Tests both families under visual and language changes; world-action models hold up well, but some VLAs match them.
+  venue: null
+  award: null
+  citations: 74
+  code: null
+  project: https://robot-robustness.github.io/RoboTwin2.0-Plus
+- id: '2503.02881'
+  name: Reactive Diffusion Policy
+  title: 'Reactive Diffusion Policy: Slow-Fast Visual-Tactile Policy Learning for Contact-Rich Manipulation'
+  date: '2025-03-04'
+  group: dexterous-tactile
+  note: A slow visual policy with a fast tactile loop that corrects actions inside each chunk.
+  venue: RSS 2025
+  award: RSS 2025 outstanding student paper finalist
+  citations: 352
+  code: https://github.com/xiaoxiaoxh/reactive_diffusion_policy
+  project: https://reactive-diffusion-policy.github.io
+- id: '2505.22159'
+  name: ForceVLA
+  title: 'ForceVLA: Enhancing VLA Models with a Force-aware MoE for Contact-rich Manipulation'
+  date: '2025-05-28'
+  group: dexterous-tactile
+  note: Treats 6-axis force as a first-class input; 23.2% higher average success than pi0-based baselines.
+  venue: NeurIPS 2025
+  award: null
+  citations: 223
+  code: null
+  project: https://sites.google.com/view/forcevla2025
+- id: '2603.15169'
+  name: ForceVLA2
+  title: 'ForceVLA2: Unleashing Hybrid Force-Position Control with Force Awareness for Contact-Rich Manipulation'
+  date: '2026-03-16'
+  group: dexterous-tactile
+  note: Adds closed-loop hybrid force and position control.
+  venue: CVPR 2026
+  award: null
+  citations: 61
+  code: null
+  project: https://sites.google.com/view/force-vla2/home
+- id: '2505.11709'
+  name: EgoDex
+  title: 'EgoDex: Learning Dexterous Manipulation from Large-Scale Egocentric Video'
+  date: '2025-05-16'
+  group: dexterous-tactile
+  note: 829 hours of first-person video with 3D hand and finger tracking across 194 tabletop tasks.
+  venue: ICLR 2026
+  award: null
+  citations: 472
+  code: https://github.com/apple/ml-egodex
+  project: null
+- id: '2602.16710'
+  name: EgoScale
+  title: 'EgoScale: Scaling Dexterous Manipulation with Diverse Egocentric Human Data'
+  date: '2026-02-18'
+  group: dexterous-tactile
+  note: Trains on 20,854 hours of human video and finds a log-linear scaling law.
+  venue: null
+  award: null
+  citations: 236
+  code: null
+  project: null
+- id: '2505.21864'
+  name: DexUMI
+  title: 'DexUMI: Using Human Hand as the Universal Manipulation Interface for Dexterous Manipulation'
+  date: '2025-05-28'
+  group: dexterous-tactile
+  note: A wearable exoskeleton and video inpainting turn human hand motion into robot-hand data.
+  venue: CoRL 2025
+  award: CoRL 2025 award finalist
+  citations: 224
+  code: https://github.com/real-stanford/DexUMI
+  project: https://dex-umi.github.io
+- id: '2502.20900'
+  name: DexGraspVLA
+  title: 'DexGraspVLA: A Vision-Language-Action Framework Towards General Dexterous Grasping'
+  date: '2025-02-28'
+  group: dexterous-tactile
+  note: VLM planner plus diffusion controller; over 90% grasp success in cluttered unseen scenes.
+  venue: AAAI 2026
+  award: null
+  citations: 164
+  code: https://github.com/Psi-Robot/DexGraspVLA
+  project: https://dexgraspvla.github.io
+- id: '2603.15789'
+  name: OmniReset
+  title: Emergent Dexterity via Diverse Resets and Large-Scale Reinforcement Learning
+  date: '2026-03-16'
+  group: dexterous-tactile
+  note: Diverse simulator resets let plain RL solve dexterous tasks without demonstrations or curricula.
+  venue: ICLR 2026
+  award: null
+  citations: 42
+  code: null
+  project: https://weirdlabuw.github.io/omnireset
+- id: '2602.16863'
+  name: SimToolReal
+  title: 'SimToolReal: An Object-Centric Policy for Zero-Shot Dexterous Tool Manipulation'
+  date: '2026-02-18'
+  group: dexterous-tactile
+  note: One simulation-trained policy handles many tools without per-task training.
+  venue: RSS 2026
+  award: null
+  citations: 59
+  code: https://github.com/tylerlum/simtoolreal
+  project: https://simtoolreal.github.io
+- id: '2605.18722'
+  name: Dexora
+  title: 'Dexora: Open-source VLA for High-DoF Bimanual Dexterity'
+  date: '2026-05-18'
+  group: dexterous-tactile
+  note: Open VLA for two arms with two dexterous hands, with simulated and real training data.
+  venue: ICRA 2026
+  award: ICRA 2026 award finalist (manipulation and locomotion)
+  citations: 27
+  code: null
+  project: null
+- id: '2603.09882'
+  name: DAPL
+  title: Emerging Extrinsic Dexterity in Cluttered Scenes via Dynamics-aware Policy Learning
+  date: '2026-03-10'
+  group: dexterous-tactile
+  note: Learns contact dynamics so pushing and tilting in clutter emerge without hand-written rules.
+  venue: RSS 2026
+  award: RSS 2026 outstanding paper finalist
+  citations: 5
+  code: null
+  project: https://pku-epic.github.io/DAPL
+- id: '2606.17055'
+  name: T-Rex
+  title: 'T-Rex: Tactile-Reactive Dexterous Manipulation'
+  date: '2026-06-15'
+  group: dexterous-tactile
+  note: 100-hour tactile dataset and a variable-rate architecture that keeps up with touch signals.
+  venue: null
+  award: null
+  citations: 66
+  code: null
+  project: https://tactile-rex.github.io
+- id: '2606.13102'
+  name: FTP-1
+  title: 'FTP-1: A Generalist Foundation Tactile Policy Across Tactile Sensors for Contact-Rich Manipulation'
+  date: '2026-06-11'
+  group: dexterous-tactile
+  note: One tactile policy pre-trained on about 3,000 hours from 21 different sensors.
+  venue: null
+  award: null
+  citations: 59
+  code: null
+  project: https://ftp1-policy.github.io
+- id: '2602.09617'
+  name: AnyTouch 2
+  title: 'AnyTouch 2: General Optical Tactile Representation Learning For Dynamic Tactile Perception'
+  date: '2026-02-10'
+  group: dexterous-tactile
+  note: Shared representation for optical tactile sensors, aimed at dynamic contact.
+  venue: ICLR 2026
+  award: null
+  citations: 55
+  code: null
+  project: null
+- id: '2604.20295'
+  name: ETac
+  title: 'ETac: A Lightweight and Efficient Tactile Simulation Framework for Learning Dexterous Manipulation'
+  date: '2026-04-22'
+  group: dexterous-tactile
+  note: Tactile simulator close to FEM quality and fast enough for RL on one RTX 4090.
+  venue: ICRA 2026
+  award: ICRA 2026 award finalist (automation)
+  citations: 5
+  code: null
+  project: null
+- id: '2607.11734'
+  name: NeuralActuator
+  title: 'NeuralActuator: Neural Actuation Modeling for Robot Dynamics and External Force Perception'
+  date: '2026-07-13'
+  group: dexterous-tactile
+  note: Estimates external force on low-cost servo arms without force sensors.
+  venue: RSS 2026
+  award: RSS 2026 outstanding systems paper
+  citations: 13
+  code: https://github.com/Frank-ZY-Dou/Dynamics-Modeling
+  project: https://frank-zy-dou.github.io/projects/NeuralActuator/index.html
+- id: '2410.01702'
+  name: D(R,O) Grasp
+  title: 'D(R,O) Grasp: A Unified Representation of Robot and Object Interaction for Cross-Embodiment Dexterous Grasping'
+  date: '2024-10-02'
+  group: dexterous-tactile
+  note: Predicts grasps for different robot hands from one shared representation, in under a second.
+  venue: ICRA 2025
+  award: null
+  citations: 120
+  code: https://github.com/zhenyuwei2003/DRO-Grasp
+  project: https://nus-lins-lab.github.io/drograspweb
+- id: '2410.21845'
+  name: HIL-SERL
+  title: Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning
+  date: '2024-10-29'
+  group: factory-warehouse
+  note: Learns precise assembly on the real robot in 1 to 2.5 hours, with human corrections.
+  venue: Science Robotics 2025
+  award: null
+  citations: 369
+  code: https://github.com/rail-berkeley/hil-serl
+  project: https://hil-serl.github.io
+- id: '2506.05168'
+  name: Fabrica
+  title: 'Fabrica: Dual-Arm Assembly of General Multi-Part Objects via Integrated Planning and Learning'
+  date: '2025-06-05'
+  group: factory-warehouse
+  note: Plans and executes dual-arm assembly of multi-part objects; 80% of steps succeed on hardware.
+  venue: CoRL 2025
+  award: CoRL 2025 best paper
+  citations: 34
+  code: null
+  project: null
+- id: '2606.26428'
+  name: Play2Perfect
+  title: 'Play2Perfect: What Matters in Dexterous Play Pretraining for Precise Assembly?'
+  date: '2026-06-24'
+  group: factory-warehouse
+  note: Pre-trains a dexterous hand on open-ended play, then fine-tunes it for precise assembly.
+  venue: CoRL 2026
+  award: CoRL 2026 best paper finalist
+  citations: 13
+  code: https://github.com/kushal2000/play2perfect
+  project: https://play2perfect.github.io
+- id: '2510.14930'
+  name: VT-Refine
+  title: 'VT-Refine: Learning Bimanual Assembly with Visuo-Tactile Feedback via Simulation Fine-Tuning'
+  date: '2025-10-16'
+  group: factory-warehouse
+  note: Starts from a few real demonstrations, then refines bimanual assembly with simulated touch.
+  venue: CoRL 2025
+  award: null
+  citations: 45
+  code: null
+  project: https://binghao-huang.github.io/vt_refine
+- id: '2609.10137'
+  name: Assembling Two Parts in One Hand
+  title: Assembling Two Parts in One Hand
+  date: '2026-09-09'
+  group: factory-warehouse
+  note: One hand assembles a bottle, syringe or marker with no fixture; trained only in simulation.
+  venue: CoRL 2026
+  award: null
+  citations: 5
+  code: null
+  project: https://ltbgbird.github.io/in-hand-assembly-page
+- id: '2606.18097'
+  name: WireCraft
+  title: 'WireCraft: A Simulation Benchmark for Industrial DLO Manipulation'
+  date: '2026-06-16'
+  group: factory-warehouse
+  note: Benchmark for connector insertion, clip routing and channel seating, with real UR5 data.
+  venue: CoRL 2026
+  award: null
+  citations: 5
+  code: null
+  project: null
+- id: '2607.10172'
+  name: LoRA for industrial VLAs
+  title: On the Efficiency of LoRA Fine-Tuning for Vision-Language-Action Models in Industrial Robotic Manipulation
+  date: '2026-07-11'
+  group: factory-warehouse
+  note: On four UR5e assembly tasks, rank-32 LoRA did as well as full fine-tuning of pi0.
+  venue: ICANN 2026
+  award: null
+  citations: 6
+  code: null
+  project: null
+- id: '2603.02669'
+  name: IMR-LLM
+  title: 'IMR-LLM: Industrial Multi-Robot Task Planning and Program Generation using Large Language Models'
+  date: '2026-03-03'
+  group: factory-warehouse
+  note: LLMs build the task graph and a deterministic solver schedules the robots.
+  venue: ICRA 2026
+  award: ICRA 2026 award finalist (automation)
+  citations: 5
+  code: null
+  project: null
+- id: '2510.19974'
+  name: Push Anything
+  title: 'Push Anything: Single- and Multi-Object Pushing From First Sight with Contact-Implicit MPC'
+  date: '2025-10-22'
+  group: factory-warehouse
+  note: Contact-implicit MPC pushes one or several scanned objects precisely, without a learned policy.
+  venue: ICRA 2026
+  award: ICRA 2026 award finalist (manipulation and locomotion)
+  citations: 12
+  code: null
+  project: https://dairlab.github.io/push-anything
+- id: '2610.25785'
+  name: DISCO
+  title: Long-Horizon Multi-Object Rearrangement via Distilled Tree Search over Continuous Actions
+  date: '2026-10-19'
+  group: factory-warehouse
+  note: Distills tree search in simulation into a policy for long rearrangement tasks.
+  venue: CoRL 2026
+  award: CoRL 2026 best paper finalist
+  citations: 0
+  code: null
+  project: https://distilled-search.github.io
+- id: '2508.08574'
+  name: DeepFleet
+  title: 'DeepFleet: Multi-Agent Foundation Models for Mobile Robots'
+  date: '2025-08-12'
+  group: factory-warehouse
+  note: Amazon's foundation models that forecast the motion of warehouse robot fleets.
+  venue: null
+  award: null
+  citations: 15
+  code: null
+  project: null
+- id: '2610.28480'
+  name: SuperMimic
+  title: 'SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model'
+  date: '2026-10-20'
+  group: humanoids
+  note: One differentiable world model trains a whole-body tracker in 3 hours on one GPU.
+  venue: CoRL 2026
+  award: CoRL 2026 best paper
+  citations: 136
+  code: null
+  project: https://supermimic.github.io
+- id: '2511.07820'
+  name: SONIC
+  title: 'SONIC: Supersizing Motion Tracking for Natural Humanoid Whole-Body Control'
+  date: '2025-11-11'
+  group: humanoids
+  note: Scales motion tracking to 42M parameters, 700 hours of motion capture and 21,000 GPU hours.
+  venue: Science Robotics 2026
+  award: null
+  citations: 479
+  code: null
+  project: https://nvlabs.github.io/SONIC
+- id: '2509.26633'
+  name: OmniRetarget
+  title: 'OmniRetarget: Interaction-Preserving Data Generation for Humanoid Whole-Body Loco-Manipulation and Scene Interaction'
+  date: '2025-09-30'
+  group: humanoids
+  note: Retargets human motion while keeping contacts with objects and terrain intact.
+  venue: ICRA 2026
+  award: ICRA 2026 best conference paper
+  citations: 283
+  code: null
+  project: https://omniretarget.github.io
+- id: '2502.01143'
+  name: ASAP
+  title: 'ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills'
+  date: '2025-02-03'
+  group: humanoids
+  note: Learns a correction for the gap between simulator and robot, then fine-tunes agile skills.
+  venue: RSS 2025
+  award: null
+  citations: 410
+  code: https://github.com/lecar-lab/asap
+  project: https://agile.human2humanoid.com
+- id: '2505.03729'
+  name: VideoMimic
+  title: Visual Imitation Enables Contextual Humanoid Control
+  date: '2025-05-06'
+  group: humanoids
+  note: Turns everyday videos into humanoid skills such as climbing stairs and sitting.
+  venue: CoRL 2025
+  award: CoRL 2025 best student paper
+  citations: 193
+  code: null
+  project: https://www.videomimic.net
+- id: '2505.02833'
+  name: TWIST
+  title: 'TWIST: Teleoperated Whole-Body Imitation System'
+  date: '2025-05-05'
+  group: humanoids
+  note: Teleoperates the full body by imitating human motion with one controller.
+  venue: CoRL 2025
+  award: null
+  citations: 313
+  code: null
+  project: https://humanoid-teleop.github.io
+- id: '2511.02832'
+  name: TWIST2
+  title: 'TWIST2: Scalable, Portable, and Holistic Humanoid Data Collection System'
+  date: '2025-11-04'
+  group: humanoids
+  note: 'Portable version without motion capture: 100 demonstrations in 15 minutes using a VR headset.'
+  venue: ICRA 2026
+  award: null
+  citations: 173
+  code: https://github.com/amazon-far/TWIST2
+  project: https://yanjieze.com/TWIST2
+- id: '2603.12263'
+  name: Psi0
+  title: 'Ψ0: An Open Foundation Model Towards Universal Humanoid Loco-Manipulation'
+  date: '2026-03-12'
+  group: humanoids
+  note: 'Open loco-manipulation model: pre-train on human video, then post-train on humanoid data.'
+  venue: RSS 2026
+  award: null
+  citations: 112
+  code: null
+  project: null
+- id: '2602.15827'
+  name: Perceptive Humanoid Parkour
+  title: 'Perceptive Humanoid Parkour: Chaining Dynamic Human Skills via Motion Matching'
+  date: '2026-02-17'
+  group: humanoids
+  note: Chains human skills into long obstacle courses using onboard depth.
+  venue: RSS 2026
+  award: null
+  citations: 92
+  code: null
+  project: https://php-parkour.github.io
+- id: '2506.14770'
+  name: GMT
+  title: 'GMT: General Motion Tracking for Humanoid Whole-Body Control'
+  date: '2025-06-17'
+  group: humanoids
+  note: One policy tracks many kinds of motion using a mixture of experts.
+  venue: IROS 2026
+  award: null
+  citations: 236
+  code: https://github.com/zixuan417/humanoid-general-motion-tracking
+  project: https://gmt-humanoid.github.io
+- id: '2511.04131'
+  name: BFM-Zero
+  title: 'BFM-Zero: A Promptable Behavioral Foundation Model for Humanoid Control Using Unsupervised Reinforcement Learning'
+  date: '2025-11-06'
+  group: humanoids
+  note: One policy prompted by motions, goals or rewards without retraining; runs on a Unitree G1.
+  venue: null
+  award: null
+  citations: 108
+  code: null
+  project: null
+- id: '2508.21043'
+  name: HITTER
+  title: 'HITTER: A HumanoId Table TEnnis Robot via Hierarchical Planning and Learning'
+  date: '2025-08-28'
+  group: humanoids
+  note: Table tennis robot that kept rallies going for up to 106 consecutive shots.
+  venue: ICRA 2026
+  award: ICRA 2026 award finalist (planning and control)
+  citations: 82
+  code: null
+  project: null
+- id: '2512.11047'
+  name: WholeBodyVLA
+  title: 'WholeBodyVLA: Towards Unified Latent VLA for Whole-Body Loco-Manipulation Control'
+  date: '2025-12-11'
+  group: humanoids
+  note: Learns loco-manipulation from low-cost human video without action labels.
+  venue: ICLR 2026
+  award: null
+  citations: 112
+  code: null
+  project: null
+- id: '2602.10106'
+  name: EgoHumanoid
+  title: 'EgoHumanoid: Unlocking In-the-Wild Loco-Manipulation with Robot-Free Egocentric Demonstration'
+  date: '2026-02-10'
+  group: humanoids
+  note: Trains in-the-wild loco-manipulation from robot-free human recordings plus a little robot data.
+  venue: RSS 2026
+  award: null
+  citations: 70
+  code: null
+  project: https://opendrivelab.com/EgoHumanoid
+- id: '2602.00401'
+  name: ZEST
+  title: 'ZEST: Zero-shot Embodied Skill Transfer for Athletic Robot Control'
+  date: '2026-01-30'
+  group: humanoids
+  note: Transfers motion capture, video and animation to athletic robot skills zero-shot.
+  venue: Science Robotics 2026
+  award: null
+  citations: 41
+  code: null
+  project: null
+- id: '2606.05160'
+  name: GRAIL
+  title: 'GRAIL: Generating Humanoid Loco-Manipulation from World Models'
+  date: '2026-06-03'
+  group: humanoids
+  note: Generates loco-manipulation data from 3D assets and video models, with no teleoperation.
+  venue: CoRL 2026
+  award: CoRL 2026 best paper finalist
+  citations: 26
+  code: https://github.com/NVlabs/GRAIL
+  project: https://research.nvidia.com/labs/dair/grail
+- id: '2505.20829'
+  name: Unified force and position policy
+  title: Learning a Unified Policy for Position and Force Control in Legged Loco-Manipulation
+  date: '2025-05-27'
+  group: legged
+  note: Controls force and position on legged robots without a force sensor.
+  venue: CoRL 2025
+  award: CoRL 2025 best paper
+  citations: 46
+  code: null
+  project: https://unified-force.github.io
+- id: '2509.23745'
+  name: LocoFormer
+  title: 'LocoFormer: Generalist Locomotion via Long-context Adaptation'
+  date: '2025-09-28'
+  group: legged
+  note: One long-context policy adapts to unseen robots, added weight and motor failure.
+  venue: CoRL 2025
+  award: CoRL 2025 award finalist
+  citations: 57
+  code: null
+  project: https://generalist-locomotion.github.io
+- id: '2506.09588'
+  name: Attention map encoding
+  title: Attention-Based Map Encoding for Learning Generalized Legged Locomotion
+  date: '2025-06-11'
+  group: legged
+  note: Learns to pick footholds on sparse terrain by attending to the height map.
+  venue: Science Robotics 2025
+  award: null
+  citations: 127
+  code: null
+  project: null
+- id: '2601.08485'
+  name: AME-2
+  title: Agile and Generalized Legged Locomotion via Attention-Based Neural Map Encoding
+  date: '2026-01-13'
+  group: legged
+  note: Follow-up that adds agile motion and a learned map that tracks its own uncertainty.
+  venue: T-RO 2026
+  award: null
+  citations: 38
+  code: null
+  project: https://sites.google.com/leggedrobotics.com/ame-2
+- id: '2607.13579'
+  name: Agile multi-skill quadruped
+  title: Agile perceptive multi-skill locomotion for quadrupedal robots in the wild
+  date: '2026-07-15'
+  group: legged
+  note: Switches skills on its own at high speed, using only onboard sensing and compute.
+  venue: Science Robotics 2026
+  award: null
+  citations: 14
+  code: null
+  project: https://skillquadsr.github.io
+- id: '2604.04539'
+  name: FlashSAC
+  title: 'FlashSAC: Fast and Stable Off-Policy Reinforcement Learning for High-Dimensional Robot Control'
+  date: '2026-04-06'
+  group: legged
+  note: Fast, stable off-policy RL tested on over 60 tasks in 10 simulators.
+  venue: RSS 2026
+  award: RSS 2026 outstanding paper
+  citations: 34
+  code: null
+  project: https://holiday-robot.github.io/FlashSAC
+- id: '2603.15759'
+  name: SimDist
+  title: 'Simulation Distillation: Pretraining World Models in Simulation for Rapid Real-World Adaptation'
+  date: '2026-03-16'
+  group: legged
+  note: Pre-trains a world model in simulation, then updates only its dynamics on the real robot.
+  venue: RSS 2026
+  award: null
+  citations: 26
+  code: null
+  project: https://sim-dist.github.io
+- id: '2504.19322'
+  name: Perceptive forward dynamics
+  title: Learned Perceptive Forward Dynamics Model for Safe and Platform-aware Robotic Navigation
+  date: '2025-04-27'
+  group: legged
+  note: Predicts where the robot will end up and the risk of failure, then plans around it.
+  venue: RSS 2025
+  award: RSS 2025 outstanding systems paper finalist
+  citations: 45
+  code: https://github.com/leggedrobotics/fdm
+  project: null
+- id: '2509.12129'
+  name: NavFoM
+  title: Embodied Navigation Foundation Model
+  date: '2025-09-15'
+  group: navigation
+  note: One navigation model for quadrupeds, drones, wheeled robots and cars, trained on 8M samples.
+  venue: ICLR 2026
+  award: null
+  citations: 174
+  code: null
+  project: https://pku-epic.github.io/NavFoM-Web
+- id: '2512.08186'
+  name: DualVLN
+  title: 'Ground Slow, Move Fast: A Dual-System Foundation Model for Generalizable Vision-and-Language Navigation'
+  date: '2025-12-09'
+  group: navigation
+  note: A slow VLM picks waypoints and a fast diffusion policy drives between them.
+  venue: ICLR 2026
+  award: null
+  citations: 132
+  code: https://github.com/InternRobotics/InternNav
+  project: null
+- id: '2505.08712'
+  name: NavDP
+  title: 'NavDP: Learning Sim-to-Real Navigation Diffusion Policy with Privileged Information Guidance'
+  date: '2025-05-13'
+  group: navigation
+  note: Diffusion policy trained only in simulation that transfers to several real robots.
+  venue: ICRA 2026
+  award: null
+  citations: 114
+  code: https://github.com/wzcai99/NavDP
+  project: https://wzcai99.github.io/navigation-diffusion-policy.github.io
+- id: '2509.22548'
+  name: JanusVLN
+  title: 'JanusVLN: Decoupling Semantics and Spatiality with Dual Implicit Memory for Vision-Language Navigation'
+  date: '2025-09-26'
+  group: navigation
+  note: Keeps fixed-size memories for meaning and geometry, using RGB input only.
+  venue: ICLR 2026
+  award: null
+  citations: 178
+  code: null
+  project: https://miv-xjtu.github.io/JanusVLN.github.io
+- id: '2509.19480'
+  name: OmniVLA
+  title: 'OmniVLA: An Omni-Modal Vision-Language-Action Model for Robot Navigation'
+  date: '2025-09-23'
+  group: navigation
+  note: Accepts goals as a 2D pose, an image, language or a mix of them.
+  venue: ICRA 2026
+  award: null
+  citations: 83
+  code: null
+  project: null
+- id: '2602.11598'
+  name: ABot-N0
+  title: 'ABot-N0: Technical Report on the VLA Foundation Model for Versatile Embodied Navigation'
+  date: '2026-02-12'
+  group: navigation
+  note: One model for five navigation tasks, trained on 16.9M expert trajectories.
+  venue: null
+  award: null
+  citations: 64
+  code: https://github.com/amap-cvlab/ABot-Navigation
+  project: https://amap-cvlab.github.io/ABot-Navigation/ABot-N0
+- id: '2607.10383'
+  name: ABot-N1
+  title: 'ABot-N1: Toward a General Visual Language Navigation Foundation Model'
+  date: '2026-07-11'
+  group: navigation
+  note: Uses a pixel goal as the link between a slow reasoner and a fast controller.
+  venue: null
+  award: null
+  citations: 27
+  code: null
+  project: https://amap-cvlab.github.io/ABot-Navigation/ABot-N1
+- id: '2602.13476'
+  name: AsyncVLA
+  title: 'AsyncVLA: An Asynchronous VLA for Fast and Robust Navigation on the Edge'
+  date: '2026-02-13'
+  group: navigation
+  note: Large model off-board and a small adapter on the robot; tolerates delays of up to 6 seconds.
+  venue: null
+  award: null
+  citations: 28
+  code: null
+  project: null
+- id: '2603.05377'
+  name: OpenFrontier
+  title: 'OpenFrontier: General Navigation with Visual-Language Grounded Frontiers'
+  date: '2026-03-05'
+  group: navigation
+  note: Uses frontiers in the image as goals for existing vision-language models, with no training.
+  venue: RSS 2026
+  award: null
+  citations: 19
+  code: null
+  project: null
+- id: '2506.13757'
+  name: AutoVLA
+  title: 'AutoVLA: A Vision-Language-Action Model for End-to-End Autonomous Driving with Adaptive Reasoning and Reinforcement Fine-Tuning'
+  date: '2025-06-16'
+  group: driving
+  note: Switches between fast output and step-by-step reasoning in one autoregressive model.
+  venue: NeurIPS 2025
+  award: null
+  citations: 458
+  code: https://github.com/ucla-mobility/AutoVLA
+  project: https://autovla.github.io
+- id: '2511.00088'
+  name: Alpamayo-R1
+  title: 'Alpamayo-R1: Bridging Reasoning and Action Prediction for Generalizable Autonomous Driving in the Long Tail'
+  date: '2025-10-30'
+  group: driving
+  note: Links causal reasoning traces to trajectories for rare driving situations.
+  venue: null
+  award: null
+  citations: 284
+  code: https://github.com/NVlabs/alpamayo
+  project: null
+- id: '2506.08052'
+  name: ReCogDrive
+  title: 'ReCogDrive: A Reinforced Cognitive Framework for End-to-End Autonomous Driving'
+  date: '2025-06-09'
+  group: driving
+  note: Combines a VLM's driving knowledge with a diffusion planner, then tunes it with RL.
+  venue: ICLR 2026
+  award: null
+  citations: 313
+  code: https://github.com/xiaomi-research/recogdrive
+  project: https://xiaomi-research.github.io/recogdrive
+- id: '2503.19755'
+  name: ORION
+  title: 'ORION: A Holistic End-to-End Autonomous Driving Framework by Vision-Language Instructed Action Generation'
+  date: '2025-03-25'
+  group: driving
+  note: Connects long-term history, language reasoning and a generative planner for closed-loop driving.
+  venue: ICCV 2025
+  award: null
+  citations: 296
+  code: null
+  project: null
+- id: '2503.23463'
+  name: OpenDriveVLA
+  title: 'OpenDriveVLA: Towards End-to-end Autonomous Driving with Large Vision Language Action Model'
+  date: '2025-03-30'
+  group: driving
+  note: Aligns 2D and 3D scene tokens with language to output trajectories on nuScenes.
+  venue: AAAI 2026
+  award: null
+  citations: 295
+  code: https://github.com/DriveVLA/OpenDriveVLA
+  project: null
+- id: '2510.12796'
+  name: DriveVLA-W0
+  title: 'DriveVLA-W0: World Models Amplify Data Scaling Law in Autonomous Driving'
+  date: '2025-10-14'
+  group: driving
+  note: Predicting future images gives driving VLAs a denser training signal than actions alone.
+  venue: null
+  award: null
+  citations: 228
+  code: null
+  project: null
+- id: '2503.20523'
+  name: GAIA-2
+  title: 'GAIA-2: A Controllable Multi-View Generative World Model for Autonomous Driving'
+  date: '2025-03-26'
+  group: driving
+  note: Wayve's controllable multi-camera world model, covering UK, US and German roads.
+  venue: null
+  award: null
+  citations: 263
+  code: null
+  project: https://wayve.ai/thinking/gaia-2
+- id: '2601.05083'
+  name: Driving on Registers (DrivoR)
+  title: Driving on Registers
+  date: '2026-01-08'
+  group: driving
+  note: Compresses camera features into a few tokens for a small pure-transformer planner.
+  venue: CVPR 2026
+  award: null
+  citations: 122
+  code: null
+  project: null
+- id: '2604.04198'
+  name: DriveVA
+  title: 'DriveVA: Video Action Models are Zero-Shot Drivers'
+  date: '2026-04-05'
+  group: driving
+  note: Decodes future video and trajectory together, using priors from video models.
+  venue: ECCV 2026
+  award: null
+  citations: 53
+  code: null
+  project: null
+- id: '2606.19836'
+  name: World Engine
+  title: 'World Engine: Towards the Era of Post-Training for Autonomous Driving'
+  date: '2026-06-18'
+  group: driving
+  note: Rebuilds real logs, creates safety-critical variants and post-trains the driving model on them.
+  venue: null
+  award: null
+  citations: 28
+  code: null
+  project: https://opendrivelab.com/WorldEngine
+- id: '2510.14783'
+  name: SkyDreamer
+  title: 'SkyDreamer: Interpretable End-to-End Vision-Based Drone Racing with Model-Based Reinforcement Learning'
+  date: '2025-10-16'
+  group: drones
+  note: Flies from pixels to motor commands fully onboard at up to 21 m/s, with a world model that can be inspected.
+  venue: null
+  award: null
+  citations: 20
+  code: null
+  project: null
+- id: '2512.09571'
+  name: Drone racing on unknown tracks
+  title: Mastering Diverse, Unknown, and Cluttered Tracks for Robust Vision-Based Drone Racing
+  date: '2025-12-10'
+  group: drones
+  note: Trains with soft then hard collisions so one policy handles cluttered, unseen tracks.
+  venue: RA-L 2025
+  award: null
+  citations: 8
+  code: null
+  project: https://yufengsjtu.github.io/MasterRacing.github.io
+- id: '2608.00635'
+  name: FlowPilot
+  title: 'FlowPilot: Real-Time World-Action Modeling for Agile UAV Navigation'
+  date: '2026-08-01'
+  group: drones
+  note: Learns video and action together, outputs only a trajectory, and runs in 10.2 ms on a Jetson Orin NX.
+  venue: RA-L 2026
+  award: null
+  citations: 1
+  code: null
+  project: null
+- id: '2602.09657'
+  name: AutoFly
+  title: 'AutoFly: Vision-Language-Action Model for UAV Autonomous Navigation in the Wild'
+  date: '2026-02-10'
+  group: drones
+  note: VLA for flying from coarse directions, with depth cues taken from RGB.
+  venue: ICLR 2026
+  award: null
+  citations: 39
+  code: null
+  project: null
+- id: '2502.18041'
+  name: OpenFly
+  title: 'Openfly: A comprehensive platform for aerial vision-language navigation'
+  date: '2025-02-25'
+  group: drones
+  note: Platform and large benchmark for aerial vision-language navigation.
+  venue: ICLR 2026
+  award: null
+  citations: 102
+  code: null
+  project: null
+- id: '2609.09380'
+  name: AccelMPC
+  title: 'AccelMPC: High-Rate, Low-Power FPGA-Accelerated Model Predictive Control for Tiny Drones'
+  date: '2026-09-08'
+  group: drones
+  note: FPGA solver on a 6 g board runs model predictive control on a 35 g drone.
+  venue: RA-L 2026
+  award: null
+  citations: 0
+  code: null
+  project: null
+- id: '2506.17832'
+  name: Learned vs classical control
+  title: 'Leveling the Playing Field: Carefully Comparing Classical and Learned Controllers for Quadrotor Trajectory Tracking'
+  date: '2025-06-21'
+  group: drones
+  note: A fair comparison shows how earlier studies favored RL over geometric control.
+  venue: RSS 2025
+  award: null
+  citations: 14
+  code: null
+  project: https://pratikkunapuli.github.io/rl-vs-gc
+- id: '2605.24301'
+  name: AcroRL
+  title: 'AcroRL: Learning Aggressive Quadrotor Inversion using Bidirectional Thrust'
+  date: '2026-05-23'
+  group: drones
+  note: Learns compact flips to and from inverted flight with reversible thrust.
+  venue: CoRL 2026
+  award: null
+  citations: 0
+  code: null
+  project: null
+- id: '2505.10251'
+  name: SRT-H
+  title: 'SRT-H: A Hierarchical Framework for Autonomous Surgery via Language Conditioned Imitation Learning'
+  date: '2025-05-15'
+  group: medical
+  note: Performed one step of gallbladder removal without intervention on eight unseen ex vivo organs.
+  venue: Science Robotics 2025
+  award: null
+  citations: 222
+  code: null
+  project: https://h-surgical-robot-transformer.github.io
+- id: '2607.07972'
+  name: Humanoids in surgery
+  title: In vivo feasibility study of humanoid robots in surgery
+  date: '2026-07-08'
+  group: medical
+  note: Tests a teleoperated humanoid on laparoscopic tasks, from the bench to live pigs, and lists the gaps.
+  venue: Nature 2026
+  award: null
+  citations: 17
+  code: null
+  project: null
+- id: '2604.21017'
+  name: Open-H-Embodiment
+  title: 'Open-H-Embodiment: A Large-Scale Dataset for Enabling Foundation Models in Medical Robotics'
+  date: '2026-04-22'
+  group: medical
+  note: Open medical robot data from more than 50 institutions, plus the GR00T-H model.
+  venue: null
+  award: null
+  citations: 31
+  code: null
+  project: https://open-h.github.io/open-h-embodiment
+- id: '2601.21971'
+  name: Supervised MoE for surgery
+  title: Supervised Mixture-of-Experts for Surgical Grasping and Retraction
+  date: '2026-01-29'
+  group: medical
+  note: Learns bowel grasping and retraction from under 150 demonstrations where general VLAs failed.
+  venue: RSS 2026
+  award: null
+  citations: 9
+  code: null
+  project: null
+- id: '2605.17927'
+  name: Tissue exposure control
+  title: Learning-Based Adaptive Control for Surgical Robotic Exposure Task on Deformable Tissues
+  date: '2026-05-18'
+  group: medical
+  note: Adaptive retraction that chooses the grasp point with a deformation model.
+  venue: RSS 2026
+  award: null
+  citations: 0
+  code: null
+  project: null
+- id: '2607.27511'
+  name: FoMo-FD
+  title: Failure Detection for Surgical Robot Imitation Policies via Flow-Matching World Modeling
+  date: '2026-07-29'
+  group: medical
+  note: Flags failing surgical policies without needing failure examples for training.
+  venue: RA-L 2026
+  award: null
+  citations: 5
+  code: null
+  project: https://janusmaple.github.io/FoMoFD
+- id: '2604.20347'
+  name: Ultrasound needle VLA
+  title: A Vision-Language-Action Model for Adaptive Ultrasound-Guided Needle Insertion and Needle Tracking
+  date: '2026-04-22'
+  group: medical
+  note: Tracks and steers a needle under ultrasound guidance.
+  venue: ICRA 2026
+  award: null
+  citations: 3
+  code: null
+  project: null
+- id: '2506.14968'
+  name: FEAST
+  title: 'FEAST: A Flexible Mealtime-Assistance System Towards In-the-Wild Personalization'
+  date: '2025-06-17'
+  group: medical
+  note: Mealtime-assistance robot that care recipients can personalize, built with community researchers.
+  venue: RSS 2025
+  award: RSS 2025 outstanding paper
+  citations: 25
+  code: null
+  project: null
+- id: '2607.14708'
+  name: Strawberry harvesting with RL
+  title: 'Reinforcement Learning for the Full Strawberry Harvesting Process: Obstacle Separation, Detachment, and Placement'
+  date: '2026-07-16'
+  group: agriculture
+  note: One policy moves obstacles, picks and places; 82.0% success on the real robot.
+  venue: IROS 2026
+  award: null
+  citations: 0
+  code: null
+  project: null
+- id: '2503.10334'
+  name: View planning for harvesting
+  title: 'Enhanced View Planning for Robotic Harvesting: Tackling Occlusions with Imitation Learning'
+  date: '2025-03-13'
+  group: agriculture
+  note: Learns camera motion that looks around leaves to find hidden fruit.
+  venue: ICRA 2025
+  award: null
+  citations: 14
+  code: null
+  project: null
+- id: '2610.22765'
+  name: Low-cost strawberry picking
+  title: Pedicel-Targeted Strawberry Harvesting via Imitation Learning on a Low-Cost Teleoperated Robotic Arm
+  date: '2026-10-16'
+  group: agriculture
+  note: ACT policy from 130 demonstrations running at 15 Hz on a Jetson AGX Orin.
+  venue: IROS 2026 workshop
+  award: null
+  citations: 0
+  code: https://github.com/nitin-dominic/autonomous_strawberry_pedicel_harvesting
+  project: null
+- id: '2502.19417'
+  name: Hi Robot
+  title: 'Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models'
+  date: '2025-02-26'
+  group: long-horizon
+  note: A VLM interprets open-ended requests and live corrections, then instructs a VLA.
+  venue: ICML 2025
+  award: null
+  citations: 460
+  code: null
+  project: https://www.pi.website/research/hirobot
+- id: '2508.19236'
+  name: MemoryVLA
+  title: 'MemoryVLA: Perceptual-Cognitive Memory in Vision-Language-Action Models for Robotic Manipulation'
+  date: '2025-08-26'
+  group: long-horizon
+  note: Stores details and meaning in a memory bank that the policy queries as it acts.
+  venue: ICLR 2026
+  award: null
+  citations: 426
+  code: null
+  project: https://shihao1895.github.io/MemoryVLA
+- id: '2603.03596'
+  name: MEM
+  title: 'MEM: Multi-Scale Embodied Memory for Vision Language Action Models'
+  date: '2026-03-04'
+  group: long-horizon
+  note: Video for short-term memory and text for long-term memory.
+  venue: null
+  award: null
+  citations: 152
+  code: null
+  project: https://www.pi.website/research/memory
+- id: '2607.15275'
+  name: RoboTTT
+  title: 'RoboTTT: Context Scaling for Robot Policies'
+  date: '2026-07-16'
+  group: long-horizon
+  note: Extends a policy's context to 8,000 steps by updating weights during inference.
+  venue: CoRL 2026
+  award: CoRL 2026 best student paper
+  citations: 64
+  code: null
+  project: https://research.nvidia.com/labs/gear/robottt
+- id: '2503.22020'
+  name: CoT-VLA
+  title: 'CoT-VLA: Visual Chain-of-Thought Reasoning for Vision-Language-Action Models'
+  date: '2025-03-27'
+  group: long-horizon
+  note: Generates a picture of the subgoal before it acts.
+  venue: CVPR 2025
+  award: null
+  citations: 799
+  code: null
+  project: https://cot-vla.github.io
+- id: '2507.16815'
+  name: ThinkAct
+  title: 'ThinkAct: Vision-Language-Action Reasoning via Reinforced Visual Latent Planning'
+  date: '2025-07-22'
+  group: long-horizon
+  note: Trains the reasoning step with rewards tied to visual trajectories.
+  venue: NeurIPS 2025
+  award: null
+  citations: 233
+  code: null
+  project: https://jasper0314-huang.github.io/thinkact-vla
+- id: '2602.13193'
+  name: Steerable Policies
+  title: Steerable Vision-Language-Action Policies for Embodied Reasoning and Hierarchical Control
+  date: '2026-02-13'
+  group: long-horizon
+  note: VLAs that accept subtasks, motions or pixel positions, so a planner has finer control.
+  venue: RSS 2026
+  award: null
+  citations: 55
+  code: https://github.com/steerable-policies/steerable-policies-bridge
+  project: https://steerable-policies.github.io
+- id: '2510.01661'
+  name: SymSkill
+  title: 'Symskill: Symbol and Skill Co-Invention for Data-Efficient and Reactive Long-Horizon Manipulation'
+  date: '2025-10-02'
+  group: long-horizon
+  note: Learns symbols and skills together from unsegmented demonstrations and recovers from failures.
+  venue: ICRA 2026
+  award: ICRA 2026 best conference paper
+  citations: 15
+  code: null
+  project: https://symskill.github.io
+- id: '2603.22435'
+  name: CaP-X
+  title: 'CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation'
+  date: '2026-03-23'
+  group: long-horizon
+  note: Benchmarks 12 models writing robot code; results drop as human-made abstractions are removed.
+  venue: null
+  award: null
+  citations: 353
+  code: null
+  project: null
+- id: '2607.08448'
+  name: Harness VLA
+  title: 'Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents'
+  date: '2026-07-09'
+  group: long-horizon
+  note: An agent calls a frozen VLA only for contact-rich steps and handles the rest analytically.
+  venue: null
+  award: null
+  citations: 236
+  code: https://github.com/RLinf/RPent
+  project: https://harnessvla.github.io
+- id: '2607.00272'
+  name: ASPIRE
+  title: 'ASPIRE: Agentic /Skills Discovery for Robotics'
+  date: '2026-06-30'
+  group: long-horizon
+  note: Agents debug robot programs and save working fixes as reusable skills.
+  venue: null
+  award: null
+  citations: 246
+  code: https://github.com/NVlabs/ASPIRE
+  project: https://research.nvidia.com/labs/gear/aspire
+- id: '2610.14018'
+  name: RoboHarness
+  title: 'RoboHarness: Minimal Coding Harness, General Robot Agents'
+  date: '2026-09-29'
+  group: long-horizon
+  note: A minimal harness that lets coding agents control different robots directly.
+  venue: null
+  award: null
+  citations: 15
+  code: https://github.com/BinceQu/RoboHarness
+  project: https://roboharness-lab.github.io
+- id: '2609.38537'
+  name: GPT-6 Astra as a robot policy
+  title: Systematically Exploring the Capabilities of GPT-6 Astra as Embodied Policies
+  date: '2026-09-29'
+  group: long-horizon
+  note: Strong at navigation, mixed at manipulation and still unreliable at locomotion.
+  venue: null
+  award: null
+  citations: 65
+  code: https://github.com/anonymous-report-421/GPT-as-Policy
+  project: https://galaxygeneralrobotics.github.io/astra-policy
+- id: '2510.14830'
+  name: RL-100
+  title: 'RL-100: Performant Robotic Manipulation with Real-World Reinforcement Learning'
+  date: '2025-10-16'
+  group: learning-on-robot
+  note: Reports 1,000 successes in 1,000 trials across eight real tasks.
+  venue: Science Robotics
+  award: null
+  citations: 103
+  code: null
+  project: https://lei-kun.github.io/RL-100
+- id: '2506.15799'
+  name: DSRL
+  title: Steering Your Diffusion Policy with Latent Space Reinforcement Learning
+  date: '2025-06-18'
+  group: learning-on-robot
+  note: Adapts a diffusion policy by running RL on its input noise, without changing its weights.
+  venue: CoRL 2025
+  award: CoRL 2025 award finalist
+  citations: 342
+  code: null
+  project: null
+- id: '2502.05450'
+  name: ConRFT
+  title: 'ConRFT: A Reinforced Fine-tuning Method for VLA Models via Consistency Policy'
+  date: '2025-02-08'
+  group: learning-on-robot
+  note: Fine-tunes a VLA on the robot in 45 to 90 minutes; 96.3% average success on eight tasks.
+  venue: RSS 2025
+  award: null
+  citations: 252
+  code: https://github.com/cccedric/conrft
+  project: https://cccedric.github.io/conrft
+- id: '2509.09674'
+  name: SimpleVLA-RL
+  title: 'SimpleVLA-RL: Scaling VLA Training via Reinforcement Learning'
+  date: '2025-09-11'
+  group: learning-on-robot
+  note: Large-scale RL for VLAs in parallel simulation, built on veRL.
+  venue: ICLR 2026
+  award: null
+  citations: 280
+  code: https://github.com/PRIME-RL/SimpleVLA-RL
+  project: null
+- id: '2604.23073'
+  name: RL Token
+  title: 'RL Token: Bootstrapping Online RL with Vision-Language-Action Models'
+  date: '2026-04-24'
+  group: learning-on-robot
+  note: A small RL head on one compact VLA token speeds up insertion and fastening after a few hours of practice.
+  venue: null
+  award: null
+  citations: 109
+  code: null
+  project: null
+- id: '2605.00416'
+  name: Learning While Deploying
+  title: 'Learning While Deploying: Fleet-Scale Reinforcement Learning for Generalist Robot Policies'
+  date: '2026-05-01'
+  group: learning-on-robot
+  note: A fleet of 16 dual-arm robots shares experience to improve one policy.
+  venue: null
+  award: null
+  citations: 39
+  code: null
+  project: https://learning-while-deploying.github.io
+- id: '2603.02115'
+  name: Robometer
+  title: 'Robometer: Scaling General-Purpose Robotic Reward Models via Trajectory Comparisons'
+  date: '2026-03-02'
+  group: learning-on-robot
+  note: General reward model trained on over 1M trajectories, including failures.
+  venue: RSS 2026
+  award: null
+  citations: 154
+  code: null
+  project: https://robometer.github.io
+- id: '2606.19980'
+  name: ENPIRE
+  title: 'ENPIRE: Agentic Robot Policy Self-Improvement in the Real World'
+  date: '2026-06-18'
+  group: learning-on-robot
+  note: Coding agents reset, test and improve real robot policies in a loop.
+  venue: CoRL 2026
+  award: null
+  citations: 154
+  code: null
+  project: https://research.nvidia.com/labs/gear/enpire
+- id: '2503.06669'
+  name: AgiBot World
+  title: 'AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems'
+  date: '2025-03-09'
+  group: data-tools
+  note: Large human-verified manipulation dataset and the GO-1 policy.
+  venue: IROS 2025
+  award: null
+  citations: 682
+  code: https://github.com/OpenDriveLab/AgiBot-World
+  project: https://agibot-world.com
+- id: '2604.07607'
+  name: EgoVerse
+  title: 'EgoVerse: An Egocentric Human Dataset for Robot Learning from Around the World'
+  date: '2026-04-08'
+  group: data-tools
+  note: 1,362 hours of human demonstrations, with transfer results repeated across labs.
+  venue: RSS 2026
+  award: null
+  citations: 148
+  code: null
+  project: https://egoverse.ai
+- id: '2602.03310'
+  name: RDT2
+  title: 'RDT2: Exploring the Scaling Limit of UMI Data Towards Zero-Shot Cross-Embodiment Generalization'
+  date: '2026-02-03'
+  group: data-tools
+  note: Over 10,000 hours of handheld-gripper data for zero-shot use on new robots.
+  venue: null
+  award: null
+  citations: 69
+  code: null
+  project: https://rdt-robotics.github.io/rdt2
+- id: '2511.16651'
+  name: InternData-A1
+  title: 'InternData-A1: Pioneering High-Fidelity Synthetic Data for Pre-training Generalist Policy'
+  date: '2025-11-20'
+  group: data-tools
+  note: 7,433 hours of synthetic data that matches the pi dataset for VLA pre-training.
+  venue: CVPR 2026
+  award: null
+  citations: 132
+  code: null
+  project: null
+- id: '2606.27375'
+  name: ABC
+  title: Scalable Behavior Cloning with Open Data, Training, and Evaluation
+  date: '2026-06-25'
+  group: data-tools
+  note: Open data, hardware and training for behavior cloning, with simulation that tracks real results.
+  venue: null
+  award: null
+  citations: 60
+  code: null
+  project: https://abc.bot
+- id: '2602.22818'
+  name: LeRobot
+  title: 'LeRobot: An Open-Source Library for End-to-End Robot Learning'
+  date: '2026-02-26'
+  group: data-tools
+  note: The paper behind the LeRobot library, from motor control to training.
+  venue: ICLR 2026
+  award: null
+  citations: 196
+  code: https://github.com/huggingface/lerobot
+  project: null
+- id: '2506.01844'
+  name: SmolVLA
+  title: 'SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics'
+  date: '2025-06-02'
+  group: edge
+  note: Trains on a single GPU and runs on consumer GPUs or even CPUs.
+  venue: null
+  award: null
+  citations: 1018
+  code: https://github.com/huggingface/lerobot
+  project: https://huggingface.co/blog/smolvla
+- id: '2506.07339'
+  name: Real-Time Chunking
+  title: Real-Time Execution of Action Chunking Flow Policies
+  date: '2025-06-09'
+  group: edge
+  note: Computes the next action chunk while the current one runs, with no retraining.
+  venue: NeurIPS 2025
+  award: null
+  citations: 631
+  code: null
+  project: https://www.pi.website/research/real_time_chunking
+- id: '2512.05964'
+  name: Training-time RTC
+  title: Training-Time Action Conditioning for Efficient Real-Time Chunking
+  date: '2025-12-05'
+  group: edge
+  note: Gets the same smooth execution by simulating delay in training, with no runtime cost.
+  venue: null
+  award: null
+  citations: 154
+  code: null
+  project: null
+- id: '2512.01031'
+  name: VLASH
+  title: 'VLASH: Real-Time VLAs via Future-State-Aware Asynchronous Inference'
+  date: '2025-11-30'
+  group: edge
+  note: Predicts the robot's future state so asynchronous inference stays accurate.
+  venue: IROS 2026
+  award: null
+  citations: 141
+  code: https://github.com/mit-han-lab/vlash
+  project: null
+- id: '2509.09372'
+  name: VLA-Adapter
+  title: 'VLA-Adapter: An Effective Paradigm for Tiny-Scale Vision-Language-Action Model'
+  date: '2025-09-11'
+  group: edge
+  note: High benchmark scores from a 0.5B backbone with no robot pre-training.
+  venue: AAAI 2026
+  award: null
+  citations: 286
+  code: https://github.com/OpenHelix-Team/VLA-Adapter
+  project: https://vla-adapter.github.io
+- id: '2502.02175'
+  name: VLA-Cache
+  title: 'VLA-Cache: Efficient Vision-Language-Action Manipulation via Adaptive Token Caching'
+  date: '2025-02-04'
+  group: edge
+  note: Reuses visual tokens that did not change between frames, with no training.
+  venue: NeurIPS 2025
+  award: null
+  citations: 183
+  code: https://github.com/siyuhsu/vla-cache
+  project: https://vla-cache.github.io
+- id: '2602.18397'
+  name: VLA-Perf
+  title: How Fast Can I Run My VLA? Demystifying VLA Inference Performance with VLA-Perf
+  date: '2026-02-20'
+  group: edge
+  note: Analytical model that estimates inference speed for any VLA and hardware pairing.
+  venue: null
+  award: null
+  citations: 47
+  code: null
+  project: null
+- id: '2602.20309'
+  name: QuantVLA
+  title: 'QuantVLA: Scale-Calibrated Post-Training Quantization for Vision-Language-Action Models'
+  date: '2026-02-23'
+  group: edge
+  note: First post-training quantization that also covers a diffusion action head.
+  venue: CVPR 2026
+  award: null
+  citations: 49
+  code: https://github.com/AIoT-MLSys-Lab/QuantVLA
+  project: https://quantvla.github.io
+- id: '2602.03782'
+  name: QVLA
+  title: 'QVLA: Not All Channels Are Equal in Vision-Language-Action Model''s Quantization'
+  date: '2026-02-03'
+  group: edge
+  note: Sets bit width per channel by its effect on the robot's actions.
+  venue: ICLR 2026
+  award: null
+  citations: 44
+  code: null
+  project: null
+- id: '2601.09708'
+  name: Fast-ThinkAct
+  title: 'Fast-ThinkAct: Efficient Vision-Language-Action Reasoning via Verbalizable Latent Planning'
+  date: '2026-01-14'
+  group: edge
+  note: Compresses reasoning into a few latent steps; up to 89.3% lower inference latency.
+  venue: CVPR 2026
+  award: null
+  citations: 46
+  code: null
+  project: https://jasper0314-huang.github.io/fast-thinkact
+- id: '2503.03480'
+  name: SafeVLA
+  title: 'SafeVLA: Towards Safety Alignment of Vision-Language-Action Model via Constrained Learning'
+  date: '2025-03-05'
+  group: safety
+  note: Constrained RL cuts the cost of safety violations by 83.58% against the prior best method.
+  venue: NeurIPS 2025
+  award: null
+  citations: 148
+  code: https://github.com/PKU-Alignment/SafeVLA
+  project: https://pku-safevla.github.io
+- id: '2510.13626'
+  name: LIBERO-Plus
+  title: 'LIBERO-Plus: In-depth Robustness Analysis of Vision-Language-Action Models'
+  date: '2025-10-15'
+  group: safety
+  note: Scores fall from 95% to under 30% when the camera or start pose shifts slightly.
+  venue: CVPR 2026
+  award: null
+  citations: 577
+  code: https://github.com/sylvestf/LIBERO-plus
+  project: https://sylvestf.github.io/LIBERO-plus
+- id: '2510.03827'
+  name: LIBERO-PRO
+  title: 'LIBERO-PRO: Towards Robust and Fair Evaluation of Vision-Language-Action Models Beyond Memorization'
+  date: '2025-10-04'
+  group: safety
+  note: Policies above 90% on LIBERO drop to 0% when objects, positions or instructions change.
+  venue: null
+  award: null
+  citations: 470
+  code: https://github.com/Zxy-MLlab/LIBERO-PRO
+  project: null
+- id: '2602.17659'
+  name: Counterfactual failures
+  title: 'When Vision Overrides Language: Evaluating and Mitigating Counterfactual Failures in VLAs'
+  date: '2026-02-19'
+  group: safety
+  note: Shows VLAs following visual habits instead of the instruction, with an inference-time fix.
+  venue: CoRL 2026
+  award: null
+  citations: 72
+  code: null
+  project: https://vla-cf.github.io
+- id: '2605.12386'
+  name: SafeManip
+  title: 'SafeManip: A Property-Driven Benchmark for Temporal Safety Evaluation in Robotic Manipulation'
+  date: '2026-05-12'
+  group: safety
+  note: Checks rollouts against temporal safety rules, not only task success.
+  venue: null
+  award: null
+  citations: 26
+  code: null
+  project: null
+- id: '2411.13587'
+  name: Adversarial patches on VLAs
+  title: Exploring the Adversarial Vulnerabilities of Vision-Language-Action Models in Robotics
+  date: '2024-11-18'
+  group: safety
+  note: A small printed patch in view can cut task success by up to 100%.
+  venue: ICCV 2025
+  award: null
+  citations: 138
+  code: https://github.com/William-wAng618/roboticAttack
+  project: https://vlaattacker.github.io
+- id: '2606.04233'
+  name: What Are We Actually Benchmarking?
+  title: What Are We Actually Benchmarking in Robot Manipulation?
+  date: '2026-06-02'
+  group: evaluation
+  note: A 0.09B model with no language encoder comes close to the best LIBERO scores.
+  venue: CoRL 2026
+  award: CoRL 2026 best paper finalist
+  citations: 36
+  code: null
+  project: https://ripl.github.io/manipulation_benchmark_audit
+- id: '2506.18123'
+  name: RoboArena
+  title: 'RoboArena: Distributed Real-World Evaluation of Generalist Robot Policies'
+  date: '2025-06-22'
+  group: evaluation
+  note: Double-blind comparisons of policies on real robots across many sites.
+  venue: CoRL 2025
+  award: null
+  citations: 155
+  code: null
+  project: https://robo-arena.github.io
+- id: '2510.17950'
+  name: RoboChallenge
+  title: 'RoboChallenge: Large-scale Real-robot Evaluation of Embodied Policies'
+  date: '2025-10-20'
+  group: evaluation
+  note: Online service that tests submitted policies on real robots.
+  venue: null
+  award: null
+  citations: 60
+  code: null
+  project: https://robochallenge.ai
+- id: '2607.04434'
+  name: RoboDojo
+  title: 'RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies'
+  date: '2026-07-05'
+  group: evaluation
+  note: 42 simulated and 18 real tasks under one protocol.
+  venue: null
+  award: null
+  citations: 322
+  code: https://github.com/RoboDojo-Benchmark/RoboDojo
+  project: null
+- id: '2603.04356'
+  name: RoboCasa365
+  title: 'RoboCasa365: A Large-Scale Simulation Framework for Training and Benchmarking Generalist Robots'
+  date: '2026-03-04'
+  group: evaluation
+  note: 365 household tasks in 2,500 kitchens.
+  venue: ICLR 2026
+  award: null
+  citations: 331
+  code: null
+  project: null
+- id: '2506.18088'
+  name: RoboTwin 2.0
+  title: 'RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation'
+  date: '2025-06-22'
+  group: evaluation
+  note: Dual-arm data generator and benchmark with heavy domain randomization.
+  venue: null
+  award: null
+  citations: 1175
+  code: https://github.com/robotwin-Platform/RoboTwin
+  project: https://robotwin-platform.github.io
+- id: '2604.09860'
+  name: RoboLab
+  title: 'RoboLab: A High-Fidelity Simulation Benchmark for Analysis of Task Generalist Policies'
+  date: '2026-04-10'
+  group: evaluation
+  note: Simulation benchmark for analyzing how real-world policies behave and why.
+  venue: RSS 2026
+  award: null
+  citations: 131
+  code: https://github.com/NVLabs/RoboLab
+  project: https://research.nvidia.com/labs/srl/projects/robolab
+- id: '2603.04639'
+  name: RoboMME
+  title: 'RoboMME: Benchmarking and Understanding Memory for Robotic Generalist Policies'
+  date: '2026-03-04'
+  group: evaluation
+  note: 16 tasks that test temporal, spatial, object and procedural memory.
+  venue: ICML 2026
+  award: null
+  citations: 148
+  code: https://github.com/RoboMME/robomme_benchmark
+  project: https://robomme.github.io
+- id: '2512.16881'
+  name: PolaRiS
+  title: 'PolaRiS: Scalable Real-to-Sim Evaluations for Generalist Robot Policies'
+  date: '2025-12-18'
+  group: evaluation
+  note: Rebuilds real scenes in simulation for faster policy evaluation.
+  venue: RSS 2026
+  award: null
+  citations: 84
+  code: null
+  project: https://polaris-evals.github.io
+- id: '2511.04831'
+  name: Isaac Lab
+  title: 'Isaac Lab: A GPU-Accelerated Simulation Framework for Multi-Modal Robot Learning'
+  date: '2025-11-06'
+  group: simulation
+  note: GPU-parallel framework for RL and imitation learning.
+  venue: null
+  award: null
+  citations: 536
+  code: https://github.com/isaac-sim/IsaacLab
+  project: null
+- id: '2502.08844'
+  name: MuJoCo Playground
+  title: MuJoCo Playground
+  date: '2025-02-12'
+  group: simulation
+  note: Trains policies in minutes on one GPU and transfers them zero-shot.
+  venue: RSS 2025
+  award: RSS 2025 outstanding demo paper
+  citations: 158
+  code: null
+  project: https://playground.mujoco.org
+- id: '2503.24361'
+  name: Sim-and-real co-training
+  title: 'Sim-and-Real Co-Training: A Simple Recipe for Vision-Based Robotic Manipulation'
+  date: '2025-03-31'
+  group: simulation
+  note: Recipe for mixing simulated and real data; simulation raised real-world performance by 38% on average.
+  venue: RSS 2025
+  award: null
+  citations: 100
+  code: null
+  project: https://co-training.github.io
+- id: '2507.02864'
+  name: The Sound of Simulation
+  title: 'The Sound of Simulation: Learning Multimodal Sim-to-Real Robot Policies with Generative Audio'
+  date: '2025-07-03'
+  group: simulation
+  note: Generates audio in simulation, so a pouring policy can use sound on the real robot.
+  venue: CoRL 2025
+  award: CoRL 2025 award finalist
+  citations: 11
+  code: null
+  project: null
+- id: '2602.11337'
+  name: MolmoSpaces
+  title: 'MolmoSpaces: A Large-Scale Open Ecosystem for Robot Navigation and Manipulation'
+  date: '2026-02-11'
+  group: simulation
+  note: Over 230,000 indoor scenes that work in MuJoCo, Isaac and ManiSkill.
+  venue: null
+  award: null
+  citations: 59
+  code: https://github.com/allenai/molmospaces
+  project: https://allenai.org/blog/molmospaces
+- id: '2603.16861'
+  name: MolmoBot
+  title: 'MolmoB0T: Large-Scale Simulation Enables Zero-Shot Manipulation'
+  date: '2026-03-17'
+  group: simulation
+  note: 1.7M simulated trajectories; 79.2% real pick-and-place success with no real-world fine-tuning.
+  venue: null
+  award: null
+  citations: 59
+  code: https://github.com/allenai/MolmoBot
+  project: https://allenai.org/blog/molmobot-robot-manipulation
+- id: '2602.09153'
+  name: SceneSmith
+  title: 'SceneSmith: Agentic Generation of Simulation-Ready Indoor Scenes'
+  date: '2026-02-09'
+  group: simulation
+  note: Agents build simulation-ready indoor scenes from a text prompt.
+  venue: ICML 2026
+  award: null
+  citations: 131
+  code: https://github.com/nepfaff/scenesmith
+  project: https://scenesmith.github.io
+- id: '2510.12403'
+  name: 'Robot Learning: A Tutorial'
+  title: 'Robot Learning: A Tutorial'
+  date: '2025-10-14'
+  group: surveys
+  note: From RL and behavior cloning to VLAs, with LeRobot code.
+  venue: null
+  award: null
+  citations: 8
+  code: https://github.com/fracapuano/robot-learning-tutorial
+  project: https://huggingface.co/spaces/lerobot/robot-learning-tutorial
+- id: '2607.00836'
+  name: World Models to World Action Models
+  title: 'From World Models to World Action Models: A Concise Tutorial for Robotics'
+  date: '2026-07-01'
+  group: surveys
+  note: Short tutorial on what these terms mean and how they differ.
+  venue: null
+  award: null
+  citations: 6
+  code: https://github.com/clearlab-sustech/WorldModelSurvey
+  project: null
+- id: '2604.15395'
+  name: Foundation Models in Robotics
+  title: 'Foundation Models in Robotics: A Comprehensive Review of Methods, Models, Datasets, Challenges and Future Research Directions'
+  date: '2026-04-16'
+  group: surveys
+  note: Broad review of methods, models, datasets and open problems.
+  venue: TMLR 2026
+  award: null
+  citations: 1
+  code: null
+  project: null
+- id: '2605.00080'
+  name: World Model for Robot Learning
+  title: 'World Model for Robot Learning: A Comprehensive Survey'
+  date: '2026-04-30'
+  group: surveys
+  note: World models as policies, simulators and evaluators.
+  venue: IJRR 2026
+  award: null
+  citations: 85
+  code: https://github.com/NTUMARS/Awesome-World-Model-for-Robotics-Policy
+  project: https://ntumars.github.io/wm-robot-survey
+- id: '2605.12090'
+  name: World Action Models
+  title: 'World Action Models: The Next Frontier in Embodied AI'
+  date: '2026-05-12'
+  group: surveys
+  note: Defines the category and traces how it grew out of VLAs and world models.
+  venue: null
+  award: null
+  citations: 85
+  code: https://github.com/OpenMOSS/Awesome-WAM
+  project: https://openmoss.github.io/Awesome-WAM
+- id: '2510.16732'
+  name: World Models for Embodied AI
+  title: A Comprehensive Survey on World Models for Embodied AI
+  date: '2025-10-19'
+  group: surveys
+  note: Taxonomy by function, time and space, with datasets and metrics.
+  venue: null
+  award: null
+  citations: 83
+  code: https://github.com/Li-Zn-H/AwesomeWorldModels
+  project: null
+- id: '2508.13073'
+  name: VLM-based VLAs for Manipulation
+  title: 'Large VLM-based Vision-Language-Action Models for Robotic Manipulation: A Survey'
+  date: '2025-08-18'
+  group: surveys
+  note: Separates single-model designs from hierarchical ones.
+  venue: null
+  award: null
+  citations: 115
+  code: https://github.com/JiuTian-VL/Large-VLM-based-VLA-for-Robotic-Manipulation
+  project: null
+- id: '2608.07558'
+  name: Tactile- and Force-aware Robot Learning
+  title: 'Learning Physical Interaction: A Survey of Tactile- and Force-aware Robot Learning'
+  date: '2026-08-02'
+  group: surveys
+  note: How policies use touch and force.
+  venue: null
+  award: null
+  citations: 15
+  code: null
+  project: null
+- id: '2501.02116'
+  name: Humanoid Locomotion and Manipulation
+  title: 'Humanoid Locomotion and Manipulation: Current Progress and Challenges in Control, Planning, and Learning'
+  date: '2025-01-03'
+  group: surveys
+  note: Covers model-based control and learning side by side.
+  venue: T-Mech 2025
+  award: null
+  citations: 203
+  code: null
+  project: null
+- id: '2405.14093'
+  name: VLA Models for Embodied AI
+  title: A Survey on Vision-Language-Action Models for Embodied AI
+  date: '2024-05-23'
+  group: surveys
+  note: Early VLA survey, now in a journal.
+  venue: TNNLS 2025
+  award: null
+  citations: 493
+  code: https://github.com/yueen-ma/awesome-vla
+  project: null
+- id: '2212.06817'
+  name: RT-1
+  title: 'RT-1: Robotics Transformer for Real-World Control at Scale'
+  date: '2022-12-13'
+  group: foundations
+  note: Showed that one transformer can learn many real tasks from large-scale robot data.
+  venue: RSS 2023
+  award: null
+  citations: 3613
+  code: https://github.com/google-research/robotics_transformer
+  project: https://robotics-transformer1.github.io
+- id: '2307.15818'
+  name: RT-2
+  title: 'RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control'
+  date: '2023-07-28'
+  group: foundations
+  note: Wrote robot actions as text tokens and named the VLA category.
+  venue: CoRL 2023
+  award: null
+  citations: 6135
+  code: https://github.com/kyegomez/RT-2
+  project: https://robotics-transformer.github.io
+- id: '2310.08864'
+  name: Open X-Embodiment
+  title: 'Open X-Embodiment: Robotic Learning Datasets and RT-X Models'
+  date: '2023-10-13'
+  group: foundations
+  note: Pooled datasets from many robots in one standard format.
+  venue: ICRA 2024
+  award: null
+  citations: 1378
+  code: https://github.com/google-deepmind/open_x_embodiment
+  project: https://robotics-transformer-x.github.io
+- id: '2403.12945'
+  name: DROID
+  title: 'DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset'
+  date: '2024-03-19'
+  group: foundations
+  note: 76,000 demonstrations collected across 564 scenes.
+  venue: RSS 2024
+  award: null
+  citations: 1705
+  code: null
+  project: https://droid-dataset.github.io
+- id: '2303.04137'
+  name: Diffusion Policy
+  title: 'Diffusion Policy: Visuomotor Policy Learning via Action Diffusion'
+  date: '2023-03-07'
+  group: foundations
+  note: Made diffusion a standard way to generate robot actions.
+  venue: RSS 2023
+  award: null
+  citations: 6184
+  code: https://github.com/real-stanford/diffusion_policy
+  project: null
+- id: '2304.13705'
+  name: ALOHA and ACT
+  title: Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware
+  date: '2023-04-23'
+  group: foundations
+  note: Low-cost bimanual teleoperation and action chunking.
+  venue: RSS 2023
+  award: null
+  citations: 3583
+  code: null
+  project: https://tonyzhaozh.github.io/aloha
+- id: '2401.02117'
+  name: Mobile ALOHA
+  title: 'Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation'
+  date: '2024-01-04'
+  group: foundations
+  note: Added a mobile base and whole-body teleoperation.
+  venue: null
+  award: null
+  citations: 887
+  code: https://github.com/MarkFzp/mobile-aloha
+  project: https://mobile-aloha.github.io
+- id: '2402.10329'
+  name: UMI
+  title: 'Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots'
+  date: '2024-02-15'
+  group: foundations
+  note: Handheld grippers that collect robot data without a robot.
+  venue: RSS 2024
+  award: null
+  citations: 1000
+  code: null
+  project: https://umi-gripper.github.io
+- id: '2405.12213'
+  name: Octo
+  title: 'Octo: An Open-Source Generalist Robot Policy'
+  date: '2024-05-20'
+  group: foundations
+  note: Open generalist policy trained on 800,000 trajectories.
+  venue: RSS 2024
+  award: null
+  citations: 2721
+  code: https://github.com/octo-models/octo
+  project: https://octo-models.github.io
+- id: '2406.09246'
+  name: OpenVLA
+  title: 'OpenVLA: An Open-Source Vision-Language-Action Model'
+  date: '2024-06-13'
+  group: foundations
+  note: Open 7B VLA trained on 970,000 demonstrations.
+  venue: CoRL 2024
+  award: null
+  citations: 5477
+  code: https://github.com/openvla/openvla
+  project: https://openvla.github.io
+- id: '2410.24164'
+  name: pi0
+  title: 'π0: A Vision-Language-Action Flow Model for General Robot Control'
+  date: '2024-10-31'
+  group: foundations
+  note: Flow matching on top of a VLM for dexterous control.
+  venue: RSS 2025
+  award: null
+  citations: 4710
+  code: https://github.com/Physical-Intelligence/openpi
+  project: https://physicalintelligence.company/blog/pi0
+- id: '2301.04104'
+  name: DreamerV3
+  title: Mastering Diverse Domains through World Models
+  date: '2023-01-10'
+  group: foundations
+  note: One configuration learns over 150 tasks inside a world model.
+  venue: null
+  award: null
+  citations: 1773
+  code: https://github.com/danijar/dreamerv3
+  project: https://danijar.com/dreamerv3
+- id: '2310.16828'
+  name: TD-MPC2
+  title: 'TD-MPC2: Scalable, Robust World Models for Continuous Control'
+  date: '2023-10-25'
+  group: foundations
+  note: Latent-space planning across 104 continuous-control tasks.
+  venue: ICLR 2024
+  award: null
+  citations: 1054
+  code: null
+  project: https://tdmpc2.com

@@ -4,6 +4,7 @@ All notable changes to this repository are documented here (dates `YYYY-MM-DD`).
 
 ## [Unreleased]
 ### Added
+- Papers: 215 papers grouped into 20 scenarios, with venue, awards, citation counts and code links. The data is in `data/papers.yaml` and the page is built by `scripts/generate_papers.py`.
 - Future and market: a sourced table of the 21 largest confirmed physical-AI rounds of 2026 (Jan 1 to Dec 13, about $29B combined), with valuations, dates and caveats (NEURA's milestone-based "up to", Generalist's two tranches, Cornerstone's strategic Medtronic investment, Atoms' equity/debt mix). Physical Intelligence (~$1B, close unconfirmed) and FieldAI (~$700M term sheet) are listed separately as reported but not confirmed. Prometheus's $12B Series B and AMI Labs' $1.03B round, both held back in 0.2.0, now have sources and The AMD-World Labs acquisition is added to M&A.
 - `llms-full.txt`: the text of the 31 main pages in one file, built from the `llms.txt` index by `scripts/generate_llms_full.py` (`--check` reports when it is stale).
 - Concepts: a table of key terms (TOPS, number formats, NPU, IMC, VLA and others).

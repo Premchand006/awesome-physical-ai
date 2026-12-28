@@ -101,6 +101,8 @@ Only authoritative, useful and maintained resources are listed (links checked 20
 - [HarvardX Tiny Machine Learning](https://www.edx.org/certificates/professional-certificate/harvardx-tiny-machine-learning) - Three-course edX certificate on deploying ML to microcontrollers.
 
 ## Papers
+A longer list of 215 papers, with venue, citations and code, is in [papers by scenario](../papers/README.md).
+
 - [Cosmos World Foundation Model Platform (arXiv 2501.03575)](https://arxiv.org/abs/2501.03575) - The WFM platform paper.
 - [OpenVLA (arXiv 2406.09246)](https://arxiv.org/abs/2406.09246) - Open VLA outperforming larger closed models.
 - [Cosmos-Predict 2.5 (arXiv 2511.00062)](https://arxiv.org/abs/2511.00062) - Unified flow-based world generation.

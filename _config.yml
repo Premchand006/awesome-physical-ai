@@ -100,6 +100,8 @@ defaults:
     values: { description: "Physical AI market in numbers: IFR robot counts, market-size estimates and their scope, the largest 2026 funding rounds, and M&A, all sourced." }
   - scope: { path: "hardware-comparison/README.md" }
     values: { description: "Compare Jetson Thor, Hailo-10H, Axelera, Qualcomm, NXP and other edge-AI hardware by TOPS precision, power, memory, price and benchmark source." }
+  - scope: { path: "papers/README.md" }
+    values: { description: "215 Physical AI papers by scenario: manipulation, humanoids, driving, drones, surgery and edge inference, with venue, citations and code." }
   - scope: { path: "vla-and-world-models/README.md" }
     values: { description: "VLA, world and world-action models for robots: OpenVLA, pi0.5, GR00T, Gemini Robotics, Helix and Cosmos 3, with parameters, licenses and access." }
 

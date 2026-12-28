@@ -46,13 +46,19 @@ jobs:
       # On PRs we only verify (no push); on push/schedule we regenerate + commit.
       - name: Verify generated outputs are current (PRs)
         if: github.event_name == 'pull_request'
-        run: python scripts/generate_tables.py --check
+        run: |
+          python scripts/generate_tables.py --check
+          python scripts/generate_papers.py --check
 
       - name: Regenerate tables + picker JSON
         if: github.event_name != 'pull_request'
         run: python scripts/generate_tables.py
 
-      # Runs after the table step because it copies the hardware table.
+      - name: Regenerate papers page
+        if: github.event_name != 'pull_request'
+        run: python scripts/generate_papers.py
+
+      # Runs after the steps above because it copies their pages.
       - name: Regenerate llms-full.txt
         if: github.event_name != 'pull_request'
         run: python scripts/generate_llms_full.py
@@ -62,11 +68,11 @@ jobs:
         run: |
           git config user.name "physical-ai-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add hardware-comparison/README.md docs/picker/hardware.json llms-full.txt
+          git add hardware-comparison/README.md docs/picker/hardware.json papers/README.md llms-full.txt
           if git diff --cached --quiet; then
             echo "No generated changes to commit."
           else
-            git commit -m "chore(data): regenerate hardware table, picker JSON and llms-full.txt"
+            git commit -m "chore(data): regenerate hardware table, papers page, picker JSON and llms-full.txt"
             git push
           fi
 
