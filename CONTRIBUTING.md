@@ -19,6 +19,9 @@ A curated reference made of company and product profiles, architecture explainer
 4. Stay vendor-neutral. Note trade-offs, not just strengths.
 5. Link to the specific page, with no trailing slash. Awesome-list items use `- [Name](url) - Capitalized description.`
 
+## Adding a paper
+Papers live in `data/papers.yaml`, and `papers/README.md` is generated from it. A paper should have at least one of these: acceptance at a peer-reviewed venue, an award, strong citations for its age, or a scenario the list covers poorly. Write one plain line on what it adds, using only claims the paper makes. Link official code only. Then run `python scripts/generate_papers.py`.
+
 ## Submit
 1. Fork, create a branch (`add/<short-name>`), and keep the PR focused.
 2. Run the checks locally if you can:
