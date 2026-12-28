@@ -13,6 +13,9 @@ lang: en
 logo: /physical_ai.jpg
 image: /physical_ai.jpg
 author: Premchand006
+# Google Search Console ownership check. Keep this, or the site loses verification.
+webmaster_verifications:
+  google: Jqaw0SUHxVMW3vQxy_DWELQemMS7oFuDTfaRCgO2_dk
 github:
   repository_nwo: Premchand006/awesome-physical-ai
 
