@@ -1,7 +1,7 @@
 
-<div align="center">
+<div align="center" markdown="1">
 
-# Physical AI Field Guide [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+# Awesome Physical AI Field Guide [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 <img src="physical_ai.jpg" alt="Physical AI: sensor data flowing into an AI brain that drives quadruped robots, drones, a robotic arm, and an autonomous car" width="1024" height="562">
 
@@ -24,8 +24,7 @@ Choosing a board? The [hardware picker](https://premchand006.github.io/awesome-p
 
 ---
 
-> [!NOTE]
-> Content last reviewed: 2026-11-30 (see [CHANGELOG](CHANGELOG.md)). Specs and company status in this field change every month. Every TOPS figure here is a peak vendor claim at a stated precision (INT4, INT8 and FP4 are *not* comparable), and only a handful of parts have independent third-party benchmarks, which are flagged inline. Recent changes: Hailo is now part of Microchip (acquisition closed Sep 21, 2026); Groq is now an inference cloud with its LPU IP licensed to NVIDIA (DOJ probe reported Sep 2026); Blaize is under DOJ/SEC inquiry; Ambarella is in reported talks with NXP (no deal announced); Axelera Europa has shipped since Sep 15, 2026. See the [renames and deprecations page](https://github.com/Premchand006/awesome-embedded-ai-stack/blob/main/renames-and-deprecations.md).
+> Content last reviewed: 2026-11-30; Jetson and accelerator prices updated 2026-12-28 (see [CHANGELOG](CHANGELOG.md)). Specs and company status in this field change every month. Every TOPS figure here is a peak vendor claim at a stated precision (INT4, INT8 and FP4 are *not* comparable), and only a handful of parts have independent third-party benchmarks, which are flagged inline. Recent changes: Hailo is now part of Microchip (acquisition closed Sep 21, 2026); Groq is now an inference cloud with its LPU IP licensed to NVIDIA (DOJ probe reported Sep 2026); Blaize is under DOJ/SEC inquiry; Ambarella is in reported talks with NXP (no deal announced); Axelera Europa has shipped since Sep 15, 2026. See the [renames and deprecations page](https://github.com/Premchand006/awesome-embedded-ai-stack/blob/main/renames-and-deprecations.md).
 
 ## Contents
 
@@ -144,7 +143,7 @@ What really separates these chips is how each one deals with the "memory wall". 
 | Structural dataflow | Hailo, MemryX, Blaize, NXP Ara | map layers to physical nodes and stream data on-chip |
 | Reconfigurable dataflow | Renesas (DRP-AI) | rewire the accelerator fabric for each layer at run time |
 | Digital in-memory (D-IMC) | Axelera | multiply-accumulate inside SRAM (digital) |
-| Analog in-memory | EnCharge, Mythic | math in the analog domain; weights on-chip |
+| Analog in-memory | EnCharge, Mythic | math in the analog domain, inside the memory array |
 | Event-based neuromorphic | BrainChip (Akida) | compute only when input events change |
 | Deterministic LPU | Groq | the compiler schedules every operation; no caches |
 | RISC-V tensor grid | Tenstorrent | open, programmable RISC-V and matrix cores |

@@ -1,6 +1,6 @@
-# Physical AI Field Guide
+# Awesome Physical AI Field Guide
 
-> A vendor-neutral field guide to Physical AI: the companies, chips, and models building machines that perceive, reason, and act in the physical world. It has 22 company profiles, ten chip architecture categories, hardware comparison tables, and coverage of vision-language-action (VLA) and world models. Content last reviewed 2026-11-30; funding rounds updated 2026-12-13. Licensed CC BY 4.0.
+> A vendor-neutral field guide to Physical AI: the companies, chips, and models building machines that perceive, reason, and act in the physical world. It has 22 company profiles, ten chip architecture categories, hardware comparison tables, and coverage of vision-language-action (VLA) and world models. Content last reviewed 2026-11-30; funding rounds updated 2026-12-13; prices updated 2026-12-28. Licensed CC BY 4.0.
 
 TOPS figures are peak vendor claims at the stated precision unless a page marks them as independent or audited. INT4, INT8, and FP4 figures are not comparable. When quoting a number, keep its precision and its vendor or independent label.
 

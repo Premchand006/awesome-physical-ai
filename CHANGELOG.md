@@ -9,12 +9,21 @@ All notable changes to this repository are documented here (dates `YYYY-MM-DD`).
 - Concepts: a table of key terms (TOPS, number formats, NPU, IMC, VLA and others).
 
 ### Changed
+- The guide's title is now "Awesome Physical AI Field Guide".
+- The `data` workflow also rebuilds `llms-full.txt` when a page changes on `main`.
 - `llms.txt` now links to the GitHub Pages site instead of GitHub file views, with shorter descriptions and a note on quoting TOPS figures.
 - Root README: "Two market groups" is now "Three market groups", matching the diagram and the company index, and the opening questions are answered directly. Reworded the openings of the VLA page and five company pages so they make sense on their own.
 - Hailo acquisition: cites Microchip's own press release instead of the Nasdaq copy.
 - The README links to the hardware picker above the first section.
 - Rewrote the prose across the repo in plainer language: removed em dashes, emoji headings and badges, heavy bold, and promotional phrasing. The generated hardware table now labels sources as "independent" or "vendor" and GenAI support as "yes" or "no".
 - `data` workflow: the rolling "Stale data check" issue is now opened only when something is stale, and closed automatically when nothing is. `scripts/staleness.py` writes `stale_count` to `GITHUB_OUTPUT`.
+
+### Fixed
+- Prices: NVIDIA raised Jetson prices in July 2026 (AGX Thor dev kit $5,499, T4000 $2,999 at 1k units, Orin Nano Super $399). The Raspberry Pi AI HAT+ 2 is now $200. Added prices for Hailo-10H, DeepX DX-M1 and Axelera Metis.
+- The Hailo-8 M.2 price was really the price of the Raspberry Pi AI HAT+. It is now $169.
+- EnCharge EN100: the M.2 card has up to 68 GB/s of memory bandwidth (272 GB/s is the four-chip PCIe card), and the architecture page no longer says all its weights stay on-chip.
+- Jetson T4000 power range is 40-70 W, not 40-75 W.
+- Website: the homepage header and the diagrams now render, and each page has its own search description.
 
 ### Planned
 - Add independent third-party benchmarks for Axelera, SiMa, DeepX, and EnCharge as they are published. *(As of 2026-11-30 the only one is a hobbyist power study of Axelera Metis on Hackster; no MLPerf edge submissions from these vendors were found.)*

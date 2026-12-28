@@ -1,6 +1,6 @@
-# Physical AI Field Guide
+# Awesome Physical AI Field Guide
 
-> A vendor-neutral field guide to Physical AI: the companies, chips, and models building machines that perceive, reason, and act in the physical world. It has 22 company profiles, ten chip architecture categories, hardware comparison tables, and coverage of vision-language-action (VLA) and world models. Content last reviewed 2026-11-30; funding rounds updated 2026-12-13. Licensed CC BY 4.0.
+> A vendor-neutral field guide to Physical AI: the companies, chips, and models building machines that perceive, reason, and act in the physical world. It has 22 company profiles, ten chip architecture categories, hardware comparison tables, and coverage of vision-language-action (VLA) and world models. Content last reviewed 2026-11-30; funding rounds updated 2026-12-13; prices updated 2026-12-28. Licensed CC BY 4.0.
 
 TOPS figures are peak vendor claims at the stated precision unless a page marks them as independent or audited. INT4, INT8, and FP4 figures are not comparable. When quoting a number, keep its precision and its vendor or independent label.
 
@@ -101,7 +101,7 @@ What really separates these chips is how each one deals with the "memory wall". 
 | Structural dataflow | Hailo, MemryX, Blaize, NXP Ara | map layers to physical nodes and stream data on-chip |
 | Reconfigurable dataflow | Renesas (DRP-AI) | rewire the accelerator fabric for each layer at run time |
 | Digital in-memory (D-IMC) | Axelera | multiply-accumulate inside SRAM (digital) |
-| Analog in-memory | EnCharge, Mythic | math in the analog domain; weights on-chip |
+| Analog in-memory | EnCharge, Mythic | math in the analog domain, inside the memory array |
 | Event-based neuromorphic | BrainChip (Akida) | compute only when input events change |
 | Deterministic LPU | Groq | the compiler schedules every operation; no caches |
 | RISC-V tensor grid | Tenstorrent | open, programmable RISC-V and matrix cores |
@@ -307,7 +307,7 @@ Used by Hailo, MemryX, Blaize (GSP) and NXP Ara (the former Kinara discrete NPU)
 Used by Axelera (Metis, Europa). Multiply-accumulate happens inside the SRAM array in the digital domain, which gets around the memory wall without the noise problems of analog designs. Throughput per watt and per dollar is high for dense vision. The toolchains are newer, and on-chip SRAM limits model size.
 
 #### 5. Analog in-memory computing
-Used by EnCharge (charge-domain) and Mythic (embedded flash). The math happens in the analog domain inside the memory cells, by summing charge or current, and all weights stay on-chip. This could give the best energy efficiency of any approach: Mythic claims ~120 TOPS/W for a next-generation part, and EnCharge claims ~20× the performance per watt of digital accelerators. Analog precision and calibration have always been the hard part, and EnCharge's charge-domain design targets exactly that. Both companies' headline numbers are vendor claims with no independent benchmark yet.
+Used by EnCharge (charge-domain) and Mythic (embedded flash). The math happens in the analog domain inside the memory cells, by summing charge or current. Mythic keeps all weights on-chip in flash. EnCharge computes in on-chip RAM and adds LPDDR on the card, 32 GB on the EN100 M.2 ([EN100 product page](https://en100.enchargeai.com)), so larger models do not have to fit on the chip. This could give the best energy efficiency of any approach: Mythic claims ~120 TOPS/W for a next-generation part, and EnCharge claims ~20× the performance per watt of digital accelerators. Analog precision and calibration have always been the hard part, and EnCharge's charge-domain design targets exactly that. Both companies' headline numbers are vendor claims with no independent benchmark yet.
 
 #### 6. Deterministic LPU
 Used by Groq, whose LPU IP is now licensed to NVIDIA; Groq itself runs an inference cloud. The chip has no caches, no branch predictors and no out-of-order execution. The compiler schedules every operation and data movement ahead of time, so latency is fully predictable, and large-model inference latency is the lowest in this list. On-chip SRAM is small, so a big model is split across many chained cards.
@@ -386,15 +386,17 @@ All figures are vendor-claimed; none had an independent hands-on benchmark as of
 #### Edge platforms (host + accelerator)
 | Platform | AI perf (vendor) | Precision | Memory | Power | Price | Status (Nov 2026) |
 |---|---|---|---|---|---|---|
-| [NVIDIA](https://premchand006.github.io/awesome-physical-ai/companies/nvidia.html) Jetson AGX Thor | up to 2,070 TFLOPS (sparse) | FP4 | 128 GB | 40-130 W | $3,499 dev kit | shipping |
-| [NVIDIA](https://premchand006.github.io/awesome-physical-ai/companies/nvidia.html) Jetson T4000 (module) | ~1,200 TFLOPS | FP4 | 64 GB | 40-75 W | $1,999 at 1k units | available (Jan 2026) |
+| [NVIDIA](https://premchand006.github.io/awesome-physical-ai/companies/nvidia.html) Jetson AGX Thor | up to 2,070 TFLOPS (sparse) | FP4 | 128 GB | 40-130 W | $5,499 dev kit | shipping |
+| [NVIDIA](https://premchand006.github.io/awesome-physical-ai/companies/nvidia.html) Jetson T4000 (module) | ~1,200 TFLOPS | FP4 | 64 GB | 40-70 W | $2,999 at 1k units | available (Jan 2026) |
 | [NVIDIA](https://premchand006.github.io/awesome-physical-ai/companies/nvidia.html) Jetson T3000 (module) | 865 TFLOPS (sparse) | FP4 | 32 GB LPDDR5X | not confirmed | not announced | announced; ships Q1 2027 |
 | [NVIDIA](https://premchand006.github.io/awesome-physical-ai/companies/nvidia.html) Jetson T2000 (module) | 400 TFLOPS (sparse) | FP4 | 16 GB | not specified | not announced | announced; ships Q1 2027 |
-| [NVIDIA](https://premchand006.github.io/awesome-physical-ai/companies/nvidia.html) Jetson Orin Nano Super | 67 TOPS | INT8 (sparse) | 8 GB | 7-25 W | $249 | shipping |
+| [NVIDIA](https://premchand006.github.io/awesome-physical-ai/companies/nvidia.html) Jetson Orin Nano Super | 67 TOPS | INT8 (sparse) | 8 GB | 7-25 W | $399 | shipping |
 | [NVIDIA](https://premchand006.github.io/awesome-physical-ai/companies/nvidia.html) Jetson Orin Nano 2 | 78 TOPS | precision not stated | 8 GB | ~9 W claimed (Super-level perf) | not announced | announced; H1 2027 |
 | [Qualcomm](https://premchand006.github.io/awesome-physical-ai/companies/qualcomm.html) Dragonwing IQ10 reference design | 700 TOPS | precision not stated | n/a | not published | n/a | commercially available Sep 2026 |
 | [Horizon / D-Robotics](https://premchand006.github.io/awesome-physical-ai/companies/horizon-robotics.html) RDK S100P | 128 TOPS | INT8-equivalent | 24 GB LPDDR5 | board supply up to 150 W (not SoC power) | $899 | available (China focus) |
-| Raspberry Pi 5 + AI HAT+ 2 (Hailo-10H) | 40 TOPS | INT4 | 8 GB on HAT (LPDDR4X or LPDDR5; sources conflict) | ~2.5 W (NPU) | $130 at launch + Pi (one later report says $200; unverified) | shipping |
+| Raspberry Pi 5 + AI HAT+ 2 (Hailo-10H) | 40 TOPS | INT4 | 8 GB on HAT (LPDDR4X or LPDDR5; sources conflict) | ~2.5 W (NPU) | $200 + Pi ($130 at launch) | shipping |
+
+Prices were checked on 2026-12-28 for Jetson and the AI HAT+ 2. NVIDIA raised Jetson prices in July 2026 ([CNX Software, Jul 22, 2026](https://www.cnx-software.com/2026/07/22/nvidia-increases-the-price-of-jetson-modules-and-devkits-by-up-to-101/); current list: [NVIDIA Jetson FAQ](https://developer.nvidia.com/embedded/faq)). The AI HAT+ 2 went up in April 2026 ([The Register](https://www.theregister.com/on-prem/2026/04/01/prices-hiked-on-most-raspberry-pi-4-and-5-variants/5222785)) and is listed at $200 by [PiShop.us](https://www.pishop.us/product/raspberry-pi-ai-hat-2).
 
 Sources for the new 2026 rows: [CNX Software (T3000/T2000)](https://www.cnx-software.com/2026/07/16/nvidia-jetson-t2000-and-t3000-modules-for-edge-ai-and-robotics-applications/); [HPCwire (Orin Nano 2)](https://www.hpcwire.com/off-the-wire/nvidia-unveils-jetson-orin-nano-2-for-robotics-and-edge-ai/); [NVIDIA IR (T4000)](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Releases-New-Physical-AI-Models-as-Global-Partners-Unveil-Next-Generation-Robots/default.aspx); [HotHardware (IQ10)](https://hothardware.com/news/qualcomm-unveils-dragonwing-iq10); [CNX Software (RDK S100P)](https://www.cnx-software.com/?p=176441); [CNX Software (AI HAT+ 2)](https://www.cnx-software.com/2026/01/15/raspberry-pi-ai-hat-2-targets-generative-ai-llm-vlm-with-hailo-10h-accelerator/).
 
@@ -415,21 +417,21 @@ Edit the YAML, not this block. Parts enter the YAML only when both a power figur
 
 | Part | Vendor | AI perf (peak) | Power | Memory | GenAI | Price | Status | Src |
 |---|---|---|---|---|---|---|---|---|
-| NVIDIA Jetson AGX Thor (Dev Kit) | NVIDIA | 2070 TFLOPS (FP4) | 40-130 W | 128 GB LPDDR5X | yes | $3499 | available | vendor |
-| NVIDIA Jetson Orin Nano Super (Dev Kit) | NVIDIA | 67 TOPS (INT8-sparse) | 7-25 W | 8 GB LPDDR5, 102 GB/s | yes | $249 | available | vendor |
-| NVIDIA Jetson T4000 (module) | NVIDIA | 1200 TFLOPS (FP4) | 40-75 W | 64 GB | yes | $1999 | available | vendor |
-| Raspberry Pi 5 + AI HAT+ 2 (Hailo-10H) | Raspberry Pi | 40 TOPS (INT4) | 2-3 W | 8 GB on HAT (LPDDR4X or LPDDR5; sources conflict) + Pi RAM | yes | $130 | available | independent |
-| Hailo-10H (discrete M.2) | Hailo (Microchip) | 40 TOPS (INT4) | 2-3 W | 4-8 GB on-module LPDDR4X | yes | n/a | available | independent |
-| Hailo-8 (discrete M.2) | Hailo (Microchip) | 26 TOPS (INT8) | 2-3 W | on-chip (no external DRAM) | no | $110 | available | independent |
-| SiMa.ai Modalix (MLSoC) | SiMa.ai | 50 TOPS (BF16+INT8/16) | 5-10 W | 8-32 GB LPDDR5 on module | yes | $349 | available | vendor |
-| Axelera Metis (M.2 / PCIe) | Axelera | 214 TOPS (INT8) | 8-40 W | on-card | no | n/a | available | independent |
+| NVIDIA Jetson AGX Thor (Dev Kit) | NVIDIA | 2070 TFLOPS (FP4) | 40-130 W | 128 GB LPDDR5X | yes | $5,499 | available | vendor |
+| NVIDIA Jetson Orin Nano Super (Dev Kit) | NVIDIA | 67 TOPS (INT8-sparse) | 7-25 W | 8 GB LPDDR5, 102 GB/s | yes | $399 | available | vendor |
+| NVIDIA Jetson T4000 (module) | NVIDIA | 1200 TFLOPS (FP4) | 40-70 W | 64 GB | yes | $2,999 (1k units) | available | vendor |
+| Raspberry Pi 5 + AI HAT+ 2 (Hailo-10H) | Raspberry Pi | 40 TOPS (INT4) | 2-3 W | 8 GB on HAT (LPDDR4X or LPDDR5; sources conflict) + Pi RAM | yes | $200 (HAT only) | available | independent |
+| Hailo-10H (discrete M.2) | Hailo (Microchip) | 40 TOPS (INT4) | 2-3 W | 4-8 GB on-module LPDDR4X | yes | $229 (8 GB) | available | independent |
+| Hailo-8 (discrete M.2) | Hailo (Microchip) | 26 TOPS (INT8) | 2-3 W | on-chip (no external DRAM) | no | $169 | available | independent |
+| SiMa.ai Modalix (MLSoC) | SiMa.ai | 50 TOPS (BF16+INT8/16) | 5-10 W | 8-32 GB LPDDR5 on module | yes | $349 (8 GB SoM, 1k units) | available | vendor |
+| Axelera Metis (M.2 / PCIe) | Axelera | 214 TOPS (INT8) | 8-40 W | on-card | no | from €264.95 (M.2) or €348.95 (PCIe) | available | independent |
 | Axelera Europa (PCIe) | Axelera | 629 TOPS (INT8) | 45 W | 64 GB per AIPU + 128 MB on-chip L2 SRAM | yes | n/a | available | vendor |
 | Blaize GSP (El Cano) | Blaize | 16 TOPS (INT8) | 7 W | on-module | no | n/a | available | vendor |
-| DeepX DX-M1 | DeepX | 25 TOPS (INT8) | 3-5 W | 4 GB LPDDR5 | no | n/a | available | independent |
+| DeepX DX-M1 | DeepX | 25 TOPS (INT8) | 3-5 W | 4 GB LPDDR5 | no | $139 | available | independent |
 | MemryX MX3 (4-chip M.2) | MemryX | 24 TOPS (4/8/16-bit+BF16) | 6-8 W | on-chip (~42M params, no external DRAM) | no | $149 | available | independent |
 | Mythic M1076 AMP (analog) | Mythic | 25 TOPS (analog) | 3 W | up to 80M weights on-chip | no | n/a | available | vendor |
-| EnCharge EN100 (M.2) | EnCharge | 200 TOPS (analog-charge; bit-precision not stated by vendor) | 8-9 W | 32 GB LPDDR (272 GB/s) | yes | n/a | samples | vendor |
-| EnCharge EN100 (PCIe, 4 NPUs) | EnCharge | 1 PetaOPS (analog-charge; bit-precision not stated by vendor) | 40 W | 128 GB LPDDR | yes | n/a | samples | vendor |
+| EnCharge EN100 (M.2) | EnCharge | 200 TOPS (analog-charge; bit-precision not stated by vendor) | 8-9 W | 32 GB LPDDR (up to 68 GB/s) | yes | n/a | samples | vendor |
+| EnCharge EN100 (PCIe, 4 NPUs) | EnCharge | 1 PetaOPS (analog-charge; bit-precision not stated by vendor) | 40 W | 128 GB LPDDR (272 GB/s total) | yes | n/a | samples | vendor |
 | Ambarella N1-655 (CVflow SoC) | Ambarella | 12 streams (VLM-mixed) | 15-20 W | system | yes | n/a | available | vendor |
 
 > Src: "independent" means a third party benchmarked the part; "vendor" means the figure is the vendor's own claim. AI perf is a peak figure at the stated precision, and INT4, INT8 and FP4 are not comparable. `samples` means announced or sampling, not generally shipping.
@@ -797,11 +799,11 @@ All figures are vendor-claimed.
 
 | Product | AI perf | Precision | Memory | Power | Price | Status |
 |---|---|---|---|---|---|---|
-| Jetson AGX Thor / T5000 | up to 2,070 TFLOPS (sparse) | FP4 | 128 GB LPDDR5X | 40-130 W | $3,499 dev kit (~$2,999 module) | shipping (GA Aug 2025) |
-| Jetson T4000 (module) | ~1,200 TFLOPS | FP4 | 64 GB | 40-75 W | $1,999 at 1k units ([NVIDIA IR, CES 2026](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Releases-New-Physical-AI-Models-as-Global-Partners-Unveil-Next-Generation-Robots/default.aspx)) | available (Jan 2026) |
+| Jetson AGX Thor / T5000 | up to 2,070 TFLOPS (sparse) | FP4 | 128 GB LPDDR5X | 40-130 W | $5,499 dev kit; T5000 module $4,999 at 1k units ([NVIDIA Jetson FAQ](https://developer.nvidia.com/embedded/faq)) | shipping (GA Aug 2025) |
+| Jetson T4000 (module) | ~1,200 TFLOPS | FP4 | 64 GB | 40-70 W ([NVIDIA blog](https://developer.nvidia.com/blog/accelerate-ai-inference-for-edge-and-robotics-with-nvidia-jetson-t4000-and-nvidia-jetpack-7-1/)) | $2,999 at 1k units ([NVIDIA Jetson FAQ](https://developer.nvidia.com/embedded/faq)) | available (Jan 2026) |
 | Jetson T3000 (module) | 865 TFLOPS (sparse) | FP4 | 32 GB LPDDR5X, 273 GB/s | not confirmed (CNX: ~half of T5000) | not announced | announced Jul 15, 2026; ships Q1 2027 |
 | Jetson T2000 (module) | 400 TFLOPS (sparse) | FP4 | 16 GB, 137 GB/s | not specified | not announced | announced Jul 15, 2026; ships Q1 2027 |
-| Jetson Orin Nano Super | 67 TOPS | INT8 (sparse) | 8 GB | 7-25 W | $249 | shipping |
+| Jetson Orin Nano Super | 67 TOPS | INT8 (sparse) | 8 GB | 7-25 W | $399 | shipping |
 | Jetson Orin Nano 2 | 78 TOPS | precision not stated | 8 GB | ~9 W claimed for Super-level performance | not announced | announced Aug 25, 2026; H1 2027 |
 | Jetson AGX Orin | up to 275 TOPS | INT8 | 32/64 GB | 15-60 W | $$$ | shipping |
 
@@ -813,11 +815,12 @@ The T3000 (1,536-core Blackwell GPU, 8-core Neoverse-V3AE, 25 GbE) and T2000 (1,
 CUDA (parallel compute), TensorRT (inference optimization), DeepStream (GStreamer-based video analytics), Isaac ROS (GPU-accelerated ROS 2 via NITROS), Holoscan (low-latency sensor AI), and Cosmos world foundation models. JetPack 7.2.1 is current and adds T3000 support (per [CNX Software](https://www.cnx-software.com/2026/07/16/nvidia-jetson-t2000-and-t3000-modules-for-edge-ai-and-robotics-applications/)). Docs: [developer.nvidia.com/embedded/jetson-modules](https://developer.nvidia.com/embedded/jetson-modules) · [Jetson AI Lab](https://www.jetson-ai-lab.com/).
 
 #### News (2025-2026)
-- Aug 2025: Jetson AGX Thor reached general availability at $3,499; Boston Dynamics' all-electric Atlas runs Thor. *(NVIDIA Newsroom, Aug 2025.)*
+- Aug 2025: Jetson AGX Thor reached general availability at $3,499 (now $5,499); Boston Dynamics' all-electric Atlas runs Thor. *(NVIDIA Newsroom, Aug 2025.)*
 - Dec 2025: NVIDIA struck a deal to license Groq's LPU architecture and acqui-hire its team, reported at $17B (Reuters/NYT) to $20B (other outlets) (see [datacenter-context.md](https://premchand006.github.io/awesome-physical-ai/companies/datacenter-context.html)). Framing is contested; after a U.S. Senate inquiry (~Mar 2026), a DOJ probe was reported on Sep 9, 2026 ([The Star/Reuters](https://www.thestar.com.my/tech/tech-news/2026/09/10/us-doj-probes-nvidia039s-licensing-deal-with-ai-startup-groq-nyt-reports)).
 - Jan 2026 (CES): Jetson T4000 available at $1,999 (1k units) alongside new Physical-AI models. *([NVIDIA IR](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Releases-New-Physical-AI-Models-as-Global-Partners-Unveil-Next-Generation-Robots/default.aspx).)*
 - Apr 2026: Isaac GR00T N1.7 (3B, Cosmos-Reason2-2B backbone), the first GR00T release with a commercial-use license. *([GitHub releases](https://github.com/NVIDIA/Isaac-GR00T/releases).)*
 - Jun 1, 2026: Cosmos 3, a single open "omnimodel" for reasoning, world generation and action prediction, under OpenMDW 1.1. *([NVIDIA Newsroom](https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai).)*
+- Jul 2026: NVIDIA raised prices across the Jetson line without an announcement. The AGX Thor dev kit went from $3,499 to $5,499, the T4000 module from $1,999 to $2,999 (1k units) and the Orin Nano Super kit from $249 to $399. *([CNX Software, Jul 22, 2026](https://www.cnx-software.com/2026/07/22/nvidia-increases-the-price-of-jetson-modules-and-devkits-by-up-to-101/).)*
 - Jul 15, 2026: Jetson T3000 / T2000 announced for Q1 2027. *([CNX Software](https://www.cnx-software.com/2026/07/16/nvidia-jetson-t2000-and-t3000-modules-for-edge-ai-and-robotics-applications/).)*
 - Aug 25, 2026: Jetson Orin Nano 2 announced for H1 2027. *([HPCwire](https://www.hpcwire.com/off-the-wire/nvidia-unveils-jetson-orin-nano-2-for-robotics-and-edge-ai/).)*
 - Sep 16, 2026: Jetson AGX Thor posted the first MLPerf Inference v6.1 Edge Agentic result (audited, vendor-submitted): 52.33 output tok/s, 247 ms median TTFT, 87.94% BFCL accuracy on Qwen3.6-27B (NVFP4) with TensorRT Edge-LLM. The workload finished 6.4× faster than a llama.cpp reference run on the same hardware. *([NVIDIA Technical Blog](https://developer.nvidia.com/blog/tensorrt-edge-llm-completes-the-mlperf-edge-agentic-benchmark-6-4x-faster-on-jetson-agx-thor/).)*
@@ -944,7 +947,7 @@ Hailo's structural dataflow design compiles a neural network directly onto the s
 | Hailo-8L | 13 TOPS | INT8 | on-chip | low | entry level |
 | Hailo-10H | 40 / 20 TOPS | INT4 / INT8 | 4/8 GB on-module | ~2.5 W typ | GenAI; GA Jul 22, 2025; AEC-Q100 G2 |
 
-The Hailo-10H powers the Raspberry Pi AI HAT+ 2 (launched Jan 15, 2026). Sources conflict on two details: price ($130 at launch per [CNX Software](https://www.cnx-software.com/2026/01/15/raspberry-pi-ai-hat-2-targets-generative-ai-llm-vlm-with-hailo-10h-accelerator/); one later summary reports $200 on the product page, unverified) and on-board memory type (LPDDR4X per [Heise](https://heise.de/-11136612); LPDDR5 per Jeff Geerling's PCIe device database).
+The Hailo-10H powers the Raspberry Pi AI HAT+ 2 (launched Jan 15, 2026). It launched at $130 ([CNX Software](https://www.cnx-software.com/2026/01/15/raspberry-pi-ai-hat-2-targets-generative-ai-llm-vlm-with-hailo-10h-accelerator/)) and was listed at $200 by [PiShop.us](https://www.pishop.us/product/raspberry-pi-ai-hat-2) on 2026-12-28. Bare Hailo-8 M.2 modules were $169 at [Electromaker](https://www.electromaker.io/blog/article/hailo-8-vs-hailo-8l-vs-hailo-10h-which-ai-accelerator-should-you-buy). Sources conflict on the on-board memory type (LPDDR4X per [Heise](https://heise.de/-11136612); LPDDR5 per Jeff Geerling's PCIe device database).
 
 #### Software stack
 Hailo AI Software Suite: HailoRT (runtime), TAPPAS (GStreamer pipelines), Hailo Dataflow Compiler, Hailo Model Zoo; integrates TF/PyTorch/ONNX/Keras on x86/ARM hosts. Suite: [hailo.ai/products/hailo-software/hailo-ai-software-suite](https://hailo.ai/products/hailo-software/hailo-ai-software-suite/) · GitHub: [github.com/hailo-ai](https://github.com/hailo-ai). No Suite release notes dated Jun-Nov 2026 were found in the 2026-11-30 review.
@@ -990,7 +993,7 @@ The MLSoC integrates a Machine Learning Accelerator (MLA), Arm application cores
 | Modalix M50/M100/M200 | 50 TOPS (M50) | BF16 + INT8/INT16 | <10 W | multimodal/GenAI; in production (TSMC 6 nm) |
 | Next-gen Modalix (roadmap) | 1,000 TOPS target | precision not stated | n/a | vendor roadmap; new hardware H1 2028 |
 
-A system-on-module (with Enclustra) was announced March 10, 2025. SiMa claims "2× the performance at one-fifth the power" of Jetson Orin, a vendor claim with no independent verification ([SiliconANGLE](https://siliconangle.com/2026/09/28/physical-ai-custom-chip-producer-sima-ai-raises-150m-at-1-45b-valuation/)).
+A system-on-module (with Enclustra) was announced March 10, 2025. At launch in Aug 2025 the Modalix module cost $349 (8 GB) or $599 (32 GB) at 1k units, and the DevKit $1,499 ([SiMa.ai](https://sima.ai/press-release/sima-ai-next-gen-platform-for-physical-ai-in-production)). No later price change was found. SiMa claims "2× the performance at one-fifth the power" of Jetson Orin, a vendor claim with no independent verification ([SiliconANGLE](https://siliconangle.com/2026/09/28/physical-ai-custom-chip-producer-sima-ai-raises-150m-at-1-45b-valuation/)).
 
 #### Software stack
 Palette (full SDK) plus Edgematic, a no-code/low-code builder, on the unified SiMa.ai ONE platform; emphasizes "push-button" porting of existing pipelines. Palette Neat (2026) is what the vendor calls an "industry-first agentic development environment for Physical AI." GitHub: [github.com/sima-ai](https://github.com/sima-ai).
@@ -1028,6 +1031,8 @@ Digital In-Memory Computing performs multiply-accumulate operations within SRAM 
 |---|---|---|---|---|---|
 | Metis AIPU | up to 214 TOPS (1-chip) / 856 TOPS (4-chip) | INT8 (~15 TOPS/W claimed) | n/a | card-level | M.2 / PCIe |
 | Europa AIPU | 629 TOPS per AIPU | INT8 | 64 GB per AIPU + 128 MB L2 SRAM | 45 W TDP per AIPU | 8 cores + 16 RISC-V vector cores; shipping since Sep 15, 2026 as the half-height Edge 232p PCIe card and a 4-AIPU server card, validated in Dell XE5 and Supermicro 111AD ([StorageReview](https://www.storagereview.com/news/axelera-europa-ships-629-tops-at-45w-per-aipu-in-validated-dell-xe5-and-supermicro-servers); [Network World](https://www.networkworld.com/article/4222841/axelera-europa-targets-enterprise-data-centers-with-far-more-efficient-ai.html)) |
+
+On 2026-12-28 the [Axelera store](https://store.axelera.ai) listed Metis from €264.95 (M.2) and €348.95 (PCIe), and the 4-chip PCIe card from €1,649.95.
 
 All figures are vendor-claimed. One outlet's "shipping in volume" description has no published volumes behind it.
 
@@ -1112,7 +1117,7 @@ A heterogeneous NPU paired with IQ8 "intelligent quantization", which DeepX clai
 | DX-H1 | server-class | higher | card | data-center edge |
 | DX-M2 | no TOPS or precision published | ~5 W target (LLM/VLM workloads) | n/a | design complete Nov 2026; Samsung 2 nm; first silicon Mar 2027 |
 
-Vendor Model Zoo cites 3,523 FPS MobileNetV2, 1,186 FPS ResNet50, 366 FPS YOLOv8L. The Radxa AICore DX-M1 module is listed at ~$187.
+Vendor Model Zoo cites 3,523 FPS MobileNetV2, 1,186 FPS ResNet50, 366 FPS YOLOv8L. The 4 GB DX-M1 M.2 module was $139 at [DFRobot](https://www.dfrobot.com/product-3018.html) on 2026-12-28. The Radxa AICore DX-M1 module is listed at ~$187.
 
 DX-M2 timing (sources conflict): Bloomberg (Nov 13, 2026) reports a >$100M program with first silicon by Mar 2027 and customer evaluations and mass manufacturing in 2028 ([Bloomberg](https://www.bloomberg.com/news/articles/2026-11-13/deepx-bets-100-million-on-new-ai-chip-using-samsung-technology)); a BigGo summary gives samples in Q2 2027 and initial volume in Q4 2027, with full mass production in 2028 ([BigGo Finance](https://finance.biggo.com/news/cf11447e-b8d0-4c0a-810d-c179b0f7bbc9)). Plan for a late-2027-to-2028 window.
 
@@ -1233,8 +1238,8 @@ EnCharge's IMC uses metal-wire switched-capacitor (charge-based) compute rather 
 #### Flagship products (verified)
 | Product | AI perf | Precision | Power | Memory | Notes |
 |---|---|---|---|---|---|
-| EN100 (M.2) | 200+ TOPS | precision not stated by vendor (analog charge-domain) | 8.25 W | 32 GB LPDDR (272 GB/s) | for laptops; single chip |
-| EN100 (PCIe) | ~1 PetaOPS | precision not stated by vendor | higher | n/a | 4 NPUs; workstation |
+| EN100 (M.2) | 200+ TOPS | precision not stated by vendor (analog charge-domain) | 8.25 W | 32 GB LPDDR (up to 68 GB/s) ([EN100 product page](https://en100.enchargeai.com)) | for laptops; single chip |
+| EN100 (PCIe) | ~1 PetaOPS | precision not stated by vendor | up to 40 W | 128 GB LPDDR (272 GB/s total) | 4 NPUs; workstation |
 
 ~30 TOPS/mm² density (vendor figure). The launch materials do not state the bit-precision behind the TOPS figure ([Business Wire, May 29, 2025](https://www.businesswire.com/news/home/20250529108055/en/EnCharge-AI-Announces-EN100-First-of-its-Kind-AI-Accelerator-for-On-Device-Computing)); treat it as not comparable to INT8 or INT4 figures from digital parts.
 
