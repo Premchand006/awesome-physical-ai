@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+{% comment %} Based on the jekyll-theme-primer layout. Changes: the site name is not an h1 (each page has its own),
+plus section links, breadcrumbs and a "last updated" date. {% endcomment %}
+{% seo %}
+    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
+    {% include head-custom.html %}
+    {% include structured-data.html %}
+  </head>
+  <body>
+    <div class="container-lg px-3 my-5 markdown-body">
+      <nav aria-label="Main" class="border-bottom pb-2 mb-4">
+        <strong><a href="{{ "/" | relative_url }}">{{ site.title }}</a></strong><br>
+        {% for item in site.nav %}<a href="{{ item.url | relative_url }}">{{ item.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}
+      </nav>
+      {% if page.url contains "/companies/" and page.url != "/companies/" %}
+      <nav aria-label="Breadcrumb"><a href="{{ "/" | relative_url }}">Home</a> / <a href="{{ "/companies/" | relative_url }}">Companies</a> / {{ page.crumb | default: page.title }}</nav>
+      {% endif %}
+
+      {{ content }}
+
+      {% assign dates = site.data.page_dates[page.path] %}
+      <footer class="border-top mt-5 pt-3">
+        {% if dates %}Last updated <time datetime="{{ dates.modified }}">{{ dates.modified }}</time>. {% endif %}{% github_edit_link "Improve this page" %}.
+      </footer>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script>anchors.add();</script>
+  </body>
+</html>

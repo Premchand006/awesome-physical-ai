@@ -7,6 +7,8 @@ All notable changes to this repository are documented here (dates `YYYY-MM-DD`).
 - Papers: 215 papers grouped into 20 scenarios, with venue, awards, citation counts and code links. The data is in `data/papers.yaml` and the page is built by `scripts/generate_papers.py`.
 - Future and market: a sourced table of the 21 largest confirmed physical-AI rounds of 2026 (Jan 1 to Dec 13, about $29B combined), with valuations, dates and caveats (NEURA's milestone-based "up to", Generalist's two tranches, Cornerstone's strategic Medtronic investment, Atoms' equity/debt mix). Physical Intelligence (~$1B, close unconfirmed) and FieldAI (~$700M term sheet) are listed separately as reported but not confirmed. Prometheus's $12B Series B and AMI Labs' $1.03B round, both held back in 0.2.0, now have sources and The AMD-World Labs acquisition is added to M&A.
 - `llms-full.txt`: the text of the 31 main pages in one file, built from the `llms.txt` index by `scripts/generate_llms_full.py` (`--check` reports when it is stale).
+- Website: section links, breadcrumbs, a "last updated" date and a social preview image on every page, plus structured data for articles, breadcrumbs and the hardware dataset. `sitemap.xml` now has dates, taken from git by `scripts/generate_page_dates.py`.
+- Hardware comparison: a "Common questions" section on comparing TOPS, independent benchmarks, LLM support and Hailo-8 vs Hailo-10H.
 - Concepts: a table of key terms (TOPS, number formats, NPU, IMC, VLA and others).
 
 ### Changed
@@ -24,6 +26,8 @@ All notable changes to this repository are documented here (dates `YYYY-MM-DD`).
 - The Hailo-8 M.2 price was really the price of the Raspberry Pi AI HAT+. It is now $169.
 - EnCharge EN100: the M.2 card has up to 68 GB/s of memory bandwidth (272 GB/s is the four-chip PCIe card), and the architecture page no longer says all its weights stay on-chip.
 - Jetson T4000 power range is 40-70 W, not 40-75 W.
+- Hardware picker: choosing Hailo had no effect, and Qualcomm was offered although it has no parts in the data. The ecosystem list now comes from the data.
+- Website: the papers page had the homepage's title, every page had two top-level headings, and the links to `data/hardware.yaml` and `scripts/generate_tables.py` were dead.
 - Website: the homepage header and the diagrams now render, and each page has its own search description.
 
 ### Planned

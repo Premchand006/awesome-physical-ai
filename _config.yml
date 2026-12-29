@@ -4,15 +4,31 @@
 title: Awesome Physical AI Field Guide
 tagline: Edge-AI Chips, VLA & World Models
 description: >-
-  Awesome Physical AI: a vendor-neutral field guide to edge-AI chips and NPUs (NVIDIA Jetson, Hailo,
-  Qualcomm, Intel, Axelera, SiMa.ai), precision-labeled hardware comparisons, VLA and
-  world models, and robotics applications.
+  Vendor-neutral guide to Physical AI: 22 edge-AI chip companies, Jetson, Hailo and
+  Axelera specs compared, VLA and world models, and 215 robotics papers.
 url: https://premchand006.github.io
 baseurl: /awesome-physical-ai
 lang: en
 logo: /physical_ai.jpg
-image: /physical_ai.jpg
-author: Premchand006
+author:
+  name: Premchand006
+  url: https://github.com/Premchand006
+social:
+  name: Awesome Physical AI Field Guide
+  links:
+    - https://github.com/Premchand006/awesome-physical-ai
+# Section links shown at the top of every page (_layouts/default.html).
+nav:
+  - { name: Concepts, url: /concepts/ }
+  - { name: Architectures, url: /architecture-philosophies/ }
+  - { name: Companies, url: /companies/ }
+  - { name: Hardware comparison, url: /hardware-comparison/ }
+  - { name: Hardware picker, url: /docs/picker/ }
+  - { name: VLA and world models, url: /vla-and-world-models/ }
+  - { name: Papers, url: /papers/ }
+  - { name: Applications, url: /applications/ }
+  - { name: Market, url: /future-and-market/ }
+  - { name: Resources, url: /awesome-resources/ }
 # Google Search Console ownership check. Keep this, or the site loses verification.
 webmaster_verifications:
   google: Jqaw0SUHxVMW3vQxy_DWELQemMS7oFuDTfaRCgO2_dk
@@ -36,74 +52,77 @@ titles_from_headings:
   enabled: true
   strip_title: false
 
-# One search description per page. Kept here because GitHub shows front matter as a table.
+# Search title and description per page. Kept here because GitHub shows front matter as a table.
+# "crumb" is the short name in the breadcrumb. The first entry is the social preview image for every page.
 defaults:
+  - scope: { path: "" }
+    values: { image: { path: /physical_ai.jpg, width: 1024, height: 562, alt: "Sensor data flowing into an AI brain that drives robots, drones and an autonomous car" } }
   - scope: { path: "CHANGELOG.md" }
-    values: { description: "Dated corrections and additions to the Awesome Physical AI Field Guide." }
+    values: { title: "Changelog", description: "Dated corrections and additions to the Awesome Physical AI Field Guide." }
   - scope: { path: "applications/README.md" }
-    values: { description: "Where Physical AI is deployed today: humanoids, warehouse robots, robotaxis, drones and surgical robots, each with a status label and a dated source." }
+    values: { title: "Physical AI applications and deployments", description: "Where Physical AI is deployed today: humanoids, warehouse robots, robotaxis, drones and surgical robots, each with a status label and a dated source." }
   - scope: { path: "architecture-philosophies/README.md" }
-    values: { description: "Ten AI chip architectures compared: GPU, NPU SoC, dataflow, digital and analog in-memory compute, neuromorphic, LPU and RISC-V, with trade-offs." }
+    values: { title: "AI chip architectures compared", description: "Ten AI chip architectures compared: GPU, NPU SoC, dataflow, digital and analog in-memory compute, neuromorphic, LPU and RISC-V, with trade-offs." }
   - scope: { path: "awesome-resources/README.md" }
-    values: { description: "Awesome Physical AI resource list: edge-AI SDKs, inference runtimes, robotics software, robot learning, courses, papers and benchmarks." }
+    values: { title: "Physical AI resources and SDKs", description: "Awesome Physical AI resource list: edge-AI SDKs, inference runtimes, robotics software, robot learning, courses, papers and benchmarks." }
   - scope: { path: "companies/README.md" }
-    values: { description: "22 edge-AI and robotics chip companies compared: software stack, architecture, flagship part, shipping status and main advantage." }
+    values: { title: "Edge-AI and robotics chip companies", description: "22 edge-AI and robotics chip companies compared: software stack, architecture, flagship part, shipping status and main advantage." }
   - scope: { path: "companies/ambarella.md" }
-    values: { description: "Ambarella CVflow vision SoCs: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "Ambarella CVflow specs and status", crumb: "Ambarella", description: "Ambarella CVflow vision SoCs: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/amd.md" }
-    values: { description: "AMD Ryzen AI Embedded: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "AMD Ryzen AI Embedded specs and status", crumb: "AMD", description: "AMD Ryzen AI Embedded: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/axelera.md" }
-    values: { description: "Axelera Metis and Europa: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "Axelera Metis and Europa specs and status", crumb: "Axelera", description: "Axelera Metis and Europa: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/black-sesame.md" }
-    values: { description: "Black Sesame SesameX robot modules: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "Black Sesame SesameX specs and status", crumb: "Black Sesame", description: "Black Sesame SesameX robot modules: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/blaize.md" }
-    values: { description: "Blaize Graph Streaming Processor: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "Blaize GSP specs and status", crumb: "Blaize", description: "Blaize Graph Streaming Processor: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/brainchip.md" }
-    values: { description: "BrainChip Akida neuromorphic chips: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "BrainChip Akida specs and status", crumb: "BrainChip", description: "BrainChip Akida neuromorphic chips: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/datacenter-context.md" }
-    values: { description: "Groq LPU and Tenstorrent RISC-V chips: how these datacenter AI architectures relate to Physical AI, with status and sourced news." }
+    values: { title: "Groq LPU and Tenstorrent explained", crumb: "Groq and Tenstorrent", description: "Groq LPU and Tenstorrent RISC-V chips: how these datacenter AI architectures relate to Physical AI, with status and sourced news." }
   - scope: { path: "companies/deepx.md" }
-    values: { description: "DeepX DX-M1 edge NPU: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "DeepX DX-M1 specs and status", crumb: "DeepX", description: "DeepX DX-M1 edge NPU: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/encharge.md" }
-    values: { description: "EnCharge EN100 analog accelerator: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "EnCharge EN100 specs and status", crumb: "EnCharge", description: "EnCharge EN100 analog accelerator: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/google-coral.md" }
-    values: { description: "Google Coral NPU: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "Google Coral NPU specs and status", crumb: "Google Coral NPU", description: "Google Coral NPU: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/hailo.md" }
-    values: { description: "Hailo-8 and Hailo-10H: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "Hailo-8 and Hailo-10H specs and status", crumb: "Hailo", description: "Hailo-8 and Hailo-10H: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/horizon-robotics.md" }
-    values: { description: "Horizon and D-Robotics RDK S100: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "D-Robotics RDK S100 specs and status", crumb: "Horizon / D-Robotics", description: "Horizon and D-Robotics RDK S100: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/intel.md" }
-    values: { description: "Intel OpenVINO and Core Ultra NPU: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "Intel OpenVINO and NPU specs and status", crumb: "Intel", description: "Intel OpenVINO and Core Ultra NPU: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/mediatek.md" }
-    values: { description: "MediaTek Genio: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "MediaTek Genio specs and status", crumb: "MediaTek", description: "MediaTek Genio: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/memryx.md" }
-    values: { description: "MemryX MX3: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "MemryX MX3 specs and status", crumb: "MemryX", description: "MemryX MX3: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/mythic.md" }
-    values: { description: "Mythic M1076 analog processor: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "Mythic M1076 specs and status", crumb: "Mythic", description: "Mythic M1076 analog processor: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/nvidia.md" }
-    values: { description: "NVIDIA Jetson Thor, T4000 and Orin Nano: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "NVIDIA Jetson Thor and Orin Nano specs", crumb: "NVIDIA", description: "NVIDIA Jetson Thor, T4000 and Orin Nano: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/nxp.md" }
-    values: { description: "NXP i.MX and Ara240: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "NXP i.MX and Ara240 specs and status", crumb: "NXP", description: "NXP i.MX and Ara240: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/qualcomm.md" }
-    values: { description: "Qualcomm Dragonwing IQ10 and Hexagon NPU: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "Qualcomm Dragonwing IQ10 specs and status", crumb: "Qualcomm", description: "Qualcomm Dragonwing IQ10 and Hexagon NPU: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/renesas.md" }
-    values: { description: "Renesas RZ/V and DRP-AI: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "Renesas RZ/V DRP-AI specs and status", crumb: "Renesas", description: "Renesas RZ/V and DRP-AI: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/rockchip.md" }
-    values: { description: "Rockchip RK3588 and RK1828: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "Rockchip RK3588 and RK1828 NPU specs", crumb: "Rockchip", description: "Rockchip RK3588 and RK1828: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/sima-ai.md" }
-    values: { description: "SiMa.ai Modalix: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "SiMa.ai Modalix specs and status", crumb: "SiMa.ai", description: "SiMa.ai Modalix: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "companies/texas-instruments.md" }
-    values: { description: "Texas Instruments TDA4 and AM6xA: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
+    values: { title: "TI TDA4 and AM6xA edge-AI specs", crumb: "Texas Instruments", description: "Texas Instruments TDA4 and AM6xA: specs with stated precision, software stack, shipping status and sourced 2025-2026 news for robotics and edge AI." }
   - scope: { path: "concepts/README.md" }
-    values: { description: "What Physical AI is, how it differs from edge AI, key terms such as TOPS, NPU and VLA, and the three-computer workflow of train, simulate, deploy." }
+    values: { title: "What is Physical AI? Key terms explained", description: "What Physical AI is, how it differs from edge AI, key terms such as TOPS, NPU and VLA, and the three-computer workflow of train, simulate, deploy." }
   - scope: { path: "future-and-market/README.md" }
-    values: { description: "Physical AI market in numbers: IFR robot counts, market-size estimates and their scope, the largest 2026 funding rounds, and M&A, all sourced." }
+    values: { title: "Physical AI market size and funding 2026", description: "Physical AI market in numbers: IFR robot counts, market-size estimates and their scope, the largest 2026 funding rounds, and M&A, all sourced." }
   - scope: { path: "hardware-comparison/README.md" }
-    values: { description: "Compare Jetson Thor, Hailo-10H, Axelera, Qualcomm, NXP and other edge-AI hardware by TOPS precision, power, memory, price and benchmark source." }
+    values: { title: "Edge-AI hardware comparison: TOPS and price", description: "Compare Jetson Thor, Hailo-10H, Axelera, Qualcomm, NXP and other edge-AI hardware by TOPS precision, power, memory, price and benchmark source." }
   - scope: { path: "papers/README.md" }
-    values: { description: "215 Physical AI papers by scenario: manipulation, humanoids, driving, drones, surgery and edge inference, with venue, citations and code." }
+    values: { title: "215 Physical AI papers by scenario", description: "215 Physical AI papers by scenario: manipulation, humanoids, driving, drones, surgery and edge inference, with venue, citations and code." }
   - scope: { path: "vla-and-world-models/README.md" }
-    values: { description: "VLA, world and world-action models for robots: OpenVLA, pi0.5, GR00T, Gemini Robotics, Helix and Cosmos 3, with parameters, licenses and access." }
+    values: { title: "VLA and world models for robots", description: "VLA, world and world-action models for robots: OpenVLA, pi0.5, GR00T, Gemini Robotics, Helix and Cosmos 3, with parameters, licenses and access." }
 
 exclude:
   - .github/
@@ -111,4 +130,4 @@ exclude:
   - .markdownlint.jsonc
   - CODE_OF_CONDUCT.md
   - scripts/
-  - data/
+  - data/papers.yaml

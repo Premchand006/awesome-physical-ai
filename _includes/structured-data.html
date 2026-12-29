@@ -1,0 +1,51 @@
+{% comment %} jekyll-seo-tag already emits WebSite/WebPage. This adds what it cannot: dates, breadcrumbs and the dataset. {% endcomment %}
+{% assign canonical = page.url | absolute_url %}
+{% assign home = "/" | absolute_url %}
+{% assign dates = site.data.page_dates[page.path] %}
+{% if page.url != "/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "{{ canonical }}#article",
+      "headline": {{ page.title | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "image": {{ page.image.path | absolute_url | jsonify }},
+      "inLanguage": "en",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      {% if dates %}"datePublished": "{{ dates.created }}",
+      "dateModified": "{{ dates.modified }}",
+      {% endif %}"author": { "@type": "Person", "name": {{ site.author.name | jsonify }}, "url": {{ site.author.url | jsonify }} },
+      "isPartOf": { "@type": "WebSite", "name": {{ site.title | jsonify }}, "url": "{{ home }}" },
+      "mainEntityOfPage": "{{ canonical }}"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ home }}" },
+        {% if page.url contains "/companies/" and page.url != "/companies/" %}{ "@type": "ListItem", "position": 2, "name": "Companies", "item": "{{ "/companies/" | absolute_url }}" },
+        { "@type": "ListItem", "position": 3, "name": {{ page.crumb | default: page.title | jsonify }}, "item": "{{ canonical }}" }
+        {% else %}{ "@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": "{{ canonical }}" }
+        {% endif %}]
+    }{% if page.url == "/hardware-comparison/" %},
+    {
+      "@type": "Dataset",
+      "@id": "{{ canonical }}#dataset",
+      "name": "Edge-AI hardware specs with precision, power and price",
+      "description": "Edge-AI accelerators and robot computers with peak AI performance at a stated precision, power range, memory, price, shipping status, source link and whether an independent benchmark exists.",
+      "url": "{{ canonical }}",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      {% if dates %}"dateModified": "{{ site.data.page_dates["data/hardware.yaml"].modified | default: dates.modified }}",
+      {% endif %}"creator": { "@type": "Person", "name": {{ site.author.name | jsonify }}, "url": {{ site.author.url | jsonify }} },
+      "distribution": [
+        { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "{{ "/docs/picker/hardware.json" | absolute_url }}" },
+        { "@type": "DataDownload", "encodingFormat": "application/yaml", "contentUrl": "{{ "/data/hardware.yaml" | absolute_url }}" }
+      ]
+    }{% endif %}
+  ]
+}
+</script>
+{% endif %}

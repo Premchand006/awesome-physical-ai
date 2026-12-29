@@ -67,7 +67,7 @@ Sources for the new 2026 rows: [CNX Software (T3000/T2000)](https://www.cnx-soft
 ## All tracked parts (auto-generated)
 
 The curated tables above are the human-readable view. The table below is generated from
-[`data/hardware.yaml`](../data/hardware.yaml) by [`scripts/generate_tables.py`](../scripts/generate_tables.py).
+[`data/hardware.yaml`](../data/hardware.yaml) by [`scripts/generate_tables.py`](https://github.com/Premchand006/awesome-physical-ai/blob/main/scripts/generate_tables.py).
 The YAML file is the single machine-readable source of truth and also feeds the [interactive picker](../docs/picker/).
 Edit the YAML, not this block. Parts enter the YAML only when both a power figure and a stated precision are published, so several 2026 parts appear only in the curated tables above.
 
@@ -95,6 +95,19 @@ Edit the YAML, not this block. Parts enter the YAML only when both a power figur
 
 > Src: "independent" means a third party benchmarked the part; "vendor" means the figure is the vendor's own claim. AI perf is a peak figure at the stated precision, and INT4, INT8 and FP4 are not comparable. `samples` means announced or sampling, not generally shipping.
 <!-- HW-TABLE:END -->
+
+## Common questions
+### Can you compare TOPS figures between edge-AI chips?
+Only at the same precision. TOPS counts peak operations per second, and the same chip scores higher at lower precision: Hailo-10H is rated 40 TOPS at INT4 and 20 TOPS at INT8. Jetson AGX Thor's 2,070 TFLOPS is a sparse FP4 figure, so it cannot be set against an INT8 number from another vendor.
+
+### Which edge-AI accelerators have independent benchmarks?
+As of Nov 2026: MemryX MX3, Hailo-8, Hailo-10H, Axelera Metis and DeepX DX-M1. Figures for the other edge parts on this page are vendor claims, apart from the audited but NVIDIA-submitted MLPerf v6.1 result for Jetson AGX Thor.
+
+### Which edge-AI accelerators can run LLMs?
+Parts with their own DRAM: the Jetson modules, Hailo-10H, Axelera Europa, SiMa.ai Modalix, EnCharge EN100 (early access), NXP Ara240 and Rockchip RK1828. Hailo-8, MemryX MX3 and Mythic M1076 keep weights on-chip, which suits vision models and leaves too little room for large language models.
+
+### What is the difference between Hailo-8 and Hailo-10H?
+Hailo-8 is a 26 TOPS (INT8) vision accelerator with no external DRAM. Hailo-10H is rated 20 TOPS at INT8 and 40 TOPS at INT4, and carries 4-8 GB of memory on the module so it can run generative models. Both draw about 2.5 W.
 
 ## How to read efficiency claims
 - TOPS/W is the fairest comparison for edge parts, but it's still a peak figure. Hailo-10H ≈ 16 TOPS/W; Blaize ≈ >10 TOPS/W; Mythic claims 120 TOPS/W (next-gen, unverified). Axelera Metis's claimed ≈ 15 TOPS/W should be read next to the one hobbyist measurement: ~270 FPS/W on ResNet-50 against 614 FPS/W claimed, with ~2,050 FPS against 3,200 FPS marketed (Mario Bergeron, [Hackster "Edge AI Power 4"](https://www.hackster.io/AlbertaBeef/edge-ai-power-4-measuring-the-power-of-axelera-metis-84e63f); numbers via search summaries because the page blocked automated fetches).

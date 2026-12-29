@@ -27,5 +27,5 @@ python -m http.server 8000            # then open http://localhost:8000
 
 ## Publish with GitHub Pages
 
-Settings > Pages > Source: Deploy from a branch, branch `main`, folder `/docs`.
-The picker is then served at `https://<user>.github.io/awesome-physical-ai/picker/`.
+Settings > Pages > Source: Deploy from a branch, branch `main`, folder `/ (root)`.
+The picker is then served at `https://<user>.github.io/awesome-physical-ai/docs/picker/`.
