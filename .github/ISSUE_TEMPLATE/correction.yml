@@ -1,0 +1,31 @@
+name: Report a wrong or outdated fact
+description: A spec, price, status, link or explanation that needs fixing or adding.
+title: "[correction] "
+labels: ["data"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: Page link, or the company or product name.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should it say?
+      description: For TOPS figures, include the precision (INT4, INT8, FP4).
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source and date
+      description: Vendor page, press release, filing, named outlet, or how you confirmed it yourself.
+    validations:
+      required: true
+  - type: input
+    id: affiliation
+    attributes:
+      label: Do you work for, or with, the company involved?
+      description: That is fine. We only need to know.

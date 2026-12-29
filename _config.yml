@@ -121,6 +121,10 @@ defaults:
     values: { title: "Edge-AI hardware comparison: TOPS and price", description: "Compare Jetson Thor, Hailo-10H, Axelera, Qualcomm, NXP and other edge-AI hardware by TOPS precision, power, memory, price and benchmark source." }
   - scope: { path: "papers/README.md" }
     values: { title: "215 Physical AI papers by scenario", description: "215 Physical AI papers by scenario: manipulation, humanoids, driving, drones, surgery and edge inference, with venue, citations and code." }
+  - scope: { path: "vla-and-world-models/on-device-benchmarks.md" }
+    values: { title: "Robot policy speed on Jetson boards", description: "How fast pi0.5, GR00T N1.7, SmolVLA and X-VLA run on Jetson AGX Thor, AGX Orin and Orin Nano Super: latency, power, memory and who measured it." }
+  - scope: { path: "vla-and-world-models/troubleshooting.md" }
+    values: { title: "When a trained robot policy fails on the robot", description: "Low training loss but the arm hesitates or misses? A checklist: action steps, cameras, data, latency and misleading simulation scores." }
   - scope: { path: "vla-and-world-models/README.md" }
     values: { title: "VLA and world models for robots", description: "VLA, world and world-action models for robots: OpenVLA, pi0.5, GR00T, Gemini Robotics, Helix and Cosmos 3, with parameters, licenses and access." }
 

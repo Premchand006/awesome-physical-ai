@@ -1,0 +1,43 @@
+name: Share a speed measurement
+description: How fast a robot policy runs on a board, measured by you or published elsewhere.
+title: "[benchmark] "
+labels: ["data"]
+body:
+  - type: input
+    id: board
+    attributes:
+      label: Board and memory
+      placeholder: Jetson Orin NX 16 GB
+    validations:
+      required: true
+  - type: input
+    id: policy
+    attributes:
+      label: Policy and checkpoint
+      placeholder: SmolVLA, lerobot/smolvla_base, 2 cameras
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Runtime and versions, precision, power mode, and whether clocks were pinned.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: Latency (p50, and p90 if you have it) and memory. Add power only if you can say how you measured it.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Command and raw log, or a link to the published result
+    validations:
+      required: true
+  - type: input
+    id: affiliation
+    attributes:
+      label: Do you work for, or with, the maker of the board or runtime?

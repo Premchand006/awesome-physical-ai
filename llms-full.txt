@@ -162,9 +162,9 @@ A few flagship parts are below; the full precision-labeled tables and caveats ar
 | [Qualcomm](https://premchand006.github.io/awesome-physical-ai/companies/qualcomm.html) | Dragonwing IQ10 ref. design | 700 TOPS | not stated | not published | n/a |
 | [Horizon / D-Robotics](https://premchand006.github.io/awesome-physical-ai/companies/horizon-robotics.html) | RDK S100P | 128 TOPS | INT8-equivalent | board ≤150 W supply | 24 GB |
 | [EnCharge](https://premchand006.github.io/awesome-physical-ai/companies/encharge.html) | EN100 (M.2; early access) | 200+ TOPS | analog; precision not stated | 8.25 W | 32 GB |
-| [SiMa.ai](https://premchand006.github.io/awesome-physical-ai/companies/sima-ai.html) | Modalix | 50 TOPS | BF16 + INT8/16 | <10 W | on-chip |
+| [SiMa.ai](https://premchand006.github.io/awesome-physical-ai/companies/sima-ai.html) | Modalix | 50 TOPS | BF16 + INT8/16 | <10 W | 8 or 32 GB on the module |
 | [Mythic](https://premchand006.github.io/awesome-physical-ai/companies/mythic.html) | M1076 | 25 TOPS | analog | 3 W | 80M weights on-chip |
-| [DeepX](https://premchand006.github.io/awesome-physical-ai/companies/deepx.html) | DX-M1 | 25 TOPS | INT8 | 3-5 W | n/a |
+| [DeepX](https://premchand006.github.io/awesome-physical-ai/companies/deepx.html) | DX-M1 | 25 TOPS | INT8 | 3-5 W | 4 GB LPDDR5 |
 
 > Only MemryX (Phoronix), Hailo-10H and Hailo-8 (CNX Software and many other third parties), Axelera Metis (Hackster: ~270 FPS/W measured vs 614 claimed), DeepX DX-M1 (Hackster) and Groq (~241 tok/s on Llama-2-70B) have independent third-party numbers. The one audited edge result of 2026 was submitted by the vendor: Jetson AGX Thor on the new MLPerf Inference v6.1 Edge Agentic benchmark (Sep 16, 2026), with 52.33 tok/s on Qwen3.6-27B, 6.4× faster than a llama.cpp run on the same hardware ([NVIDIA Technical Blog](https://developer.nvidia.com/blog/tensorrt-edge-llm-completes-the-mlperf-edge-agentic-benchmark-6-4x-faster-on-jetson-agx-thor/)). Everything else is vendor-claimed.
 
@@ -367,11 +367,11 @@ Labels: "independent" means a third party ran a hands-on benchmark; "audited" me
 |---|---|---|---|---|---|---|---|
 | [Hailo (Microchip)](https://premchand006.github.io/awesome-physical-ai/companies/hailo.html) | Hailo-10H | 40 / 20 TOPS | INT4 / INT8 | 4-8 GB on-module | ~2.5 W | M.2 | shipping; Microchip-owned since Sep 21, 2026 |
 | [Hailo (Microchip)](https://premchand006.github.io/awesome-physical-ai/companies/hailo.html) | Hailo-8 | 26 TOPS | INT8 | on-chip (no DRAM) | ~2.5 W | M.2 / module | shipping |
-| [SiMa.ai](https://premchand006.github.io/awesome-physical-ai/companies/sima-ai.html) | Modalix M-series | 50 TOPS | BF16 + INT8/16 | on-chip | <10 W | SoM / SoC | shipping |
+| [SiMa.ai](https://premchand006.github.io/awesome-physical-ai/companies/sima-ai.html) | Modalix M-series | 50 TOPS | BF16 + INT8/16 | 8 or 32 GB on the module | <10 W | SoM / SoC | shipping |
 | [Axelera](https://premchand006.github.io/awesome-physical-ai/companies/axelera.html) | Metis | up to 214 / 856 TOPS | INT8 | n/a | card-level | M.2 / PCIe | shipping |
 | [Axelera](https://premchand006.github.io/awesome-physical-ai/companies/axelera.html) | Europa | 629 TOPS per AIPU | INT8 | 64 GB per AIPU + 128 MB L2 SRAM | 45 W TDP per AIPU | PCIe (Edge 232p) / 4-AIPU server card | shipping since Sep 15, 2026 ([StorageReview](https://www.storagereview.com/news/axelera-europa-ships-629-tops-at-45w-per-aipu-in-validated-dell-xe5-and-supermicro-servers)) |
 | [Blaize](https://premchand006.github.io/awesome-physical-ai/companies/blaize.html) | GSP El Cano | 16 TOPS | INT8 | n/a | 7 W | module | listed; company under DOJ/SEC inquiry (Oct 2026 8-K) |
-| [DeepX](https://premchand006.github.io/awesome-physical-ai/companies/deepx.html) | DX-M1 | 25 TOPS | INT8 | n/a | 3-5 W | M.2 2280 | mass production (~Apr 2026) |
+| [DeepX](https://premchand006.github.io/awesome-physical-ai/companies/deepx.html) | DX-M1 | 25 TOPS | INT8 | 4 GB LPDDR5 | 3-5 W | M.2 2280 | mass production (~Apr 2026) |
 | [DeepX](https://premchand006.github.io/awesome-physical-ai/companies/deepx.html) | DX-M2 | not published | not published | n/a | ~5 W target | n/a | design complete Nov 2026; first silicon Mar 2027 |
 | [MemryX](https://premchand006.github.io/awesome-physical-ai/companies/memryx.html) | MX3 (4-chip M.2) | 24 TOPS | 4/8/16-bit + BF16 | on-chip (~42M params) | 6-8 W | M.2 | shipping |
 | [Mythic](https://premchand006.github.io/awesome-physical-ai/companies/mythic.html) | M1076 AMP | 25 TOPS | analog | up to 80M weights on-chip | 3 W | M.2 / PCIe | listed |
@@ -548,6 +548,10 @@ Genie 4 (Oct 27, 2026) is a real-time interactive world model with simulated phy
 - The LeRobot dataset format in v0.6.0 added 12-bit depth video, built-in language annotations (`lerobot-annotate`) and about 2× faster loading ([HF blog](https://huggingface.co/blog/lerobot-release-v060)).
 - Newton physics. Newton is an open-source GPU physics engine built on NVIDIA Warp and run by the Linux Foundation, with MuJoCo Warp as its main rigid-body backend. It ships as an experimental backend in the Isaac Lab 3.0 beta, which can run Newton without Isaac Sim ([Isaac Lab docs](https://isaac-sim.github.io/IsaacLab/main/source/experimental-features/newton-physics-integration); Isaac Lab paper [arXiv 2511.04831](https://arxiv.org/abs/2511.04831)).
 
+#### Running them on a robot
+- [Robot policy speed on real boards](https://premchand006.github.io/awesome-physical-ai/vla-and-world-models/on-device-benchmarks.html): published latency, power and memory on Jetson, and who measured each figure.
+- [When a trained policy fails on the robot](https://premchand006.github.io/awesome-physical-ai/vla-and-world-models/troubleshooting.html): a checklist from issue threads and papers.
+
 #### Papers
 The research behind these models, from RT-1 to the 2026 conference award winners, is listed in [papers by scenario](https://premchand006.github.io/awesome-physical-ai/papers/).
 
@@ -556,11 +560,84 @@ WFMs drive the simulate stage (synthetic data and validation). VLAs are the poli
 
 > Note: this field changes every month. Treat the tables as a 2026-11-30 snapshot, and check the latest checkpoints and licenses in LeRobot or on each model card before building.
 
+### Robot policy speed on real boards
+
+Source: https://premchand006.github.io/awesome-physical-ai/vla-and-world-models/on-device-benchmarks.html
+
+How fast robot policies run on boards you can put in a robot, and who measured it. This page collects published results as of 2026-12-29. We did not reproduce any of them.
+
+The same policy (π0.5) on the same board (Jetson AGX Thor) is reported at 254 ms and at 19.0 ms. That is about 13 times apart, and the board did not change: the runtime and the number format did. Before you buy a faster board, check what software you would run on the one you have.
+
+#### Jetson AGX Thor (128 GB)
+
+| Policy | Runtime | Precision | Latency | Board power | Memory | Measured by |
+|---|---|---|---:|---:|---:|---|
+| π0.5 | PyTorch eager | BF16 | 254 ms | 68.2 W | 12.4 GB | [ZETIC](https://forums.developer.nvidia.com/t/387191), Oct 2026 |
+| π0.5 | PyTorch eager | BF16 | 243.5 ms | n/a | n/a | [ThorInfer](https://github.com/VeryHappyBeaver/ThorInfer), Dec 2026 |
+| π0.5 | torch.compile | BF16 | 132 ms | 86.5 W | 11.9 GB | [ZETIC](https://forums.developer.nvidia.com/t/387191), Oct 2026 |
+| π0.5 | torch.compile | BF16 | 131.0 ms | n/a | n/a | [ThorInfer](https://github.com/VeryHappyBeaver/ThorInfer), Dec 2026 |
+| π0.5 | TensorRT | FP8 + NVFP4 | about 49 ms | n/a | n/a | [NVIDIA](https://forums.developer.nvidia.com/t/387191), Oct 2026 (vendor) |
+| π0.5 | ThorInfer | FP8 + NVFP4 | 19.0 ms | n/a | n/a | [ThorInfer](https://github.com/VeryHappyBeaver/ThorInfer), Dec 2026 (its own runtime) |
+| GR00T N1.7 | PyTorch eager | BF16 | 109 ms | 65.5 W | 15.6 GB | [ZETIC](https://forums.developer.nvidia.com/t/387191), Oct 2026 |
+| SmolVLA | PyTorch eager | BF16 | 197 ms | 43.4 W | 4.22 GB | [ZETIC](https://forums.developer.nvidia.com/t/387191), Oct 2026 |
+| SmolVLA | torch.compile | BF16 | 50 ms | 66.9 W | 6.76 GB | [ZETIC](https://forums.developer.nvidia.com/t/387191), Oct 2026 |
+
+#### Jetson AGX Orin (64 GB)
+
+| Policy | Runtime | Precision | Latency | Board power | Memory | Measured by |
+|---|---|---|---:|---:|---:|---|
+| π0.5 | PyTorch eager | BF16 | 949 ms | 28.6 W | n/a | [ZETIC](https://forums.developer.nvidia.com/t/387191), Oct 2026 |
+| π0.5 | torch.compile | BF16 | 394 ms | 43.5 W | n/a | [ZETIC](https://forums.developer.nvidia.com/t/387191), Oct 2026 |
+
+#### Jetson Orin Nano Super (8 GB)
+
+All rows are from [jetson-orin-nano-vla](https://github.com/eetmie/jetson-orin-nano-vla): TensorRT plus custom kernels, mostly FP16, MAXN_SUPER with pinned clocks, 300-second runs. It uses synthetic camera input and does not drive a robot. The repository has a result file for each row.
+
+| Policy | Cameras | Latency (p50) | Rate | Memory (whole board) |
+|---|---:|---:|---:|---:|
+| SmolVLA 450M | 2 | 107.55 ms | 9.30 Hz | 1.78 GB |
+| GR00T N1.7 3B | 3 (2 frames each) | 273.70 ms | 3.66 Hz | 5.78 GB |
+| EVO1 775M (LIBERO) | 2 | 332.77 ms | 3.00 Hz | 2.76 GB |
+| X-VLA 0.9B | 3 | 342.59 ms | 2.92 Hz | 3.04 GB |
+| π0.5 (LIBERO) | 2 | 438.47 ms | 2.28 Hz | 6.39 GB |
+
+#### Before you compare rows
+
+- The setups differ in cameras, checkpoints, denoising steps, software versions and what counts as latency. This is not a ranking.
+- ZETIC and ThorInfer ran the stock PyTorch versions separately and landed within about 5% of each other. The 19.0 ms figure comes only from the authors of that runtime.
+- ZETIC sells inference optimization and says so in its post. NVIDIA makes the board.
+- Memory is measured in different ways: ZETIC counts peak use above idle, including model loading, and the Orin Nano project counts the whole board while running.
+- Latency is not control rate. A policy usually returns a chunk of actions, so the robot can move faster than the policy runs. [Real-Time Chunking](https://arxiv.org/abs/2506.07339) computes the next chunk while the current one plays.
+- A fast policy can still fail the task. See [when a trained policy fails on the robot](https://premchand006.github.io/awesome-physical-ai/vla-and-world-models/troubleshooting.html).
+
+#### What is missing
+
+We have found no comparable public results for Hailo, Axelera, SiMa.ai, Qualcomm or Horizon Robotics boards, for Orin NX, or for the Thor T4000 and T3000 modules. If you know of one, or have measured one yourself, [send it with this form](https://github.com/Premchand006/awesome-physical-ai/issues/new?template=benchmark.yml). A useful report has the board, software versions, power mode, precision, the command you ran and the raw log.
+
+Related: [hardware comparison](https://premchand006.github.io/awesome-physical-ai/hardware-comparison/), [models and licenses](https://premchand006.github.io/awesome-physical-ai/vla-and-world-models/), [papers on running models on the robot](https://premchand006.github.io/awesome-physical-ai/papers/#running-models-on-the-robot).
+
+### When a trained policy fails on the robot
+
+Source: https://premchand006.github.io/awesome-physical-ai/vla-and-world-models/troubleshooting.html
+
+The training loss is low, but the arm hesitates, misses or repeats itself. This is one of the most common questions from people fine-tuning their first policy, and much of the useful advice sits in issue threads. This checklist collects it, cheapest checks first. Items marked "user report" come from one or a few people, not a controlled test.
+
+1. Check how many actions the policy runs per prediction. With `n_action_steps` set to 1, one user saw the arm go back and forth around the same position, and got better results with 25 or 50 on an SO-101 (user report, [LeRobot #2915](https://github.com/huggingface/lerobot/issues/2915)).
+2. Try the same dataset with ACT. It is a smaller policy, so if it also fails, look at the data before the model (user report, [LeRobot #2915](https://github.com/huggingface/lerobot/issues/2915)).
+3. Compare the cameras. Names, order, resolution and position should match the training data. Policies often work out the camera position from the background, so moving a camera can break them ([Know Your Camera](https://arxiv.org/abs/2510.02268)).
+4. Watch how it fails before you record more. On a benchmark of four SO-101 tasks, unstable execution was the main cause of failure, and the ability to recover differed a lot between models ([arXiv 2606.08881](https://arxiv.org/abs/2606.08881)). Short recordings of the step that fails may help more than another batch of full episodes (user report).
+5. Measure latency on the robot's own computer. If the arm pauses or jerks between chunks, the policy may be too slow for the way you run it. [Real-Time Chunking](https://arxiv.org/abs/2506.07339) addresses this without retraining. Published speeds are in [robot policy speed on real boards](https://premchand006.github.io/awesome-physical-ai/vla-and-world-models/on-device-benchmarks.html).
+6. Do not rely on simulation scores. Policies that score 95% on LIBERO fell below 30% when the camera or starting pose changed slightly ([LIBERO-Plus](https://arxiv.org/abs/2510.13626)).
+
+How much data is enough? Reports in that thread range from 30 to 50 episodes for one pick-and-place task that worked, to 120 episodes that did not. Episode count alone does not settle it.
+
+Did something else fix it for you? [Tell us what the problem was and how you confirmed it](https://github.com/Premchand006/awesome-physical-ai/issues/new?template=correction.yml).
+
 ### Papers by scenario
 
 Source: https://premchand006.github.io/awesome-physical-ai/papers/
 
-215 papers on robots, world models and embodied AI, grouped by what you are trying to build. 100 first appeared in 2026, and 151 have been accepted at a peer-reviewed venue. Each one shows where it was published, how often it is cited, what it adds and where to find the code or project page.
+215 papers on robots, world models and embodied AI, grouped by what you are trying to build. 100 first appeared in 2026, and 152 have been accepted at a peer-reviewed venue. Each one shows where it was published, how often it is cited, what it adds and where to find the code or project page.
 
 How to read the tables:
 
@@ -730,7 +807,7 @@ Whole-body tracking, teleoperation and moving while manipulating.
 | [Psi0](https://arxiv.org/abs/2603.12263)<br>Ψ0: An Open Foundation Model Towards Universal Humanoid Loco-Manipulation | RSS 2026 | 112 | Open loco-manipulation model: pre-train on human video, then post-train on humanoid data. |  |
 | [Perceptive Humanoid Parkour](https://arxiv.org/abs/2602.15827)<br>Perceptive Humanoid Parkour: Chaining Dynamic Human Skills via Motion Matching | RSS 2026 | 92 | Chains human skills into long obstacle courses using onboard depth. | [Project](https://php-parkour.github.io) |
 | [GMT](https://arxiv.org/abs/2506.14770)<br>GMT: General Motion Tracking for Humanoid Whole-Body Control | IROS 2026 | 236 | One policy tracks many kinds of motion using a mixture of experts. | [Code](https://github.com/zixuan417/humanoid-general-motion-tracking)<br>[Project](https://gmt-humanoid.github.io) |
-| [BFM-Zero](https://arxiv.org/abs/2511.04131)<br>BFM-Zero: A Promptable Behavioral Foundation Model for Humanoid Control Using Unsupervised Reinforcement Learning | arXiv, Nov 2025 | 108 | One policy prompted by motions, goals or rewards without retraining; runs on a Unitree G1. |  |
+| [BFM-Zero](https://arxiv.org/abs/2511.04131)<br>BFM-Zero: A Promptable Behavioral Foundation Model for Humanoid Control Using Unsupervised Reinforcement Learning | ICLR 2026 | 108 | One policy prompted by motions, goals or rewards without retraining; runs on a Unitree G1. |  |
 | [HITTER](https://arxiv.org/abs/2508.21043)<br>HITTER: A HumanoId Table TEnnis Robot via Hierarchical Planning and Learning | ICRA 2026 award finalist (planning and control) | 82 | Table tennis robot that kept rallies going for up to 106 consecutive shots. |  |
 | [WholeBodyVLA](https://arxiv.org/abs/2512.11047)<br>WholeBodyVLA: Towards Unified Latent VLA for Whole-Body Loco-Manipulation Control | ICLR 2026 | 112 | Learns loco-manipulation from low-cost human video without action labels. |  |
 | [EgoHumanoid](https://arxiv.org/abs/2602.10106)<br>EgoHumanoid: Unlocking In-the-Wild Loco-Manipulation with Robot-Free Egocentric Demonstration | RSS 2026 | 70 | Trains in-the-wild loco-manipulation from robot-free human recordings plus a little robot data. | [Project](https://opendrivelab.com/EgoHumanoid) |
@@ -972,7 +1049,9 @@ Older papers that the ones above build on.
 
 #### Add a paper
 
-Add an entry to `data/papers.yaml` and run `python scripts/generate_papers.py`. The rules are in [CONTRIBUTING.md](https://github.com/Premchand006/awesome-physical-ai/blob/main/CONTRIBUTING.md). For the models you can download and their licenses, see [VLA and world models](https://premchand006.github.io/awesome-physical-ai/vla-and-world-models/).
+Know a paper that belongs here, or a missing code link? [Send it with this form](https://github.com/Premchand006/awesome-physical-ai/issues/new?template=paper.yml). Authors are welcome to add their own.
+
+To edit directly, add an entry to `data/papers.yaml` and run `python scripts/generate_papers.py`. The rules are in [CONTRIBUTING.md](https://github.com/Premchand006/awesome-physical-ai/blob/main/CONTRIBUTING.md). For the models you can download and their licenses, see [VLA and world models](https://premchand006.github.io/awesome-physical-ai/vla-and-world-models/).
 
 ### Applications
 

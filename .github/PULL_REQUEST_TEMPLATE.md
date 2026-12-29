@@ -1,21 +1,12 @@
-## What does this PR do?
-<!-- A short summary. Link any related issue, e.g. "Closes #12". -->
+## What does this change?
+<!-- One or two sentences. Link an issue if there is one. -->
 
-## Type of change
-- [ ] Add a resource to the awesome list
-- [ ] Add / update a quick-win project
-- [ ] Add / update a hardware or runtime page
-- [ ] Fix a rename / deprecation / outdated spec
-- [ ] Fix broken link(s)
-- [ ] Improve an explanation / fix a typo
+## Source
+<!-- Link and date for any spec, price, news or claim. Say if you work for the company or wrote the paper. -->
 
 ## Checklist
-- [ ] I read [CONTRIBUTING.md](../CONTRIBUTING.md) and my change meets the quality bar
-- [ ] Links go to the specific page/repo and have no trailing slash
-- [ ] New resources use the format: `- [Name](url) - Short description.`
-- [ ] Any spec/figure I added is sourced (and dated if it changes often)
-- [ ] I ran `npx awesome-lint awesome-resources/README.md` if I touched the list
-- [ ] Internal relative links resolve (the link-check workflow will verify)
+- [ ] Every new figure has a source, and vendor claims are labeled
+- [ ] TOPS figures state their precision
+- [ ] Links go to the specific page and have no trailing slash
 
-## Notes for reviewers
-<!-- Anything else worth knowing. -->
+You do not need to run any scripts. If you edited a file in `data/`, the maintainer can rebuild the pages.

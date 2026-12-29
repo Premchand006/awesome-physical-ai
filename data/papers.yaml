@@ -977,7 +977,7 @@ papers:
   date: '2025-11-06'
   group: humanoids
   note: One policy prompted by motions, goals or rewards without retraining; runs on a Unitree G1.
-  venue: null
+  venue: ICLR 2026
   award: null
   citations: 108
   code: null
