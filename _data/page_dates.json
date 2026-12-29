@@ -9,11 +9,11 @@
   },
   "CONTRIBUTING.md": {
     "created": "2026-06-03",
-    "modified": "2026-12-28"
+    "modified": "2026-12-29"
   },
   "README.md": {
     "created": "2026-06-03",
-    "modified": "2026-12-28"
+    "modified": "2026-12-29"
   },
   "applications/README.md": {
     "created": "2026-06-03",
@@ -149,10 +149,18 @@
   },
   "papers/README.md": {
     "created": "2026-12-28",
-    "modified": "2026-12-28"
+    "modified": "2026-12-29"
   },
   "vla-and-world-models/README.md": {
     "created": "2026-06-03",
-    "modified": "2026-12-28"
+    "modified": "2026-12-29"
+  },
+  "vla-and-world-models/on-device-benchmarks.md": {
+    "created": "2026-12-29",
+    "modified": "2026-12-29"
+  },
+  "vla-and-world-models/troubleshooting.md": {
+    "created": "2026-12-29",
+    "modified": "2026-12-29"
   }
 }
