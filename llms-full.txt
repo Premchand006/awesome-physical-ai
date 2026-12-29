@@ -450,6 +450,19 @@ Edit the YAML, not this block. Parts enter the YAML only when both a power figur
 
 > Src: "independent" means a third party benchmarked the part; "vendor" means the figure is the vendor's own claim. AI perf is a peak figure at the stated precision, and INT4, INT8 and FP4 are not comparable. `samples` means announced or sampling, not generally shipping.
 
+#### Common questions
+##### Can you compare TOPS figures between edge-AI chips?
+Only at the same precision. TOPS counts peak operations per second, and the same chip scores higher at lower precision: Hailo-10H is rated 40 TOPS at INT4 and 20 TOPS at INT8. Jetson AGX Thor's 2,070 TFLOPS is a sparse FP4 figure, so it cannot be set against an INT8 number from another vendor.
+
+##### Which edge-AI accelerators have independent benchmarks?
+As of Nov 2026: MemryX MX3, Hailo-8, Hailo-10H, Axelera Metis and DeepX DX-M1. Figures for the other edge parts on this page are vendor claims, apart from the audited but NVIDIA-submitted MLPerf v6.1 result for Jetson AGX Thor.
+
+##### Which edge-AI accelerators can run LLMs?
+Parts with their own DRAM: the Jetson modules, Hailo-10H, Axelera Europa, SiMa.ai Modalix, EnCharge EN100 (early access), NXP Ara240 and Rockchip RK1828. Hailo-8, MemryX MX3 and Mythic M1076 keep weights on-chip, which suits vision models and leaves too little room for large language models.
+
+##### What is the difference between Hailo-8 and Hailo-10H?
+Hailo-8 is a 26 TOPS (INT8) vision accelerator with no external DRAM. Hailo-10H is rated 20 TOPS at INT8 and 40 TOPS at INT4, and carries 4-8 GB of memory on the module so it can run generative models. Both draw about 2.5 W.
+
 #### How to read efficiency claims
 - TOPS/W is the fairest comparison for edge parts, but it's still a peak figure. Hailo-10H ≈ 16 TOPS/W; Blaize ≈ >10 TOPS/W; Mythic claims 120 TOPS/W (next-gen, unverified). Axelera Metis's claimed ≈ 15 TOPS/W should be read next to the one hobbyist measurement: ~270 FPS/W on ResNet-50 against 614 FPS/W claimed, with ~2,050 FPS against 3,200 FPS marketed (Mario Bergeron, [Hackster "Edge AI Power 4"](https://www.hackster.io/AlbertaBeef/edge-ai-power-4-measuring-the-power-of-axelera-metis-84e63f); numbers via search summaries because the page blocked automated fetches).
 - Independent data points today: MemryX (Phoronix / Anton Maltsev hands-on), Hailo-10H (CNX Software), Hailo-8 (widely third-party benchmarked), Axelera Metis (Hackster Edge AI Power series, above), DeepX DX-M1 (Hackster Edge AI Power series), Groq (~241 tok/s Llama-2-70B). Everything else is vendor-sourced.
@@ -1303,7 +1316,7 @@ Source: https://premchand006.github.io/awesome-physical-ai/companies/nvidia.html
 | Edge flagship | Jetson AGX Thor (Jetson T5000 module); Thor-family T4000, and T3000/T2000 announced for Q1 2027 |
 | Software stack | CUDA, JetPack 6/7 (7.2.1 current; adds T3000 support), TensorRT, DeepStream, Isaac ROS, Holoscan, Cosmos |
 | Primary market | Cloud data centers and robotics/edge |
-| Main advantage | End-to-end software moat (CUDA + 2.2M+ developers); unrivaled training-to-deployment continuity |
+| Main advantage | One software stack from training to deployment (CUDA, 2.2M+ developers) |
 
 #### History
 NVIDIA created the consumer GPU category in the 1990s, then turned the GPU into the substrate of modern AI with CUDA (2006). Its Jetson embedded line (2014 onward) brought that same stack to robots and cameras. By 2025 the company had turned to Physical AI and robotics as its next growth market; CEO Jensen Huang used his CES 2025 keynote (Jan 6, 2025) to argue that "the ChatGPT moment for general robotics is just around the corner." In 2026 it widened the Jetson ladder (T4000, T3000, T2000, Orin Nano 2) and shipped a new generation of open robot models (Cosmos 3, GR00T N1.7, GR00T 2; see [VLA and world models](https://premchand006.github.io/awesome-physical-ai/vla-and-world-models/)).
