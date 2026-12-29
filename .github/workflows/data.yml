@@ -1,7 +1,7 @@
 name: data
 
 # Regenerates the hardware table + picker JSON from data/hardware.yaml and
-# llms-full.txt from the Markdown pages, and
+# llms-full.txt and _data/page_dates.json from the pages, and
 # maintains ONE rolling "stale data" issue. Everything here can also be run by
 # hand:  pip install -r scripts/requirements.txt
 #        python scripts/generate_tables.py          # regenerate
@@ -15,6 +15,7 @@ on:
       - '**/*.md'
       - 'llms.txt'
       - 'llms-full.txt'
+      - 'docs/picker/index.html'
       - 'data/**'
       - 'scripts/**'
       - '.github/workflows/data.yml'
@@ -36,6 +37,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # page dates come from the full git history
 
       - uses: actions/setup-python@v5
         with:
@@ -63,16 +66,20 @@ jobs:
         if: github.event_name != 'pull_request'
         run: python scripts/generate_llms_full.py
 
+      - name: Update page dates
+        if: github.event_name != 'pull_request'
+        run: python scripts/generate_page_dates.py
+
       - name: Commit regenerated outputs if they changed
         if: github.event_name != 'pull_request'
         run: |
           git config user.name "physical-ai-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add hardware-comparison/README.md docs/picker/hardware.json papers/README.md llms-full.txt
+          git add hardware-comparison/README.md docs/picker/hardware.json papers/README.md llms-full.txt _data/page_dates.json
           if git diff --cached --quiet; then
             echo "No generated changes to commit."
           else
-            git commit -m "chore(data): regenerate hardware table, papers page, picker JSON and llms-full.txt"
+            git commit -m "chore(data): regenerate hardware table, papers page, picker JSON, llms-full.txt and page dates"
             git push
           fi
 

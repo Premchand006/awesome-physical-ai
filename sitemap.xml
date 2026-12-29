@@ -1,0 +1,9 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{% comment %} Replaces the jekyll-sitemap output so each URL can carry a real lastmod date from _data/page_dates.json. {% endcomment %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for p in site.html_pages %}{% unless p.sitemap == false %}{% assign dates = site.data.page_dates[p.path] %}<url><loc>{{ p.url | absolute_url }}</loc>{% if dates %}<lastmod>{{ dates.modified }}</lastmod>{% endif %}</url>
+{% endunless %}{% endfor %}<url><loc>{{ "/docs/picker/" | absolute_url }}</loc><lastmod>{{ site.data.page_dates["docs/picker/index.html"].modified }}</lastmod></url>
+</urlset>

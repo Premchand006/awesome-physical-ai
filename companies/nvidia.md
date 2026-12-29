@@ -9,7 +9,7 @@
 | Edge flagship | Jetson AGX Thor (Jetson T5000 module); Thor-family T4000, and T3000/T2000 announced for Q1 2027 |
 | Software stack | CUDA, JetPack 6/7 (7.2.1 current; adds T3000 support), TensorRT, DeepStream, Isaac ROS, Holoscan, Cosmos |
 | Primary market | Cloud data centers and robotics/edge |
-| Main advantage | End-to-end software moat (CUDA + 2.2M+ developers); unrivaled training-to-deployment continuity |
+| Main advantage | One software stack from training to deployment (CUDA, 2.2M+ developers) |
 
 ## History
 NVIDIA created the consumer GPU category in the 1990s, then turned the GPU into the substrate of modern AI with CUDA (2006). Its Jetson embedded line (2014 onward) brought that same stack to robots and cameras. By 2025 the company had turned to Physical AI and robotics as its next growth market; CEO Jensen Huang used his CES 2025 keynote (Jan 6, 2025) to argue that "the ChatGPT moment for general robotics is just around the corner." In 2026 it widened the Jetson ladder (T4000, T3000, T2000, Orin Nano 2) and shipped a new generation of open robot models (Cosmos 3, GR00T N1.7, GR00T 2; see [VLA and world models](../vla-and-world-models/README.md)).

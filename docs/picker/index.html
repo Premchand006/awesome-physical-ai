@@ -5,7 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Edge-AI Hardware &amp; Runtime Picker | Awesome Physical AI Field Guide</title>
 <link rel="canonical" href="https://premchand006.github.io/awesome-physical-ai/docs/picker/" />
-<meta name="description" content="Pick an edge-AI accelerator or runtime by budget, use case, power and ecosystem, using the awesome-physical-ai hardware dataset." />
+<meta name="description" content="Pick an edge-AI accelerator or runtime by budget, use case, power and ecosystem. Shows price, power, precision and whether an independent benchmark exists." />
+<meta property="og:title" content="Edge-AI Hardware &amp; Runtime Picker" />
+<meta property="og:description" content="Pick an edge-AI accelerator or runtime by budget, use case, power and ecosystem. Shows price, power, precision and whether an independent benchmark exists." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://premchand006.github.io/awesome-physical-ai/docs/picker/" />
+<meta property="og:site_name" content="Awesome Physical AI Field Guide" />
+<meta property="og:image" content="https://premchand006.github.io/awesome-physical-ai/physical_ai.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Edge-AI Hardware & Runtime Picker",
+  "url": "https://premchand006.github.io/awesome-physical-ai/docs/picker/",
+  "description": "Pick an edge-AI accelerator or runtime by budget, use case, power and ecosystem. Shows price, power, precision and whether an independent benchmark exists.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Premchand006", "url": "https://github.com/Premchand006" }
+}
+</script>
 <style>
   :root {
     --bg: #ffffff; --fg: #1b1f24; --muted: #5b6572; --card: #f6f8fa;
@@ -55,12 +77,12 @@
   <h1>Edge-AI Hardware &amp; Runtime Picker</h1>
   <p class="lede">Answer four questions to get a ranked short-list. Data comes straight from
     <a href="https://github.com/Premchand006/awesome-physical-ai/blob/main/data/hardware.yaml"><code>data/hardware.yaml</code></a>, so it never drifts from the
-    <a href="https://github.com/Premchand006/awesome-physical-ai/blob/main/hardware-comparison/README.md">comparison tables</a>. Vendor TOPS are peak figures, so trust an
+    <a href="https://premchand006.github.io/awesome-physical-ai/hardware-comparison/">comparison tables</a>. Vendor TOPS are peak figures, so trust an
     <span class="src-indep">independent</span> benchmark over a <span class="src-vendor">vendor claim</span>.</p>
 
   <div class="tabs">
-    <button class="tab active" data-tab="hw">Which board?</button>
-    <button class="tab" data-tab="rt">Which runtime?</button>
+    <button class="tab active" data-tab="hw" aria-pressed="true">Which board?</button>
+    <button class="tab" data-tab="rt" aria-pressed="false">Which runtime?</button>
   </div>
 
   <!-- ================= HARDWARE PICKER ================= -->
@@ -95,14 +117,11 @@
         <label for="eco">Ecosystem preference</label>
         <select id="eco">
           <option value="any" selected>Open / no preference</option>
-          <option value="NVIDIA">NVIDIA</option>
-          <option value="Hailo">Hailo</option>
-          <option value="Qualcomm">Qualcomm</option>
-          <option value="SiMa.ai">SiMa.ai</option>
         </select>
       </div>
     </div>
-    <div class="results" id="results"></div>
+    <div class="results" id="results" aria-live="polite"></div>
+    <noscript><p>The picker needs JavaScript. The same data is in the <a href="https://premchand006.github.io/awesome-physical-ai/hardware-comparison/">hardware comparison tables</a>.</p></noscript>
   </section>
 
   <!-- ================= RUNTIME PICKER ================= -->
@@ -124,7 +143,7 @@
   <footer>
     Source of truth: <a href="https://github.com/Premchand006/awesome-physical-ai/blob/main/data/hardware.yaml"><code>data/hardware.yaml</code></a> ·
     Regenerate with <code>python scripts/generate_tables.py</code> ·
-    <a href="https://github.com/Premchand006/awesome-physical-ai/blob/main/README.md">awesome-physical-ai</a>
+    <a href="https://premchand006.github.io/awesome-physical-ai/">awesome-physical-ai</a>
   </footer>
 </div>
 
@@ -132,8 +151,9 @@
 // Tabs
 document.querySelectorAll('.tab').forEach(function (t) {
   t.addEventListener('click', function () {
-    document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('active'); });
+    document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
     t.classList.add('active');
+    t.setAttribute('aria-pressed', 'true');
     var tab = t.getAttribute('data-tab');
     document.getElementById('tab-hw').classList.toggle('hidden', tab !== 'hw');
     document.getElementById('tab-rt').classList.toggle('hidden', tab !== 'rt');
@@ -164,6 +184,19 @@ function specChips(x) {
   ].join('');
 }
 
+// "Hailo (Microchip)" -> "Hailo". Matching the part name too lets Hailo find the Raspberry Pi AI HAT+ 2.
+function ecoName(vendor) { return vendor.replace(/ \(.*\)$/, ''); }
+function matchesEco(x, eco) { return ecoName(x.vendor) === eco || x.name.indexOf(eco) !== -1; }
+
+// Offer only vendors that have parts in the data.
+function fillEcosystems() {
+  var select = document.getElementById('eco');
+  DATA.map(function (x) { return ecoName(x.vendor); })
+    .filter(function (v, i, all) { return all.indexOf(v) === i; })
+    .sort(function (a, b) { return a.localeCompare(b); })
+    .forEach(function (v) { select.add(new Option(v, v)); });
+}
+
 function rank(budget, usecase, powerCap, eco) {
   return DATA
     .map(function (x) {
@@ -177,7 +210,7 @@ function rank(budget, usecase, powerCap, eco) {
       var pass = priceOk && powerOk && useOk;
       // Score for ranking among survivors.
       var score = 0;
-      if (eco !== 'any' && x.vendor === eco) score += 3;
+      if (eco !== 'any' && matchesEco(x, eco)) score += 7;   // outweighs everything below
       if (x.claim_type === 'independent') score += 2;   // trust measured parts more
       if (usecase === 'robotics' && x.category === 'platform') score += 2;
       if (usecase === 'genai' && x.genai_capable) score += 1;
@@ -225,7 +258,7 @@ controls.forEach(function (id) {
 
 fetch('hardware.json')
   .then(function (r) { if (!r.ok) throw new Error('load failed'); return r.json(); })
-  .then(function (d) { DATA = d; render(); })
+  .then(function (d) { DATA = d; fillEcosystems(); render(); })
   .catch(function () {
     resultsEl.innerHTML = '<div class="empty">Could not load <code>hardware.json</code>. ' +
       'Run <code>python scripts/generate_tables.py</code> and serve this folder over HTTP ' +
