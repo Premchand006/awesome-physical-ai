@@ -1,0 +1,30 @@
+name: Suggest a paper or a code link
+description: Add a paper, or a missing code link, project page or venue. Your own paper is welcome.
+title: "[paper] "
+labels: ["paper"]
+body:
+  - type: input
+    id: arxiv
+    attributes:
+      label: arXiv link
+      placeholder: https://arxiv.org/abs/2504.16054
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What does it add?
+      description: One plain sentence for a new paper. For a missing link or venue, paste it here.
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Venue, award or official code link
+      description: Leave empty if there is none yet.
+  - type: checkboxes
+    id: author
+    attributes:
+      label: Disclosure
+      options:
+        - label: I am an author of this paper

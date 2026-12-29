@@ -20,14 +20,29 @@
 
 </div>
 
-Choosing a board? The [hardware picker](https://premchand006.github.io/awesome-physical-ai/docs/picker/) short-lists three parts by budget, use case, power and ecosystem, and shows which of them have an independent benchmark.
+## Start here
+
+- Choosing a board: use the [hardware picker](https://premchand006.github.io/awesome-physical-ai/docs/picker/) for a short list by budget, use case, power and ecosystem, or read the [hardware comparison](hardware-comparison/README.md).
+- Running a robot policy on a board: see [measured speeds and who measured them](vla-and-world-models/on-device-benchmarks.md).
+- Looking for research: [215 papers by scenario](papers/README.md), with venue, citations and code.
+- New to the field: start with the [concepts](concepts/README.md).
+- Found a wrong number? [Report it](CONTRIBUTING.md). A link and a date are enough.
 
 ---
 
-> Content last reviewed: 2026-11-30; Jetson and accelerator prices updated 2026-12-28 (see [CHANGELOG](CHANGELOG.md)). Specs and company status in this field change every month. Every TOPS figure here is a peak vendor claim at a stated precision (INT4, INT8 and FP4 are *not* comparable), and only a handful of parts have independent third-party benchmarks, which are flagged inline. Recent changes: Hailo is now part of Microchip (acquisition closed Sep 21, 2026); Groq is now an inference cloud with its LPU IP licensed to NVIDIA (DOJ probe reported Sep 2026); Blaize is under DOJ/SEC inquiry; Ambarella is in reported talks with NXP (no deal announced); Axelera Europa has shipped since Sep 15, 2026. See the [renames and deprecations page](https://github.com/Premchand006/awesome-embedded-ai-stack/blob/main/renames-and-deprecations.md).
+## Recent updates
+
+- 2026-12-29: [robot policy speeds on Jetson boards](vla-and-world-models/on-device-benchmarks.md), and a [checklist for policies that fail on the robot](vla-and-world-models/troubleshooting.md).
+- 2026-12-28: [215 papers grouped by scenario](papers/README.md).
+- 2026-12-28: Jetson and accelerator prices, after NVIDIA's July 2026 increase.
+- 2026-12-13: the [largest funding rounds of 2026](future-and-market/README.md).
+
+The full history is in the [changelog](CHANGELOG.md). The last full review was on 2026-11-30, and specs in this field change every month. Every TOPS figure here is a peak vendor claim at a stated precision unless it is marked otherwise, and INT4, INT8 and FP4 figures are *not* comparable.
 
 ## Contents
 
+- [Start here](#start-here)
+- [Recent updates](#recent-updates)
 - [What this guide covers](#what-this-guide-covers)
 - [What is Physical AI?](#what-is-physical-ai)
 - [Three market groups](#three-market-groups)
@@ -209,9 +224,9 @@ A few flagship parts are below; the full precision-labeled tables and caveats ar
 | [Qualcomm](companies/qualcomm.md) | Dragonwing IQ10 ref. design | 700 TOPS | not stated | not published | n/a |
 | [Horizon / D-Robotics](companies/horizon-robotics.md) | RDK S100P | 128 TOPS | INT8-equivalent | board ≤150 W supply | 24 GB |
 | [EnCharge](companies/encharge.md) | EN100 (M.2; early access) | 200+ TOPS | analog; precision not stated | 8.25 W | 32 GB |
-| [SiMa.ai](companies/sima-ai.md) | Modalix | 50 TOPS | BF16 + INT8/16 | <10 W | on-chip |
+| [SiMa.ai](companies/sima-ai.md) | Modalix | 50 TOPS | BF16 + INT8/16 | <10 W | 8 or 32 GB on the module |
 | [Mythic](companies/mythic.md) | M1076 | 25 TOPS | analog | 3 W | 80M weights on-chip |
-| [DeepX](companies/deepx.md) | DX-M1 | 25 TOPS | INT8 | 3-5 W | n/a |
+| [DeepX](companies/deepx.md) | DX-M1 | 25 TOPS | INT8 | 3-5 W | 4 GB LPDDR5 |
 
 > Only MemryX (Phoronix), Hailo-10H and Hailo-8 (CNX Software and many other third parties), Axelera Metis (Hackster: ~270 FPS/W measured vs 614 claimed), DeepX DX-M1 (Hackster) and Groq (~241 tok/s on Llama-2-70B) have independent third-party numbers. The one audited edge result of 2026 was submitted by the vendor: Jetson AGX Thor on the new MLPerf Inference v6.1 Edge Agentic benchmark (Sep 16, 2026), with 52.33 tok/s on Qwen3.6-27B, 6.4× faster than a llama.cpp run on the same hardware ([NVIDIA Technical Blog](https://developer.nvidia.com/blog/tensorrt-edge-llm-completes-the-mlperf-edge-agentic-benchmark-6-4x-faster-on-jetson-agx-thor/)). Everything else is vendor-claimed.
 
@@ -325,15 +340,24 @@ The renames and deprecations page is kept in one place, in the companion repo: [
 
 ## Contributing
 
-This guide stays accurate only if people correct it. Useful contributions: fix a spec (with a dated primary source), add verified news, flag a status change, or add a good resource. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md). CI runs a link checker on every PR and an advisory `awesome-lint` check on the resource list.
+This guide stays accurate only if people correct it. You do not need to set anything up:
+
+- [Report a wrong or outdated fact](https://github.com/Premchand006/awesome-physical-ai/issues/new?template=correction.yml)
+- [Suggest a paper or a missing code link](https://github.com/Premchand006/awesome-physical-ai/issues/new?template=paper.yml), including your own
+- [Share a speed measurement](https://github.com/Premchand006/awesome-physical-ai/issues/new?template=benchmark.yml) from a board you have
+- [Suggest a resource](https://github.com/Premchand006/awesome-physical-ai/issues/new?template=resource.yml)
+
+Prefer to edit directly? Small pull requests of one line are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) shows which file to change.
 
 In short: cite a primary source with a date, label vendor claims, state the precision of any TOPS figure, and stay vendor-neutral.
 
-Open issues are tagged [`good first issue`](https://github.com/Premchand006/awesome-physical-ai/labels/good%20first%20issue) and [`help wanted`](https://github.com/Premchand006/awesome-physical-ai/labels/help%20wanted). Use issues to correct a spec, flag a status change or report a dead link (templates are provided), and pull requests to add a company, product or resource. In a field that moves this fast, fixing an outdated number is the most useful thing you can do.
+In a field that moves this fast, fixing an outdated number is the most useful thing you can do.
 
 ---
 
 ## Acknowledgements
+
+Thanks to [Pzalms](https://github.com/Pzalms), who added the AX Engine SGLang entry ([#6](https://github.com/Premchand006/awesome-physical-ai/pull/6)). People whose corrections or additions are merged are credited here.
 
 Made in the tradition of the [Awesome](https://awesome.re) lists and with help from the edge-AI and robotics communities. All product names and trademarks belong to their owners. This is an independent, vendor-neutral resource, and every figure is either sourced or labeled as a vendor claim.
 

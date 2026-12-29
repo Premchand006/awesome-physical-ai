@@ -2,7 +2,7 @@
 
 # Physical AI papers by scenario
 
-215 papers on robots, world models and embodied AI, grouped by what you are trying to build. 100 first appeared in 2026, and 151 have been accepted at a peer-reviewed venue. Each one shows where it was published, how often it is cited, what it adds and where to find the code or project page.
+215 papers on robots, world models and embodied AI, grouped by what you are trying to build. 100 first appeared in 2026, and 152 have been accepted at a peer-reviewed venue. Each one shows where it was published, how often it is cited, what it adds and where to find the code or project page.
 
 How to read the tables:
 
@@ -172,7 +172,7 @@ Whole-body tracking, teleoperation and moving while manipulating.
 | [Psi0](https://arxiv.org/abs/2603.12263)<br>Ψ0: An Open Foundation Model Towards Universal Humanoid Loco-Manipulation | RSS 2026 | 112 | Open loco-manipulation model: pre-train on human video, then post-train on humanoid data. |  |
 | [Perceptive Humanoid Parkour](https://arxiv.org/abs/2602.15827)<br>Perceptive Humanoid Parkour: Chaining Dynamic Human Skills via Motion Matching | RSS 2026 | 92 | Chains human skills into long obstacle courses using onboard depth. | [Project](https://php-parkour.github.io) |
 | [GMT](https://arxiv.org/abs/2506.14770)<br>GMT: General Motion Tracking for Humanoid Whole-Body Control | IROS 2026 | 236 | One policy tracks many kinds of motion using a mixture of experts. | [Code](https://github.com/zixuan417/humanoid-general-motion-tracking)<br>[Project](https://gmt-humanoid.github.io) |
-| [BFM-Zero](https://arxiv.org/abs/2511.04131)<br>BFM-Zero: A Promptable Behavioral Foundation Model for Humanoid Control Using Unsupervised Reinforcement Learning | arXiv, Nov 2025 | 108 | One policy prompted by motions, goals or rewards without retraining; runs on a Unitree G1. |  |
+| [BFM-Zero](https://arxiv.org/abs/2511.04131)<br>BFM-Zero: A Promptable Behavioral Foundation Model for Humanoid Control Using Unsupervised Reinforcement Learning | ICLR 2026 | 108 | One policy prompted by motions, goals or rewards without retraining; runs on a Unitree G1. |  |
 | [HITTER](https://arxiv.org/abs/2508.21043)<br>HITTER: A HumanoId Table TEnnis Robot via Hierarchical Planning and Learning | ICRA 2026 award finalist (planning and control) | 82 | Table tennis robot that kept rallies going for up to 106 consecutive shots. |  |
 | [WholeBodyVLA](https://arxiv.org/abs/2512.11047)<br>WholeBodyVLA: Towards Unified Latent VLA for Whole-Body Loco-Manipulation Control | ICLR 2026 | 112 | Learns loco-manipulation from low-cost human video without action labels. |  |
 | [EgoHumanoid](https://arxiv.org/abs/2602.10106)<br>EgoHumanoid: Unlocking In-the-Wild Loco-Manipulation with Robot-Free Egocentric Demonstration | RSS 2026 | 70 | Trains in-the-wild loco-manipulation from robot-free human recordings plus a little robot data. | [Project](https://opendrivelab.com/EgoHumanoid) |
@@ -414,4 +414,6 @@ Older papers that the ones above build on.
 
 ## Add a paper
 
-Add an entry to `data/papers.yaml` and run `python scripts/generate_papers.py`. The rules are in [CONTRIBUTING.md](../CONTRIBUTING.md). For the models you can download and their licenses, see [VLA and world models](../vla-and-world-models/README.md).
+Know a paper that belongs here, or a missing code link? [Send it with this form](https://github.com/Premchand006/awesome-physical-ai/issues/new?template=paper.yml). Authors are welcome to add their own.
+
+To edit directly, add an entry to `data/papers.yaml` and run `python scripts/generate_papers.py`. The rules are in [CONTRIBUTING.md](../CONTRIBUTING.md). For the models you can download and their licenses, see [VLA and world models](../vla-and-world-models/README.md).

@@ -4,6 +4,10 @@ All notable changes to this repository are documented here (dates `YYYY-MM-DD`).
 
 ## [Unreleased]
 ### Added
+- Robot policy speed on real boards: published latency, power and memory for pi0.5, GR00T N1.7, SmolVLA and others on Jetson AGX Thor, AGX Orin and Orin Nano Super, with who measured each figure.
+- A checklist for trained policies that fail on the robot.
+- Issue forms for corrections, papers, speed measurements and resources. CONTRIBUTING now starts with routes that need no setup and says which file to edit.
+- README: "Start here" and "Recent updates" sections, and credit for contributors.
 - Papers: 215 papers grouped into 20 scenarios, with venue, awards, citation counts and code links. The data is in `data/papers.yaml` and the page is built by `scripts/generate_papers.py`.
 - Future and market: a sourced table of the 21 largest confirmed physical-AI rounds of 2026 (Jan 1 to Dec 13, about $29B combined), with valuations, dates and caveats (NEURA's milestone-based "up to", Generalist's two tranches, Cornerstone's strategic Medtronic investment, Atoms' equity/debt mix). Physical Intelligence (~$1B, close unconfirmed) and FieldAI (~$700M term sheet) are listed separately as reported but not confirmed. Prometheus's $12B Series B and AMI Labs' $1.03B round, both held back in 0.2.0, now have sources and The AMD-World Labs acquisition is added to M&A.
 - `llms-full.txt`: the text of the 31 main pages in one file, built from the `llms.txt` index by `scripts/generate_llms_full.py` (`--check` reports when it is stale).
@@ -20,6 +24,8 @@ All notable changes to this repository are documented here (dates `YYYY-MM-DD`).
 - `data` workflow: the rolling "Stale data check" issue is now opened only when something is stale, and closed automatically when nothing is. `scripts/staleness.py` writes `stale_count` to `GITHUB_OUTPUT`.
 
 ### Fixed
+- Memory in the summary tables: DeepX DX-M1 has 4 GB LPDDR5 and SiMa.ai Modalix modules have 8 or 32 GB. The tables said "n/a" and "on-chip".
+- The pull request template listed options that do not exist in this repo, and the README pointed to empty issue lists.
 - Prices: NVIDIA raised Jetson prices in July 2026 (AGX Thor dev kit $5,499, T4000 $2,999 at 1k units, Orin Nano Super $399). The Raspberry Pi AI HAT+ 2 is now $200. Added prices for Hailo-10H, DeepX DX-M1 and Axelera Metis.
 - The Hailo-8 M.2 price was really the price of the Raspberry Pi AI HAT+. It is now $169.
 - EnCharge EN100: the M.2 card has up to 68 GB/s of memory bandwidth (272 GB/s is the four-chip PCIe card), and the architecture page no longer says all its weights stay on-chip.

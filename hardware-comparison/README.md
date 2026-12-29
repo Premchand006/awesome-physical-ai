@@ -9,11 +9,11 @@ Labels: "independent" means a third party ran a hands-on benchmark; "audited" me
 |---|---|---|---|---|---|---|---|
 | [Hailo (Microchip)](../companies/hailo.md) | Hailo-10H | 40 / 20 TOPS | INT4 / INT8 | 4-8 GB on-module | ~2.5 W | M.2 | shipping; Microchip-owned since Sep 21, 2026 |
 | [Hailo (Microchip)](../companies/hailo.md) | Hailo-8 | 26 TOPS | INT8 | on-chip (no DRAM) | ~2.5 W | M.2 / module | shipping |
-| [SiMa.ai](../companies/sima-ai.md) | Modalix M-series | 50 TOPS | BF16 + INT8/16 | on-chip | <10 W | SoM / SoC | shipping |
+| [SiMa.ai](../companies/sima-ai.md) | Modalix M-series | 50 TOPS | BF16 + INT8/16 | 8 or 32 GB on the module | <10 W | SoM / SoC | shipping |
 | [Axelera](../companies/axelera.md) | Metis | up to 214 / 856 TOPS | INT8 | n/a | card-level | M.2 / PCIe | shipping |
 | [Axelera](../companies/axelera.md) | Europa | 629 TOPS per AIPU | INT8 | 64 GB per AIPU + 128 MB L2 SRAM | 45 W TDP per AIPU | PCIe (Edge 232p) / 4-AIPU server card | shipping since Sep 15, 2026 ([StorageReview](https://www.storagereview.com/news/axelera-europa-ships-629-tops-at-45w-per-aipu-in-validated-dell-xe5-and-supermicro-servers)) |
 | [Blaize](../companies/blaize.md) | GSP El Cano | 16 TOPS | INT8 | n/a | 7 W | module | listed; company under DOJ/SEC inquiry (Oct 2026 8-K) |
-| [DeepX](../companies/deepx.md) | DX-M1 | 25 TOPS | INT8 | n/a | 3-5 W | M.2 2280 | mass production (~Apr 2026) |
+| [DeepX](../companies/deepx.md) | DX-M1 | 25 TOPS | INT8 | 4 GB LPDDR5 | 3-5 W | M.2 2280 | mass production (~Apr 2026) |
 | [DeepX](../companies/deepx.md) | DX-M2 | not published | not published | n/a | ~5 W target | n/a | design complete Nov 2026; first silicon Mar 2027 |
 | [MemryX](../companies/memryx.md) | MX3 (4-chip M.2) | 24 TOPS | 4/8/16-bit + BF16 | on-chip (~42M params) | 6-8 W | M.2 | shipping |
 | [Mythic](../companies/mythic.md) | M1076 AMP | 25 TOPS | analog | up to 80M weights on-chip | 3 W | M.2 / PCIe | listed |

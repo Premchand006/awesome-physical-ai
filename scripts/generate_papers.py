@@ -165,7 +165,10 @@ def build(data):
         "",
         "## Add a paper",
         "",
-        "Add an entry to `data/papers.yaml` "
+        "Know a paper that belongs here, or a missing code link? "
+        "[Send it with this form](https://github.com/Premchand006/awesome-physical-ai/issues/new?template=paper.yml). Authors are welcome to add their own.",
+        "",
+        "To edit directly, add an entry to `data/papers.yaml` "
         "and run `python scripts/generate_papers.py`. The rules are in "
         "[CONTRIBUTING.md](../CONTRIBUTING.md). For the models you can download and their licenses, see "
         "[VLA and world models](../vla-and-world-models/README.md).",

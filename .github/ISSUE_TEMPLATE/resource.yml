@@ -1,0 +1,43 @@
+name: Suggest a resource
+description: A tool, SDK, course, dataset or community for the resource list.
+title: "[resource] "
+labels: ["resource"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Name and link
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      options:
+        - Company SDKs and docs
+        - Edge inference and compilers
+        - Model optimization and quantization
+        - Robotics software
+        - Visualization and debugging
+        - Robot learning and VLA
+        - World models and simulation
+        - Low-cost hardware for learning
+        - Courses and books
+        - Benchmarks and analysis
+        - Communities and newsletters
+        - Other awesome lists
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What is it useful for?
+    validations:
+      required: true
+  - type: checkboxes
+    id: maker
+    attributes:
+      label: Disclosure
+      options:
+        - label: I made this or work on it

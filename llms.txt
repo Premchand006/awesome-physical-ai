@@ -13,6 +13,8 @@ The full text of the pages below is in [llms-full.txt](https://premchand006.gith
 - [Architecture philosophies](https://premchand006.github.io/awesome-physical-ai/architecture-philosophies/): ten chip designs, from SIMT GPU to in-memory compute, and their trade-offs
 - [Hardware comparison](https://premchand006.github.io/awesome-physical-ai/hardware-comparison/): specs by precision and shipping status; vendor vs independent vs MLPerf results
 - [VLA and world models](https://premchand006.github.io/awesome-physical-ai/vla-and-world-models/): robot models with licenses: pi0.5, GR00T, Gemini Robotics, Helix, Cosmos 3, LeRobot
+- [Robot policy speed on real boards](https://premchand006.github.io/awesome-physical-ai/vla-and-world-models/on-device-benchmarks.html): published latency, power and memory for pi0.5, GR00T and SmolVLA on Jetson, with who measured each
+- [When a trained policy fails on the robot](https://premchand006.github.io/awesome-physical-ai/vla-and-world-models/troubleshooting.html): checklist for fine-tuned policies
 - [Papers by scenario](https://premchand006.github.io/awesome-physical-ai/papers/): 215 research papers by use case with venue, award, citation count and code
 - [Applications](https://premchand006.github.io/awesome-physical-ai/applications/): deployment status by vertical with named, dated sources; humanoid pilots
 - [Future and market](https://premchand006.github.io/awesome-physical-ai/future-and-market/): IFR robot counts, market-size ranges, 2026 funding rounds and M&A
