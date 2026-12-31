@@ -32,6 +32,7 @@
 
 ## Recent updates
 
+- 2026-12-31: [alternatives to Jetson](hardware-comparison/README.md#alternatives-to-jetson) after the July price increase, with current prices.
 - 2026-12-29: [robot policy speeds on Jetson boards](vla-and-world-models/on-device-benchmarks.md), and a [checklist for policies that fail on the robot](vla-and-world-models/troubleshooting.md).
 - 2026-12-28: [215 papers grouped by scenario](papers/README.md).
 - 2026-12-28: Jetson and accelerator prices, after NVIDIA's July 2026 increase.

@@ -4,6 +4,7 @@ All notable changes to this repository are documented here (dates `YYYY-MM-DD`).
 
 ## [Unreleased]
 ### Added
+- Hardware comparison: alternatives to Jetson after the July 2026 price increase, with current prices, ROS 2 support, drawbacks and the Open Navigation robot benchmark. Adds Jetson Orin NX, RDK X5, RDK S100, VENTUNO Q, Kria and the AMD X100 developer kit.
 - Robot policy speed on real boards: published latency, power and memory for pi0.5, GR00T N1.7, SmolVLA and others on Jetson AGX Thor, AGX Orin and Orin Nano Super, with who measured each figure.
 - A checklist for trained policies that fail on the robot.
 - Issue forms for corrections, papers, speed measurements and resources. CONTRIBUTING now starts with routes that need no setup and says which file to edit.
@@ -26,6 +27,7 @@ All notable changes to this repository are documented here (dates `YYYY-MM-DD`).
 - `data` workflow: the rolling "Stale data check" issue is now opened only when something is stale, and closed automatically when nothing is. `scripts/staleness.py` writes `stale_count` to `GITHUB_OUTPUT`.
 
 ### Fixed
+- NVIDIA page: AGX Orin now has a price instead of "$$$", and Orin NX is listed. The AMD page has X100 specifications and the developer kit price.
 - Memory in the summary tables: DeepX DX-M1 has 4 GB LPDDR5 and SiMa.ai Modalix modules have 8 or 32 GB. The tables said "n/a" and "on-chip".
 - The pull request template listed options that do not exist in this repo, and the README pointed to empty issue lists.
 - Prices: NVIDIA raised Jetson prices in July 2026 (AGX Thor dev kit $5,499, T4000 $2,999 at 1k units, Orin Nano Super $399). The Raspberry Pi AI HAT+ 2 is now $200. Added prices for Hailo-10H, DeepX DX-M1 and Axelera Metis.
