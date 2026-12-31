@@ -6,6 +6,8 @@ Thanks for helping keep this guide accurate and vendor-neutral. Pick the route t
 2. Edit one line in the browser. Open the file on GitHub, click the pencil and propose the change.
 3. Send a full pull request. The steps are under [Submit](#submit).
 
+Not sure what to work on? Pick one of the [good first issues](https://github.com/Premchand006/awesome-physical-ai/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+
 You never have to run the scripts. If a check fails because a generated page is out of date, the maintainer will rebuild it. Expect a first reply within 7 days. If you work for a company or wrote the paper you are adding, say so; it does not count against you.
 
 ## Which file to edit
