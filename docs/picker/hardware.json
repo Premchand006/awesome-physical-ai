@@ -13,6 +13,7 @@
       "min": 40,
       "max": 130
     },
+    "power_note": null,
     "memory": "128 GB LPDDR5X",
     "genai_capable": true,
     "price_usd": 5499,
@@ -35,11 +36,127 @@
       "min": 7,
       "max": 25
     },
+    "power_note": null,
     "memory": "8 GB LPDDR5, 102 GB/s",
     "genai_capable": true,
     "price_usd": 399,
     "price_note": null,
     "best_for": "Prototyping, robotics entry, small GenAI",
+    "claim_type": "vendor",
+    "status": "available"
+  },
+  {
+    "id": "jetson-agx-orin-64gb",
+    "name": "NVIDIA Jetson AGX Orin 64 GB (Dev Kit)",
+    "vendor": "NVIDIA",
+    "category": "platform",
+    "ai_perf": {
+      "value": 275,
+      "unit": "TOPS",
+      "precision": "INT8-sparse"
+    },
+    "power_w": {
+      "min": 15,
+      "max": 60
+    },
+    "power_note": null,
+    "memory": "64 GB LPDDR5, 204.8 GB/s",
+    "genai_capable": true,
+    "price_usd": 3499,
+    "price_note": null,
+    "best_for": "Existing Orin robots and CUDA code that needs more memory than Orin NX",
+    "claim_type": "vendor",
+    "status": "available"
+  },
+  {
+    "id": "jetson-orin-nx-16gb",
+    "name": "NVIDIA Jetson Orin NX 16 GB (module)",
+    "vendor": "NVIDIA",
+    "category": "module",
+    "ai_perf": {
+      "value": 157,
+      "unit": "TOPS",
+      "precision": "INT8-sparse"
+    },
+    "power_w": {
+      "min": 10,
+      "max": 40
+    },
+    "power_note": null,
+    "memory": "16 GB LPDDR5",
+    "genai_capable": true,
+    "price_usd": 999,
+    "price_note": "1k units; needs a carrier board",
+    "best_for": "Compact robots and drones that need CUDA and 16 GB",
+    "claim_type": "vendor",
+    "status": "available"
+  },
+  {
+    "id": "d-robotics-rdk-s100",
+    "name": "D-Robotics RDK S100 (Dev Kit)",
+    "vendor": "D-Robotics",
+    "category": "platform",
+    "ai_perf": {
+      "value": 80,
+      "unit": "TOPS",
+      "precision": "INT8-equivalent"
+    },
+    "power_w": {
+      "min": 20,
+      "max": 20
+    },
+    "power_note": "module only, normal use",
+    "memory": "12 GB LPDDR5",
+    "genai_capable": true,
+    "price_usd": 499,
+    "price_note": null,
+    "best_for": "Robots that need AI and real-time motor control on one board, without CUDA",
+    "claim_type": "vendor",
+    "status": "available"
+  },
+  {
+    "id": "d-robotics-rdk-s100p",
+    "name": "D-Robotics RDK S100P (Dev Kit)",
+    "vendor": "D-Robotics",
+    "category": "platform",
+    "ai_perf": {
+      "value": 128,
+      "unit": "TOPS",
+      "precision": "INT8-equivalent"
+    },
+    "power_w": {
+      "min": 25,
+      "max": 25
+    },
+    "power_note": "module only, normal use",
+    "memory": "24 GB LPDDR5",
+    "genai_capable": true,
+    "price_usd": 899,
+    "price_note": null,
+    "best_for": "Larger robots that need AI, real-time control and 24 GB, without CUDA",
+    "claim_type": "vendor",
+    "status": "available"
+  },
+  {
+    "id": "arduino-ventuno-q",
+    "name": "Arduino VENTUNO Q (Qualcomm IQ-8275)",
+    "vendor": "Arduino",
+    "category": "platform",
+    "ai_perf": {
+      "value": 40,
+      "unit": "TOPS",
+      "precision": "INT8"
+    },
+    "power_w": {
+      "min": 7,
+      "max": 37
+    },
+    "power_note": "whole board; max is a peak",
+    "memory": "16 GB LPDDR5",
+    "genai_capable": true,
+    "price_usd": 399,
+    "price_note": null,
+    "best_for": "ROS 2 robots that need 16 GB and a real-time microcontroller at the price of an Orin Nano Super",
     "claim_type": "vendor",
     "status": "available"
   },
@@ -57,6 +174,7 @@
       "min": 40,
       "max": 70
     },
+    "power_note": null,
     "memory": "64 GB",
     "genai_capable": true,
     "price_usd": 2999,
@@ -79,6 +197,7 @@
       "min": 2,
       "max": 3
     },
+    "power_note": null,
     "memory": "8 GB on HAT (LPDDR4X or LPDDR5; sources conflict) + Pi RAM",
     "genai_capable": true,
     "price_usd": 200,
@@ -101,6 +220,7 @@
       "min": 2,
       "max": 3
     },
+    "power_note": null,
     "memory": "4-8 GB on-module LPDDR4X",
     "genai_capable": true,
     "price_usd": 229,
@@ -123,6 +243,7 @@
       "min": 2,
       "max": 3
     },
+    "power_note": null,
     "memory": "on-chip (no external DRAM)",
     "genai_capable": false,
     "price_usd": 169,
@@ -145,6 +266,7 @@
       "min": 5,
       "max": 10
     },
+    "power_note": null,
     "memory": "8-32 GB LPDDR5 on module",
     "genai_capable": true,
     "price_usd": 349,
@@ -167,6 +289,7 @@
       "min": 8,
       "max": 40
     },
+    "power_note": null,
     "memory": "on-card",
     "genai_capable": false,
     "price_usd": null,
@@ -189,6 +312,7 @@
       "min": 45,
       "max": 45
     },
+    "power_note": null,
     "memory": "64 GB per AIPU + 128 MB on-chip L2 SRAM",
     "genai_capable": true,
     "price_usd": null,
@@ -211,6 +335,7 @@
       "min": 7,
       "max": 7
     },
+    "power_note": null,
     "memory": "on-module",
     "genai_capable": false,
     "price_usd": null,
@@ -233,6 +358,7 @@
       "min": 3,
       "max": 5
     },
+    "power_note": null,
     "memory": "4 GB LPDDR5",
     "genai_capable": false,
     "price_usd": 139,
@@ -255,6 +381,7 @@
       "min": 6,
       "max": 8
     },
+    "power_note": null,
     "memory": "on-chip (~42M params, no external DRAM)",
     "genai_capable": false,
     "price_usd": 149,
@@ -277,6 +404,7 @@
       "min": 3,
       "max": 3
     },
+    "power_note": null,
     "memory": "up to 80M weights on-chip",
     "genai_capable": false,
     "price_usd": null,
@@ -299,6 +427,7 @@
       "min": 8,
       "max": 9
     },
+    "power_note": null,
     "memory": "32 GB LPDDR (up to 68 GB/s)",
     "genai_capable": true,
     "price_usd": null,
@@ -321,6 +450,7 @@
       "min": 40,
       "max": 40
     },
+    "power_note": null,
     "memory": "128 GB LPDDR (272 GB/s total)",
     "genai_capable": true,
     "price_usd": null,
@@ -343,6 +473,7 @@
       "min": 15,
       "max": 20
     },
+    "power_note": null,
     "memory": "system",
     "genai_capable": true,
     "price_usd": null,

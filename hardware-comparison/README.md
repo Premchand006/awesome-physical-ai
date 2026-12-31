@@ -49,7 +49,7 @@ All figures are vendor-claimed; none had an independent hands-on benchmark as of
 | [NVIDIA](../companies/nvidia.md) Jetson Orin Nano Super | 67 TOPS | INT8 (sparse) | 8 GB | 7-25 W | $399 | shipping |
 | [NVIDIA](../companies/nvidia.md) Jetson Orin Nano 2 | 78 TOPS | precision not stated | 8 GB | ~9 W claimed (Super-level perf) | not announced | announced; H1 2027 |
 | [Qualcomm](../companies/qualcomm.md) Dragonwing IQ10 reference design | 700 TOPS | precision not stated | n/a | not published | n/a | commercially available Sep 2026 |
-| [Horizon / D-Robotics](../companies/horizon-robotics.md) RDK S100P | 128 TOPS | INT8-equivalent | 24 GB LPDDR5 | board supply up to 150 W (not SoC power) | $899 | available (China focus) |
+| [Horizon / D-Robotics](../companies/horizon-robotics.md) RDK S100P | 128 TOPS | INT8-equivalent | 24 GB LPDDR5 | [25 W](https://archive.d-robotics.cc/downloads/hardware/rdk_s100/rdk_s100/S100_SIP_Typical_Scenario_Power_Consumption_V1P0_20251015-en.xlsx) (module only, normal use); board supply up to 150 W | $899 | available (China focus) |
 | Raspberry Pi 5 + AI HAT+ 2 (Hailo-10H) | 40 TOPS | INT4 | 8 GB on HAT (LPDDR4X or LPDDR5; sources conflict) | ~2.5 W (NPU) | $200 + Pi ($130 at launch) | shipping |
 
 Prices were checked on 2026-12-28 for Jetson and the AI HAT+ 2. NVIDIA raised Jetson prices in July 2026 ([CNX Software, Jul 22, 2026](https://www.cnx-software.com/2026/07/22/nvidia-increases-the-price-of-jetson-modules-and-devkits-by-up-to-101/); current list: [NVIDIA Jetson FAQ](https://developer.nvidia.com/embedded/faq)). The AI HAT+ 2 went up in April 2026 ([The Register](https://www.theregister.com/on-prem/2026/04/01/prices-hiked-on-most-raspberry-pi-4-and-5-variants/5222785)) and is listed at $200 by [PiShop.us](https://www.pishop.us/product/raspberry-pi-ai-hat-2).
@@ -78,7 +78,7 @@ What you could use instead:
 | AMD Kria KV260 | FPGA; no TOPS figure found | 4 GB | [$249](https://www.amd.com/en/products/system-on-modules/kria/k26/kv260-vision-starter-kit.html) | not stated on the product page | 26-week lead time; FPGA skills help |
 | AMD Kria KR260 | FPGA; no TOPS figure found | 4 GB | [$349](https://www.amd.com/en/products/system-on-modules/kria/k26/kr260-robotics-starter-kit.html) | yes, native | same as the KV260 |
 | Raspberry Pi 5 + AI HAT+ 2 | 40 TOPS INT4 (Hailo-10H) | 8 GB on the HAT, plus the Pi's own | $200 + Pi | not checked | an 8 GB Pi 5 was [$175 in Apr 2026](https://www.cnx-software.com/2026/04/28/what-a-difference-two-years-make-comparing-sbc-prices-in-2024-and-2026/), so the pair costs about as much as an Orin Nano Super |
-| Arduino VENTUNO Q (Qualcomm IQ-8275) | 40 "dense" TOPS, precision not stated | 16 GB | [$399](https://store-usa.arduino.cc/products/ventuno-q) | [yes](https://www.arduino.cc/product-ventuno-q/) | new in 2026; no independent benchmark found |
+| Arduino VENTUNO Q (Qualcomm IQ-8275) | 40 TOPS [INT8, dense](https://docs.qualcomm.com/doc/87-83839-1/87-83839-1_REV_A_Qualcomm_IQ8_Series_Product_Brief.pdf) | 16 GB | [$399](https://store-usa.arduino.cc/products/ventuno-q) | [yes](https://www.arduino.cc/product-ventuno-q/) | new in 2026; no independent benchmark found |
 | D-Robotics RDK S100 | 80 TOPS INT8 | 12 GB | [$499](https://www.dfrobot.com/product-2945.html) | D-Robotics' own ROS-based stack | China-focused ecosystem |
 | D-Robotics RDK S100P | 128 TOPS INT8-equivalent | 24 GB | [$899](https://www.dfrobot.com/product-2945.html) | [based on ROS 2 Humble](https://www.cnx-software.com/?p=176441) | China-focused ecosystem; no independent benchmark found |
 | AMD Kria AI developer platform (Ryzen AI Embedded X199) | up to 50 TOPS on the NPU, precision not stated, plus a large GPU | 128 GB | [$5,499](https://www.amd.com/en/products/system-on-modules/kria/ai/robotics-developer-platform.html) | [yes](https://newsroom.amd.com/news/aai-2026-kria-robotics-dev-platform/) | same price as the AGX Thor kit; 28-week lead time |
@@ -93,6 +93,8 @@ How to narrow it down:
 - You need more memory at the price of an Orin Nano Super: the VENTUNO Q has 16 GB against 8 GB, but little public testing.
 - You need fixed timing or unusual sensors: Kria's FPGA suits that, with only 4 GB of memory.
 - You run a full autonomy stack with a large model: compare AGX Thor with AMD's X100 series. It will not save money on the developer kit.
+
+The [picker](../docs/picker/) includes the three Jetson boards, the AI HAT+ 2, RDK S100, RDK S100P and VENTUNO Q. We left out the others because we found no published power consumption, or no TOPS figure with its precision.
 
 There is one public comparison on a full robot workload. Open Navigation, which maintains Nav2, ran a simulated warehouse forklift with nine sensor streams and a vision-language model:
 
@@ -128,6 +130,11 @@ Edit the YAML, not this block. Parts enter the YAML only when both a power figur
 |---|---|---|---|---|---|---|---|---|
 | NVIDIA Jetson AGX Thor (Dev Kit) | NVIDIA | 2070 TFLOPS (FP4) | 40-130 W | 128 GB LPDDR5X | yes | $5,499 | available | vendor |
 | NVIDIA Jetson Orin Nano Super (Dev Kit) | NVIDIA | 67 TOPS (INT8-sparse) | 7-25 W | 8 GB LPDDR5, 102 GB/s | yes | $399 | available | vendor |
+| NVIDIA Jetson AGX Orin 64 GB (Dev Kit) | NVIDIA | 275 TOPS (INT8-sparse) | 15-60 W | 64 GB LPDDR5, 204.8 GB/s | yes | $3,499 | available | vendor |
+| NVIDIA Jetson Orin NX 16 GB (module) | NVIDIA | 157 TOPS (INT8-sparse) | 10-40 W | 16 GB LPDDR5 | yes | $999 (1k units; needs a carrier board) | available | vendor |
+| D-Robotics RDK S100 (Dev Kit) | D-Robotics | 80 TOPS (INT8-equivalent) | 20 W (module only, normal use) | 12 GB LPDDR5 | yes | $499 | available | vendor |
+| D-Robotics RDK S100P (Dev Kit) | D-Robotics | 128 TOPS (INT8-equivalent) | 25 W (module only, normal use) | 24 GB LPDDR5 | yes | $899 | available | vendor |
+| Arduino VENTUNO Q (Qualcomm IQ-8275) | Arduino | 40 TOPS (INT8) | 7-37 W (whole board; max is a peak) | 16 GB LPDDR5 | yes | $399 | available | vendor |
 | NVIDIA Jetson T4000 (module) | NVIDIA | 1200 TFLOPS (FP4) | 40-70 W | 64 GB | yes | $2,999 (1k units) | available | vendor |
 | Raspberry Pi 5 + AI HAT+ 2 (Hailo-10H) | Raspberry Pi | 40 TOPS (INT4) | 2-3 W | 8 GB on HAT (LPDDR4X or LPDDR5; sources conflict) + Pi RAM | yes | $200 (HAT only) | available | independent |
 | Hailo-10H (discrete M.2) | Hailo (Microchip) | 40 TOPS (INT4) | 2-3 W | 4-8 GB on-module LPDDR4X | yes | $229 (8 GB) | available | independent |

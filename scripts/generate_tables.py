@@ -62,7 +62,9 @@ def perf_str(i):
 
 def power_str(i):
     lo, hi = i["power_w"]["min"], i["power_w"]["max"]
-    return f"{lo} W" if lo == hi else f"{lo}-{hi} W"
+    power = f"{lo} W" if lo == hi else f"{lo}-{hi} W"
+    note = i.get("power_note")
+    return f"{power} ({note})" if note else power
 
 
 def price_str(i):
@@ -118,7 +120,7 @@ def inject(text, block):
 def picker_payload(items):
     """Trim each entry to the fields the picker needs (keeps hardware.json small)."""
     keep = (
-        "id", "name", "vendor", "category", "ai_perf", "power_w", "memory",
+        "id", "name", "vendor", "category", "ai_perf", "power_w", "power_note", "memory",
         "genai_capable", "price_usd", "price_note", "best_for", "claim_type", "status",
     )
     return [{k: i.get(k) for k in keep} for i in items]

@@ -4,6 +4,7 @@ All notable changes to this repository are documented here (dates `YYYY-MM-DD`).
 
 ## [Unreleased]
 ### Added
+- Hardware picker: Jetson AGX Orin, Jetson Orin NX, D-Robotics RDK S100 and S100P, and Arduino VENTUNO Q, with notes on how each power figure was measured. The picker also lists every other part that fits below its top three, and links to the boards it leaves out and to the correction form.
 - Hardware comparison: alternatives to Jetson after the July 2026 price increase, with current prices, ROS 2 support, drawbacks and the Open Navigation robot benchmark. Adds Jetson Orin NX, RDK X5, RDK S100, VENTUNO Q, Kria and the AMD X100 developer kit.
 - Robot policy speed on real boards: published latency, power and memory for pi0.5, GR00T N1.7, SmolVLA and others on Jetson AGX Thor, AGX Orin and Orin Nano Super, with who measured each figure.
 - A checklist for trained policies that fail on the robot.
