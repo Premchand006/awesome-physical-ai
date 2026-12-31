@@ -56,6 +56,56 @@ Prices were checked on 2026-12-28 for Jetson and the AI HAT+ 2. NVIDIA raised Je
 
 Sources for the new 2026 rows: [CNX Software (T3000/T2000)](https://www.cnx-software.com/2026/07/16/nvidia-jetson-t2000-and-t3000-modules-for-edge-ai-and-robotics-applications/); [HPCwire (Orin Nano 2)](https://www.hpcwire.com/off-the-wire/nvidia-unveils-jetson-orin-nano-2-for-robotics-and-edge-ai/); [NVIDIA IR (T4000)](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Releases-New-Physical-AI-Models-as-Global-Partners-Unveil-Next-Generation-Robots/default.aspx); [HotHardware (IQ10)](https://hothardware.com/news/qualcomm-unveils-dragonwing-iq10); [CNX Software (RDK S100P)](https://www.cnx-software.com/?p=176441); [CNX Software (AI HAT+ 2)](https://www.cnx-software.com/2026/01/15/raspberry-pi-ai-hat-2-targets-generative-ai-llm-vlm-with-hailo-10h-accelerator/).
 
+## Alternatives to Jetson
+NVIDIA raised Jetson prices by up to 101% in July 2026, and people building ROS robots started [asking what else they could use](https://discourse.openrobotics.org/t/56841). The answer depends mostly on software. If your code needs CUDA, none of the boards below will run it without porting. Prices were checked on 2026-12-31 unless a date is given.
+
+What Jetson costs now:
+
+| Jetson | AI perf (vendor, sparse INT8) | Memory | Power | Before July 2026 | Now |
+|---|---|---|---|---:|---:|
+| Orin Nano Super dev kit | 67 TOPS | 8 GB | 7-25 W | $249 | $399 |
+| Orin NX 16 GB module | 157 TOPS | 16 GB | 10-40 W | $599 | $999 at 1k units |
+| AGX Orin 64 GB dev kit | 275 TOPS | 64 GB | 15-60 W | $1,999 | $3,499 |
+
+Sources: [NVIDIA Jetson FAQ](https://developer.nvidia.com/embedded/faq) for current prices, [CNX Software](https://www.cnx-software.com/2026/07/22/nvidia-increases-the-price-of-jetson-modules-and-devkits-by-up-to-101/) for the old ones, and [NVIDIA](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/) for the specs. The Orin NX module also needs a carrier board. AGX Thor and T4000 are in the table above.
+
+What you could use instead:
+
+| Board | AI perf (vendor) | Memory | Price | ROS 2 | Watch out for |
+|---|---|---|---:|---|---|
+| D-Robotics RDK X5 | 10 TOPS, precision not stated | 4 or 8 GB | [$130](https://www.dfrobot.com/product-2945.html) / [$190](https://www.dfrobot.com/product-2944.html) | sold for ROS robots | far less compute than any Orin; models must be converted for its BPU |
+| Radxa ROCK 5B+ (RK3588) | 6 TOPS INT8 | 8 GB version | [$129.99, sold out in Apr 2026](https://www.cnx-software.com/2026/04/28/what-a-difference-two-years-make-comparing-sbc-prices-in-2024-and-2026/) | used by [people in the thread](https://discourse.openrobotics.org/t/56841) | the same thread warns about immature tools |
+| AMD Kria KV260 | FPGA; no TOPS figure found | 4 GB | [$249](https://www.amd.com/en/products/system-on-modules/kria/k26/kv260-vision-starter-kit.html) | not stated on the product page | 26-week lead time; FPGA skills help |
+| AMD Kria KR260 | FPGA; no TOPS figure found | 4 GB | [$349](https://www.amd.com/en/products/system-on-modules/kria/k26/kr260-robotics-starter-kit.html) | yes, native | same as the KV260 |
+| Raspberry Pi 5 + AI HAT+ 2 | 40 TOPS INT4 (Hailo-10H) | 8 GB on the HAT, plus the Pi's own | $200 + Pi | not checked | an 8 GB Pi 5 was [$175 in Apr 2026](https://www.cnx-software.com/2026/04/28/what-a-difference-two-years-make-comparing-sbc-prices-in-2024-and-2026/), so the pair costs about as much as an Orin Nano Super |
+| Arduino VENTUNO Q (Qualcomm IQ-8275) | 40 "dense" TOPS, precision not stated | 16 GB | [$399](https://store-usa.arduino.cc/products/ventuno-q) | [yes](https://www.arduino.cc/product-ventuno-q/) | new in 2026; no independent benchmark found |
+| D-Robotics RDK S100 | 80 TOPS INT8 | 12 GB | [$499](https://www.dfrobot.com/product-2945.html) | D-Robotics' own ROS-based stack | China-focused ecosystem |
+| D-Robotics RDK S100P | 128 TOPS INT8-equivalent | 24 GB | [$899](https://www.dfrobot.com/product-2945.html) | [based on ROS 2 Humble](https://www.cnx-software.com/?p=176441) | China-focused ecosystem; no independent benchmark found |
+| AMD Kria AI developer platform (Ryzen AI Embedded X199) | up to 50 TOPS on the NPU, precision not stated, plus a large GPU | 128 GB | [$5,499](https://www.amd.com/en/products/system-on-modules/kria/ai/robotics-developer-platform.html) | [yes](https://newsroom.amd.com/news/aai-2026-kria-robotics-dev-platform/) | same price as the AGX Thor kit; 28-week lead time |
+
+These TOPS figures use different precisions and counting methods, so they do not rank the boards. Qualcomm's Dragonwing IQ10 also came up in the thread, but we found no public price.
+
+How to narrow it down:
+
+- You depend on CUDA, Isaac ROS or published robot-policy code: stay on Jetson. Try a faster runtime before you pay for a bigger board, because [software alone changed one policy's speed by about 13 times](../vla-and-world-models/on-device-benchmarks.md).
+- You run object detection or tracking: an accelerator on a small computer is often enough. Hailo-8, DeepX DX-M1 and MemryX MX3 modules cost $139 to $169 and have [independent benchmarks](#which-edge-ai-accelerators-have-independent-benchmarks).
+- You want ROS 2 on a small budget: the RDK X5 is the cheapest board here that is sold for it.
+- You need more memory at the price of an Orin Nano Super: the VENTUNO Q has 16 GB against 8 GB, but little public testing.
+- You need fixed timing or unusual sensors: Kria's FPGA suits that, with only 4 GB of memory.
+- You run a full autonomy stack with a large model: compare AGX Thor with AMD's X100 series. It will not save money on the developer kit.
+
+There is one public comparison on a full robot workload. Open Navigation, which maintains Nav2, ran a simulated warehouse forklift with nine sensor streams and a vision-language model:
+
+| Platform, at maximum power | Mean CPU use | Missed control deadlines per second | Mean board power |
+|---|---:|---:|---:|
+| AMD Strix Halo (stand-in for the X100 series) | 18.1% | 0.46 | 118 W |
+| Jetson AGX Thor | 49.8% | 1.58 | 92 W |
+| Jetson AGX Orin | 93.6% | 5.65 | 31 W |
+
+It found the AMD part and Thor very close on GPU and memory, with AMD ahead on CPU. AGX Orin did not finish 70% of its missions, so its power figure covers less work. The work was [a collaboration with AMD](https://opennav.org/news/opennav-robotics-workload-benchmark/), which Open Navigation says did not influence it. The [method, logs and code](https://open-navigation.github.io/opennav_robotics_workload_benchmark/) are public.
+
+Using something that is not listed, or seeing a different price? [Tell us](https://github.com/Premchand006/awesome-physical-ai/issues/new?template=correction.yml).
+
 ## Datacenter context
 | Company | Part | Notes | Status (Nov 2026) |
 |---|---|---|---|

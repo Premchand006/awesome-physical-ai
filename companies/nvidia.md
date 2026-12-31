@@ -28,7 +28,8 @@ All figures are vendor-claimed.
 | Jetson T2000 (module) | 400 TFLOPS (sparse) | FP4 | 16 GB, 137 GB/s | not specified | not announced | announced Jul 15, 2026; ships Q1 2027 |
 | Jetson Orin Nano Super | 67 TOPS | INT8 (sparse) | 8 GB | 7-25 W | $399 | shipping |
 | Jetson Orin Nano 2 | 78 TOPS | precision not stated | 8 GB | ~9 W claimed for Super-level performance | not announced | announced Aug 25, 2026; H1 2027 |
-| Jetson AGX Orin | up to 275 TOPS | INT8 | 32/64 GB | 15-60 W | $$$ | shipping |
+| Jetson AGX Orin | up to 275 TOPS | INT8 (sparse) | 32/64 GB | 15-60 W | $3,499 dev kit; modules $1,799 (32 GB) and $2,999 (64 GB) at 1k units ([NVIDIA Jetson FAQ](https://developer.nvidia.com/embedded/faq)) | shipping |
+| Jetson Orin NX (module) | 117 / 157 TOPS | INT8 (sparse) | 8 / 16 GB | 10-40 W | $649 / $999 at 1k units ([NVIDIA Jetson FAQ](https://developer.nvidia.com/embedded/faq)) | shipping |
 
 Thor's T5000 pairs a Blackwell GPU (2,560 CUDA cores, 96 fifth-gen Tensor Cores) with a 14-core Arm Neoverse-V3AE CPU; NVIDIA cites 7.5× the AI compute and 3.5× the energy efficiency of AGX Orin.
 
