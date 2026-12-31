@@ -347,6 +347,8 @@ This guide stays accurate only if people correct it. You do not need to set anyt
 - [Share a speed measurement](https://github.com/Premchand006/awesome-physical-ai/issues/new?template=benchmark.yml) from a board you have
 - [Suggest a resource](https://github.com/Premchand006/awesome-physical-ai/issues/new?template=resource.yml)
 
+Looking for something small to do? The [good first issues](https://github.com/Premchand006/awesome-physical-ai/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) each say what is needed and when it is done, and none of them need any setup.
+
 Prefer to edit directly? Small pull requests of one line are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) shows which file to change.
 
 In short: cite a primary source with a date, label vendor claims, state the precision of any TOPS figure, and stay vendor-neutral.
