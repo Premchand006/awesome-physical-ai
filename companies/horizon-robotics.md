@@ -20,10 +20,12 @@ The S100-series SoC runs perception and VLA-style models on the Nash BPU while a
 ## Flagship products (vendor-claimed)
 | Product | AI perf | Precision | CPU | Memory | Price | Status |
 |---|---|---|---|---|---|---|
-| RDK S100 | 80 TOPS | INT8 | n/a | 12 GB LPDDR5 | n/a | available ([D-Robotics](https://en.d-robotics.cc/rdks100); [DFRobot](https://www.dfrobot.com/product-3167.html)) |
+| RDK S100 | 80 TOPS | INT8-equivalent | 6× Cortex-A78AE @1.5 GHz + 4× Cortex-R52+ @1.2 GHz | 12 GB LPDDR5 | $499 (DFRobot, Dec 2026) | available ([D-Robotics](https://en.d-robotics.cc/rdks100); [DFRobot](https://www.dfrobot.com/product-3167.html)) |
 | RDK S100P | 128 TOPS | INT8-equivalent | 6× Cortex-A78AE @2.0 GHz + 4× Cortex-R52+ @1.2 GHz | 24 GB LPDDR5 (96-bit, 6400 Mbps) | $899 (DFRobot) / $999.99 (Waveshare) | available (Aug 2026) |
 
 The RDK S100P also has a Mali-G78AE GPU and takes a 12-20 V input; the board supports up to 150 W (90 W adapter), which is a supply envelope, not measured SoC power ([CNX Software, Aug 31, 2026](https://www.cnx-software.com/?p=176441)).
+
+D-Robotics gives 20 W for the S100 module and 25 W for the S100P module in normal use, with the CPU and BPU at 80% load ([D-Robotics, Oct 2025](https://archive.d-robotics.cc/downloads/hardware/rdk_s100/rdk_s100/S100_SIP_Typical_Scenario_Power_Consumption_V1P0_20251015-en.xlsx)). That excludes the rest of the board; it recommends a 70 W supply for typical use.
 
 ## Software stack
 OpenExplorer compiles models to Horizon's .hbm format; TogetherROS.Bot layers robot middleware on ROS 2 Humble; RDK OS is based on Ubuntu 22.04 ([CNX Software](https://www.cnx-software.com/?p=176441)).

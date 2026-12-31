@@ -11,6 +11,7 @@
 #   category       : platform | module | card | soc
 #   ai_perf        : { value, unit (TOPS/TFLOPS/PetaOPS), precision }
 #   power_w        : { min, max } in watts (typical operating envelope)
+#   power_note     : optional text shown with the power figure, e.g. what was measured
 #   memory         : free-text memory description
 #   genai_capable  : true if it can host small LLM/VLM workloads
 #   price_usd      : integer USD, or null if not publicly priced
@@ -64,10 +65,112 @@
 # published: Jetson T3000/T2000 (power unconfirmed), Jetson Orin Nano 2
 # (precision not stated), Qualcomm IQ10 / AMD P100 / TI TDA5 / MediaTek
 # Genio Pro (precision not stated), Renesas RZ/V2H and Rockchip RK1828
-# (no watt figure), BrainChip AKD1500 (bit-width not stated), D-Robotics
-# RDK S100P (only a board supply envelope, not consumption), NXP Ara240 /
-# Ara-2 (40 eTOPS is an "equivalent" figure, not comparable to dense TOPS). They are covered
+# (no watt figure), BrainChip AKD1500 (bit-width not stated), NXP Ara240 /
+# Ara-2 (40 eTOPS is an "equivalent" figure, not comparable to dense TOPS).
+# Checked 2026-12-31 and also held out: D-Robotics RDK X5 (neither precision
+# nor consumption published), Radxa ROCK 5B+ (no consumption figure), AMD Kria
+# KV260 / KR260 (no TOPS figure), AMD Kria AI / X199 (NPU precision not stated). They are covered
 # in hardware-comparison/README.md and the company profiles instead.
+- id: jetson-agx-orin-64gb
+  name: NVIDIA Jetson AGX Orin 64 GB (Dev Kit)
+  vendor: NVIDIA
+  category: platform
+  ai_perf: { value: 275, unit: TOPS, precision: INT8-sparse }
+  power_w: { min: 15, max: 60 }
+  memory: "64 GB LPDDR5, 204.8 GB/s"
+  genai_capable: true
+  price_usd: 3499            # was $1,999 until July 2026; NVIDIA Jetson FAQ
+  price_checked: 2026-12-31
+  best_for: "Existing Orin robots and CUDA code that needs more memory than Orin NX"
+  claim_type: vendor
+  status: available
+  source_url: https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/
+  source_date: 2026-12-31
+  last_verified: 2026-12-31
+  independent_benchmark: null
+
+- id: jetson-orin-nx-16gb
+  name: NVIDIA Jetson Orin NX 16 GB (module)
+  vendor: NVIDIA
+  category: module
+  ai_perf: { value: 157, unit: TOPS, precision: INT8-sparse }
+  power_w: { min: 10, max: 40 }
+  memory: "16 GB LPDDR5"
+  genai_capable: true
+  price_usd: 999             # was $599 until July 2026; NVIDIA Jetson FAQ
+  price_note: "1k units; needs a carrier board"
+  price_checked: 2026-12-31
+  best_for: "Compact robots and drones that need CUDA and 16 GB"
+  claim_type: vendor
+  status: available
+  source_url: https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/
+  source_date: 2026-12-31
+  last_verified: 2026-12-31
+  independent_benchmark: null
+
+# D-Robotics power is the vendor's figure for the compute module in normal use
+# (CPU and BPU at 80% load, 85 C junction), not the whole board:
+# https://archive.d-robotics.cc/downloads/hardware/rdk_s100/rdk_s100/S100_SIP_Typical_Scenario_Power_Consumption_V1P0_20251015-en.xlsx
+- id: d-robotics-rdk-s100
+  name: D-Robotics RDK S100 (Dev Kit)
+  vendor: D-Robotics
+  category: platform
+  ai_perf: { value: 80, unit: TOPS, precision: INT8-equivalent }
+  power_w: { min: 20, max: 20 }
+  power_note: "module only, normal use"
+  memory: "12 GB LPDDR5"
+  genai_capable: true
+  price_usd: 499             # DFRobot
+  price_checked: 2026-12-31
+  best_for: "Robots that need AI and real-time motor control on one board, without CUDA"
+  claim_type: vendor
+  status: available
+  source_url: https://developer.d-robotics.cc/en/rdks100
+  source_date: 2026-12-31
+  last_verified: 2026-12-31
+  independent_benchmark: null
+
+- id: d-robotics-rdk-s100p
+  name: D-Robotics RDK S100P (Dev Kit)
+  vendor: D-Robotics
+  category: platform
+  ai_perf: { value: 128, unit: TOPS, precision: INT8-equivalent }
+  power_w: { min: 25, max: 25 }
+  power_note: "module only, normal use"
+  memory: "24 GB LPDDR5"
+  genai_capable: true
+  price_usd: 899             # DFRobot
+  price_checked: 2026-12-31
+  best_for: "Larger robots that need AI, real-time control and 24 GB, without CUDA"
+  claim_type: vendor
+  status: available
+  source_url: https://developer.d-robotics.cc/en/rdks100
+  source_date: 2026-12-31
+  last_verified: 2026-12-31
+  independent_benchmark: null
+
+# VENTUNO Q power is measured by Arduino on the whole board: 7 to 17 W average
+# across its test scenarios, 36.6 W peak (datasheet ABX00181, section 3.4).
+# INT8 precision comes from Qualcomm's IQ8 Series product brief.
+- id: arduino-ventuno-q
+  name: Arduino VENTUNO Q (Qualcomm IQ-8275)
+  vendor: Arduino
+  category: platform
+  ai_perf: { value: 40, unit: TOPS, precision: INT8 }
+  power_w: { min: 7, max: 37 }
+  power_note: "whole board; max is a peak"
+  memory: "16 GB LPDDR5"
+  genai_capable: true
+  price_usd: 399             # was $299 at launch; Arduino US store
+  price_checked: 2026-12-31
+  best_for: "ROS 2 robots that need 16 GB and a real-time microcontroller at the price of an Orin Nano Super"
+  claim_type: vendor
+  status: available
+  source_url: https://docs.arduino.cc/resources/datasheets/ABX00181-datasheet.pdf
+  source_date: 2026-12-31
+  last_verified: 2026-12-31
+  independent_benchmark: null
+
 - id: jetson-t4000
   name: NVIDIA Jetson T4000 (module)
   vendor: NVIDIA

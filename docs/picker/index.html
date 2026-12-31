@@ -121,6 +121,9 @@
       </div>
     </div>
     <div class="results" id="results" aria-live="polite"></div>
+    <p class="lede" style="margin-top:20px">Only boards with a published power figure and TOPS precision are ranked here. RDK X5, RK3588 boards and AMD Kria are
+      in <a href="https://premchand006.github.io/awesome-physical-ai/hardware-comparison/#alternatives-to-jetson">alternatives to Jetson</a>.
+      Wrong price or spec? <a href="https://github.com/Premchand006/awesome-physical-ai/issues/new?template=correction.yml">Report it</a>.</p>
     <noscript><p>The picker needs JavaScript. The same data is in the <a href="https://premchand006.github.io/awesome-physical-ai/hardware-comparison/">hardware comparison tables</a>.</p></noscript>
   </section>
 
@@ -168,6 +171,7 @@ function specChips(x) {
   var p = x.ai_perf || {};
   var pw = x.power_w || {};
   var power = (pw.min === pw.max) ? (pw.min + ' W') : (pw.min + '-' + pw.max + ' W');
+  if (x.power_note) power += ' (' + x.power_note + ')';
   var price = x.price_usd
     ? ('$' + x.price_usd.toLocaleString('en-US') + (x.price_note ? ' (' + x.price_note + ')' : ''))
     : (x.price_note || 'price N/A');
@@ -224,8 +228,7 @@ function rank(budget, usecase, powerCap, eco) {
       return { x: x, pass: pass, score: score, caveats: caveats };
     })
     .filter(function (r) { return r.pass; })
-    .sort(function (a, b) { return b.score - a.score; })
-    .slice(0, 3);
+    .sort(function (a, b) { return b.score - a.score; });
 }
 
 function render() {
@@ -234,7 +237,9 @@ function render() {
   var usecase = document.getElementById('usecase').value;
   var powerCap = +document.getElementById('power').value;
   var eco = document.getElementById('eco').value;
-  var top = rank(budget, usecase, powerCap, eco);
+  var fits = rank(budget, usecase, powerCap, eco);
+  var top = fits.slice(0, 3);
+  var rest = fits.slice(3).map(function (r) { return r.x.name; });
 
   if (!top.length) {
     resultsEl.innerHTML = '<div class="empty">No parts match those constraints. Try a higher budget or power envelope. GenAI needs more headroom than classic CV.</div>';
@@ -249,7 +254,7 @@ function render() {
       '<p class="best">' + (x.best_for || '') + '</p>' +
       caveat +
     '</div>';
-  }).join('');
+  }).join('') + (rest.length ? '<p class="best"><strong>Also fits:</strong> ' + rest.join(', ') + '.</p>' : '');
 }
 
 controls.forEach(function (id) {
